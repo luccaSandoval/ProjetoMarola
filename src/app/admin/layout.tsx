@@ -1,0 +1,27 @@
+import Link from "next/link";
+import { sair } from "./acoes";
+
+const LINKS = [{ href: "/admin/praias", rotulo: "Praias" }];
+
+export default function LayoutAdmin({ children }: LayoutProps<"/admin">) {
+  return (
+    <div className="flex flex-1 flex-col">
+      <header className="border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
+        <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 text-sm">
+          <Link href="/admin" className="font-bold">
+            Marola · admin
+          </Link>
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="hover:underline">
+              {l.rotulo}
+            </Link>
+          ))}
+          <form action={sair} className="ml-auto">
+            <button className="text-slate-500 hover:underline">Sair</button>
+          </form>
+        </nav>
+      </header>
+      <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">{children}</div>
+    </div>
+  );
+}
