@@ -1,36 +1,131 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Marola — qual praia hoje? 🌊
 
-## Getting Started
+Web app (PWA, mobile-first) que responde **"qual praia de Ubatuba está boa hoje para mim?"**,
+cruzando previsão do mar, balneabilidade, lotação estimada e estacionamento com um motor de
+recomendação de regras transparentes.
 
-First, run the development server:
+> Nome e identidade visual provisórios.
+
+## Sumário
+
+- [Stack](#stack)
+- [Como rodar localmente](#como-rodar-localmente)
+- [Variáveis de ambiente](#variáveis-de-ambiente)
+- [Scripts](#scripts)
+- [Estrutura de pastas](#estrutura-de-pastas)
+- [Como contribuir (branches e commits)](#como-contribuir)
+- [Deploy](#deploy)
+
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router) + TypeScript + Tailwind CSS
+- [Supabase](https://supabase.com) (Postgres, Auth, Realtime)
+- Leaflet + OpenStreetMap
+- Vitest (testes), ESLint + Prettier, GitHub Actions (CI)
+
+## Como rodar localmente
+
+Pré-requisitos: **Node.js 22+** e npm.
 
 ```bash
+git clone https://github.com/luccaSandoval/ProjetoMarola.git
+cd ProjetoMarola
+npm install
+cp .env.example .env.local   # preencha as chaves
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Banco de dados (Supabase)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Opção A — Supabase na nuvem, plano gratuito (recomendado, não precisa de Docker):**
 
-## Learn More
+1. Crie um projeto em https://supabase.com/dashboard.
+2. Em _Project Settings → API_, copie a URL, a `anon key` e a `service_role key` para o `.env.local`.
+3. Aplique as migrations e o seed (detalhes na seção do banco, adicionada na etapa 1).
 
-To learn more about Next.js, take a look at the following resources:
+**Opção B — Supabase 100% local:** requer Docker e a
+[Supabase CLI](https://supabase.com/docs/guides/local-development) (`supabase start`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Variáveis de ambiente
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Todas estão documentadas em [`.env.example`](.env.example). O arquivo `.env.local` **nunca** vai
+para o repositório (está no `.gitignore`).
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Comando                       | O que faz                     |
+| ----------------------------- | ----------------------------- |
+| `npm run dev`                 | Servidor de desenvolvimento   |
+| `npm run build` / `npm start` | Build e servidor de produção  |
+| `npm run lint`                | ESLint                        |
+| `npm run typecheck`           | Checagem de tipos             |
+| `npm test`                    | Testes (Vitest)               |
+| `npm run format`              | Formata o código com Prettier |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Estrutura de pastas
+
+```
+src/
+  app/        rotas (App Router)
+  lib/        lógica de domínio (motor, importadores, utilidades)
+supabase/     migrations e seed do banco
+scripts/      tarefas de linha de comando (ingestão de dados etc.)
+```
+
+## Como contribuir
+
+### Branches
+
+- `main` — só código estável, pronto para produção. **Nunca** commitar direto.
+- `develop` — integração do dia a dia.
+- Branches de trabalho saem da `develop`, com prefixo por tipo e nome em kebab-case:
+  `feat/motor-recomendacao`, `fix/cache-open-meteo`, `chore/setup-supabase`, `docs/readme`.
+
+Fluxo:
+
+```bash
+git checkout develop && git pull
+git checkout -b feat/minha-funcionalidade
+# ...commits...
+git push -u origin feat/minha-funcionalidade
+# abra um PR para develop
+```
+
+### Commits
+
+[Conventional Commits](https://www.conventionalcommits.org/pt-br/), em português, pequenos e com
+um propósito só:
+
+```
+feat(praias): adiciona seed das 15 praias iniciais
+fix(motor): corrige penalização de água imprópria
+chore: configura eslint e prettier
+```
+
+### Pull Requests
+
+- Todo PR vai para `develop`, com título no mesmo padrão dos commits.
+- Descrição: o que mudou, como testar e o que ficou "a validar" (há um template).
+- Rode `npm run lint && npm run typecheck && npm test` antes de abrir. O CI roda o mesmo.
+
+### Releases
+
+PR de `develop` → `main`, atualização do [`CHANGELOG.md`](CHANGELOG.md) e tag semântica
+(`v0.1.0`, `v0.2.0`…).
+
+### Proteção de branch (recomendado)
+
+No GitHub: _Settings → Rules → Rulesets → New branch ruleset_, alvo `main` e `develop`:
+
+- ✅ Restrict deletions
+- ✅ Block force pushes
+- ✅ Require a pull request before merging
+- ✅ Require status checks to pass → adicione o check **`verificar`** (do workflow CI)
+- (opcional) Require branches to be up to date before merging
+
+## Deploy
+
+Por enquanto o app roda **apenas localmente** (`npm run build && npm start`). A documentação de
+hospedagem será adicionada quando decidirmos o provedor.
