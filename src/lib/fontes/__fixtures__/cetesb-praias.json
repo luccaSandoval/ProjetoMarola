@@ -1,0 +1,142 @@
+{
+  "features": [
+    {
+      "attributes": {
+        "ugrhi": "Litoral Norte",
+        "qualidade": 0,
+        "data_amostra_inicio": 1794106800000,
+        "municipio": "UBATUBA",
+        "praia": "ITAGUÁ",
+        "globalid": "{DFB62A95-B9AD-4AC5-B09B-B0B0C4CA4265}",
+        "dist_norte": "063",
+        "data_atual": 1795705802423,
+        "id_praia": "UBIT063",
+        "id_municipio": "701",
+        "data_amostra_final": 1795316400000,
+        "ordem": 11,
+        "cod_mun_ibge": "3555406",
+        "objectid": 11,
+        "classificacao_texto": "Imprópria"
+      },
+      "geometry": {
+        "x": -45.05996913699993,
+        "y": -23.45646226231029
+      }
+    },
+    {
+      "attributes": {
+        "ugrhi": "Litoral Norte",
+        "qualidade": 1,
+        "data_amostra_inicio": 1794106800000,
+        "municipio": "UBATUBA",
+        "praia": "LAGOINHA - CAMPING",
+        "globalid": "{A5E5DA10-9E35-4D79-8130-B744B0FDE48C}",
+        "dist_norte": "125",
+        "data_atual": 1795705802423,
+        "id_praia": "UBLG125",
+        "id_municipio": "701",
+        "data_amostra_final": 1795316400000,
+        "ordem": 25,
+        "cod_mun_ibge": "3555406",
+        "objectid": 25,
+        "classificacao_texto": "Própria"
+      },
+      "geometry": {
+        "x": -45.216333332999966,
+        "y": -23.527622222308736
+      }
+    },
+    {
+      "attributes": {
+        "ugrhi": "Litoral Norte",
+        "qualidade": 1,
+        "data_amostra_inicio": 1794106800000,
+        "municipio": "UBATUBA",
+        "praia": "FÉLIX",
+        "globalid": "{F74331B0-A1DE-4B5A-9D32-5D73E64859D0}",
+        "dist_norte": "042",
+        "data_atual": 1795705802423,
+        "id_praia": "UBFX042",
+        "id_municipio": "701",
+        "data_amostra_final": 1795316400000,
+        "ordem": 4,
+        "cod_mun_ibge": "3555406",
+        "objectid": 4,
+        "classificacao_texto": "Própria"
+      },
+      "geometry": {
+        "x": -44.971727777999945,
+        "y": -23.389161111311818
+      }
+    },
+    {
+      "attributes": {
+        "ugrhi": "Litoral Norte",
+        "qualidade": 1,
+        "data_amostra_inicio": 1794106800000,
+        "municipio": "UBATUBA",
+        "praia": "ITAGUÁ",
+        "globalid": "{958C9530-D0A2-423E-862F-D69CB812C6FA}",
+        "dist_norte": "062",
+        "data_atual": 1795705802423,
+        "id_praia": "UBIT062",
+        "id_municipio": "701",
+        "data_amostra_final": 1795316400000,
+        "ordem": 10,
+        "cod_mun_ibge": "3555406",
+        "objectid": 10,
+        "classificacao_texto": "Própria"
+      },
+      "geometry": {
+        "x": -45.066505555999974,
+        "y": -23.4485305563105
+      }
+    },
+    {
+      "attributes": {
+        "ugrhi": "Litoral Norte",
+        "qualidade": 1,
+        "data_amostra_inicio": 1794106800000,
+        "municipio": "UBATUBA",
+        "praia": "GRANDE",
+        "globalid": "{79700A02-C547-4556-B8FD-9795ACCBA814}",
+        "dist_norte": "076",
+        "data_atual": 1795705802423,
+        "id_praia": "UBGD076",
+        "id_municipio": "701",
+        "data_amostra_final": 1795316400000,
+        "ordem": 14,
+        "cod_mun_ibge": "3555406",
+        "objectid": 14,
+        "classificacao_texto": "Própria"
+      },
+      "geometry": {
+        "x": -45.067047221999985,
+        "y": -23.472458333309945
+      }
+    },
+    {
+      "attributes": {
+        "ugrhi": "Litoral Norte",
+        "qualidade": 1,
+        "data_amostra_inicio": 1794106800000,
+        "municipio": "UBATUBA",
+        "praia": "LAGOINHA - AV. E. VELHO",
+        "globalid": "{7F276822-3BF0-42A2-8882-DD7774A45A7D}",
+        "dist_norte": "123",
+        "data_atual": 1795705802423,
+        "id_praia": "UBLG123",
+        "id_municipio": "701",
+        "data_amostra_final": 1795316400000,
+        "ordem": 24,
+        "cod_mun_ibge": "3555406",
+        "objectid": 24,
+        "classificacao_texto": "Própria"
+      },
+      "geometry": {
+        "x": -45.19890277799993,
+        "y": -23.519777778308907
+      }
+    }
+  ]
+}

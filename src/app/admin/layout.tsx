@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { sair } from "./acoes";
 
-const LINKS = [{ href: "/admin/praias", rotulo: "Praias" }];
+const LINKS = [
+  { href: "/admin/praias", rotulo: "Praias" },
+  { href: "/admin/dados", rotulo: "Dados públicos" },
+];
 
 export default function LayoutAdmin({ children }: LayoutProps<"/admin">) {
   return (

@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { exigirAdmin } from "@/lib/admin";
+import { executarIngestao, type Fonte } from "@/lib/ingestao";
+import { clienteServico } from "@/lib/supabase/servico";
 import { lerFormularioPraia } from "@/lib/praias/formulario";
 import { criarClienteServidor } from "@/lib/supabase/server";
 
@@ -47,4 +49,11 @@ export async function salvarPraia(
   revalidatePath("/", "layout");
   if (!id) redirect(`/admin/praias/${data.id}`);
   return { ok: true };
+}
+
+export async function rodarIngestao(fonte: Fonte) {
+  await exigirAdmin();
+  // A escrita usa a service role (as tabelas de cache não aceitam escrita via RLS).
+  await executarIngestao(clienteServico(), fonte);
+  revalidatePath("/", "layout");
 }

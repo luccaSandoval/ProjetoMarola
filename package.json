@@ -14,7 +14,9 @@
     "format:check": "prettier --check .",
     "admin:criar": "tsx --env-file=.env.local scripts/criar-admin.ts",
     "db:reset": "supabase db reset",
-    "db:push": "supabase db push"
+    "db:push": "supabase db push",
+    "ingerir": "tsx --env-file=.env.local scripts/ingerir.ts",
+    "ingerir:agendado": "tsx --env-file=.env.local scripts/ingerir.ts --agendado"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

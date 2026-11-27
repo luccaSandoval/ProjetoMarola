@@ -72,6 +72,25 @@ npm run admin:criar -- voce@exemplo.com "uma-senha-forte"
 
 Depois acesse http://localhost:3000/admin.
 
+## Dados públicos (ingestão)
+
+O app **nunca** chama APIs externas a cada acesso: os dados ficam em cache no banco.
+
+```bash
+npm run ingerir                      # mar/tempo + balneabilidade, uma vez
+npm run ingerir -- estacionamentos   # seed de estacionamentos do OpenStreetMap
+npm run ingerir:agendado             # deixa rodando: mar/tempo a cada 2h, balneabilidade a cada 12h
+```
+
+Também há uma rota HTTP para usar com qualquer cron:
+
+```bash
+curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/todas
+```
+
+O histórico das execuções aparece em `/admin/dados`. Detalhes, licenças e limitações de cada
+fonte estão em [`docs/fontes-de-dados.md`](docs/fontes-de-dados.md).
+
 ## Variáveis de ambiente
 
 Todas estão documentadas em [`.env.example`](.env.example). O arquivo `.env.local` **nunca** vai
