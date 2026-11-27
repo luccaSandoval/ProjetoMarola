@@ -6,13 +6,13 @@ import dynamic from "next/dynamic";
 export const MapaPraias = dynamic(() => import("./MapaPraias"), {
   ssr: false,
   loading: () => (
-    <div className="h-72 w-full animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800" />
+    <div className="h-72 w-full rabisco animate-pulse bg-slate-100 dark:bg-slate-800" />
   ),
 });
 
 export const MapaEstacionamentos = dynamic(() => import("./MapaEstacionamentos"), {
   ssr: false,
   loading: () => (
-    <div className="h-60 w-full animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800" />
+    <div className="h-60 w-full rabisco animate-pulse bg-slate-100 dark:bg-slate-800" />
   ),
 });

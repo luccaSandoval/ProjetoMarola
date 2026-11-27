@@ -51,12 +51,10 @@ export function OndeEstacionar({
   );
 
   return (
-    <section className="mt-6" id="estacionar">
-      <h2 className="font-semibold">Onde estacionar</h2>
+    <section className="mt-8" id="estacionar">
+      <h2 className="titulo-secao">Onde estacionar</h2>
       {dicaChegada && (
-        <p className="mt-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">
-          🕘 {dicaChegada}
-        </p>
+        <p className="rabisco mt-2 bg-sol p-3 text-sm text-tinta">🕘 {dicaChegada}</p>
       )}
       {destaque}
       {pontos.length === 0 ? (
@@ -91,7 +89,7 @@ export function OndeEstacionar({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="font-semibold">
-                        <span className="text-slate-400">P{i + 1}</span>{" "}
+                        <span className="font-mao text-slate-400">P{i + 1}</span>{" "}
                         {p.nome ?? ROTULO_TIPO[p.tipo]}
                       </p>
                       <p className="text-xs text-slate-500">
@@ -112,7 +110,7 @@ export function OndeEstacionar({
                       </p>
                     </div>
                     <span
-                      className={`shrink-0 rounded-full px-2 py-1 text-xs font-semibold ${ROTULO_VAGA[s.nivel].classe}`}
+                      className={`shrink-0 rounded-full border-2 border-tinta px-2 py-1 text-xs font-bold ${ROTULO_VAGA[s.nivel].classe}`}
                     >
                       {ROTULO_VAGA[s.nivel].texto}
                       {!s.porReportes && "*"}
@@ -123,7 +121,7 @@ export function OndeEstacionar({
                       href={links.googleMaps}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-full border px-3 py-1 hover:border-cyan-700"
+                      className="chip py-1 text-xs"
                     >
                       Google Maps
                     </a>
@@ -131,13 +129,13 @@ export function OndeEstacionar({
                       href={links.waze}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-full border px-3 py-1 hover:border-cyan-700"
+                      className="chip py-1 text-xs"
                     >
                       Waze
                     </a>
                   </div>
                   <details className="mt-2 text-sm">
-                    <summary className="cursor-pointer text-cyan-800 dark:text-cyan-400">
+                    <summary className="cursor-pointer font-bold underline decoration-blush decoration-2">
                       Estou aqui: avisar vaga ou preço
                     </summary>
                     <div className="mt-2 flex flex-col gap-3">

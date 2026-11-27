@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/ui/Carinha";
 import { sair } from "./acoes";
 
 const LINKS = [
@@ -13,10 +14,10 @@ const LINKS = [
 export default function LayoutAdmin({ children }: LayoutProps<"/admin">) {
   return (
     <div className="flex flex-1 flex-col">
-      <header className="border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
+      <header className="border-b-2 border-tinta bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
         <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 text-sm">
-          <Link href="/admin" className="font-bold">
-            Marola · admin
+          <Link href="/admin" className="flex items-center gap-2">
+            <Logo tamanho={26} /> <span className="text-xs text-slate-500">admin</span>
           </Link>
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className="hover:underline">

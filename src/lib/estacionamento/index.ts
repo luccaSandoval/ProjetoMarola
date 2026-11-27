@@ -28,9 +28,9 @@ export const ROTULO_TIPO: Record<TipoEstacionamento, string> = {
 };
 
 export const ROTULO_VAGA: Record<NivelVaga, { texto: string; classe: string }> = {
-  tem_vaga: { texto: "Tem vaga", classe: "bg-emerald-100 text-emerald-900" },
-  pouca_vaga: { texto: "Pouca vaga", classe: "bg-amber-100 text-amber-900" },
-  lotado: { texto: "Lotado", classe: "bg-rose-100 text-rose-900" },
+  tem_vaga: { texto: "Tem vaga", classe: "bg-menta text-tinta" },
+  pouca_vaga: { texto: "Pouca vaga", classe: "bg-sol text-tinta" },
+  lotado: { texto: "Lotado", classe: "bg-coral text-tinta" },
 };
 
 /** Links "como chegar" que abrem direto no app de navegação. */

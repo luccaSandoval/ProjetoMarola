@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Logo } from "@/components/ui/Carinha";
 import { Nota } from "@/components/ui/Nota";
 import { Rodape } from "@/components/ui/Rodape";
 import { lerPerfil, ROTULO_PERFIL, SeletorPerfil } from "@/components/ui/SeletorPerfil";
@@ -32,9 +33,9 @@ export async function generateMetadata({ params }: PageProps<"/praia/[slug]">): 
 }
 
 const LOTACAO = {
-  vazia: { texto: "Vazia", classe: "bg-emerald-100 text-emerald-900" },
-  ok: { texto: "Movimento ok", classe: "bg-amber-100 text-amber-900" },
-  lotada: { texto: "Lotada", classe: "bg-rose-100 text-rose-900" },
+  vazia: { texto: "🏝️ Vazia", classe: "bg-menta text-tinta" },
+  ok: { texto: "🙂 Movimento ok", classe: "bg-sol text-tinta" },
+  lotada: { texto: "🥵 Lotada", classe: "bg-coral text-tinta" },
 };
 
 const FONTE_LOTACAO = {
@@ -44,16 +45,19 @@ const FONTE_LOTACAO = {
 };
 
 const AGUA = {
-  propria: { texto: "Própria para banho", classe: "bg-emerald-100 text-emerald-900" },
-  impropria: { texto: "IMPRÓPRIA para banho", classe: "bg-rose-100 text-rose-900" },
-  sem_dados: { texto: "Sem boletim recente", classe: "bg-slate-100 text-slate-700" },
+  propria: { texto: "💧 Própria para banho", classe: "bg-menta text-tinta" },
+  impropria: { texto: "🚫 IMPRÓPRIA para banho", classe: "bg-coral text-tinta" },
+  sem_dados: {
+    texto: "Sem boletim recente",
+    classe: "bg-white text-tinta dark:bg-slate-900 dark:text-slate-100",
+  },
 };
 
 function Info({ rotulo, valor }: { rotulo: string; valor: string }) {
   return (
-    <div className="rounded-lg bg-slate-100 p-2 dark:bg-slate-800">
+    <div className="rabisco bg-white p-2 dark:bg-slate-900">
       <dt className="text-xs text-slate-500">{rotulo}</dt>
-      <dd className="font-semibold">{valor}</dd>
+      <dd className="font-bold">{valor}</dd>
     </div>
   );
 }
@@ -100,16 +104,18 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
   return (
     <>
       <main className="mx-auto w-full max-w-xl flex-1 px-4 pt-6">
-        <Link
-          href={`/?perfil=${perfil}`}
-          className="text-sm text-cyan-800 hover:underline dark:text-cyan-400"
-        >
-          ← Todas as praias
-        </Link>
-        <header className="mt-2 flex items-center gap-4">
+        <div className="flex items-center justify-between gap-3">
+          <Link href={`/?perfil=${perfil}`} className="chip text-xs">
+            ← Todas as praias
+          </Link>
+          <Link href={`/?perfil=${perfil}`} aria-label="Início">
+            <Logo tamanho={28} />
+          </Link>
+        </div>
+        <header className="mt-5 flex items-center gap-4">
           <Nota nota={resultado.nota} grande />
           <div>
-            <h1 className="text-2xl font-bold">{praia.nome}</h1>
+            <h1 className="text-4xl leading-tight">{praia.nome}</h1>
             <p className="text-sm text-slate-500">
               {ROTULOS.regiao[praia.regiao]} · {ROTULOS.abrigo[praia.abrigo]} ·{" "}
               {outros
@@ -129,14 +135,14 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
           <p
             key={a.tipo}
             role="alert"
-            className={`mt-3 rounded-lg p-3 text-sm font-semibold ${a.tipo === "agua_impropria" ? "bg-rose-600 text-white" : "bg-amber-100 text-amber-900"}`}
+            className={`rabisco mt-3 p-3 text-sm font-bold text-tinta ${a.tipo === "agua_impropria" ? "bg-coral" : "bg-sol"}`}
           >
             ⚠️ {a.texto}
           </p>
         ))}
 
         <section className="mt-4">
-          <h2 className="font-semibold">Por que essa nota?</h2>
+          <h2 className="titulo-secao">Por que essa nota?</h2>
           <ul className="mt-2 flex flex-col gap-1 text-sm">
             {resultado.motivos.map((m, i) => (
               <li key={i} className="flex gap-2">
@@ -149,10 +155,10 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
           </ul>
         </section>
 
-        <section className="mt-6">
-          <h2 className="font-semibold">Lotação agora</h2>
+        <section className="mt-8">
+          <h2 className="titulo-secao">Lotação agora</h2>
           <p
-            className={`mt-2 inline-block rounded-lg px-3 py-2 text-sm font-semibold ${LOTACAO[rotuloLotacao(d.lotacaoPraia)].classe}`}
+            className={`rabisco mt-2 inline-block px-3 py-2 text-sm font-bold ${LOTACAO[rotuloLotacao(d.lotacaoPraia)].classe}`}
           >
             {LOTACAO[rotuloLotacao(d.lotacaoPraia)].texto}
           </p>
@@ -196,8 +202,8 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
           destaque={destaqueEstac ? <Destaque anuncio={destaqueEstac} /> : undefined}
         />
 
-        <section className="mt-6">
-          <h2 className="font-semibold">Mar e tempo</h2>
+        <section className="mt-8">
+          <h2 className="titulo-secao">Mar e tempo</h2>
           <dl className="mt-2 grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
             <Info rotulo="Onda aqui (estimada)" valor={fmtNum(c.ondaEfetivaM, 1, " m")} />
             <Info
@@ -232,11 +238,9 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
           )}
         </section>
 
-        <section className="mt-6">
-          <h2 className="font-semibold">Qualidade da água</h2>
-          <p
-            className={`mt-2 inline-block rounded-lg px-3 py-2 text-sm font-semibold ${agua.classe}`}
-          >
+        <section className="mt-8">
+          <h2 className="titulo-secao">Qualidade da água</h2>
+          <p className={`rabisco mt-2 inline-block px-3 py-2 text-sm font-bold ${agua.classe}`}>
             {agua.texto}
             {d.agua.dataAmostra && (
               <span className="font-normal">
@@ -250,8 +254,8 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
         {destaquePraia && <Destaque anuncio={destaquePraia} />}
 
         {praia.descricao && (
-          <section className="mt-6">
-            <h2 className="font-semibold">Sobre a praia</h2>
+          <section className="mt-8">
+            <h2 className="titulo-secao">Sobre a praia</h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{praia.descricao}</p>
           </section>
         )}

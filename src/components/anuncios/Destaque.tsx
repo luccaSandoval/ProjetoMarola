@@ -26,7 +26,7 @@ export function Destaque({ anuncio }: { anuncio: Anunciante }) {
             {anuncio.texto && ` · ${anuncio.texto}`}
           </p>
           {temDestino && (
-            <p className="mt-1 text-sm font-medium text-cyan-800 dark:text-cyan-400">
+            <p className="mt-1 text-sm font-bold underline decoration-blush decoration-2">
               Saiba mais →
             </p>
           )}
@@ -35,7 +35,7 @@ export function Destaque({ anuncio }: { anuncio: Anunciante }) {
     </>
   );
   const classe =
-    "mt-3 block rounded-xl border border-dashed border-slate-300 bg-white/60 p-3 dark:border-slate-700 dark:bg-slate-900/60";
+    "mt-4 block rounded-2xl border-2 border-dashed border-slate-400 bg-white p-3 dark:bg-slate-900";
   return (
     <aside aria-label="Conteúdo patrocinado">
       <ContarVisualizacao id={anuncio.id} />
@@ -44,7 +44,7 @@ export function Destaque({ anuncio }: { anuncio: Anunciante }) {
           href={`/api/anuncio/${anuncio.id}`}
           target="_blank"
           rel="noopener sponsored"
-          className={`${classe} hover:border-cyan-700`}
+          className={`${classe} hover:border-tinta`}
         >
           {conteudo}
         </a>
