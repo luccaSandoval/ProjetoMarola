@@ -11,7 +11,10 @@ import { horariosSol } from "@/lib/fontes/sol";
 import { avaliarPraia, PERFIS_USUARIO } from "@/lib/motor";
 import { carregarDadosDoDia, entradaMotor } from "@/lib/painel";
 import { ROTULOS } from "@/lib/tipos";
+import { OndeEstacionar } from "@/components/estacionamento/OndeEstacionar";
 import { BlocoReporte } from "@/components/reportes/BlocoReporte";
+import type { Estacionamento } from "@/lib/estacionamento";
+import { clientePublico } from "@/lib/supabase/publico";
 import { MeusAvisos, RegistrarVisualizacoes } from "@/components/reportes/Visualizacoes";
 import { CONFIG_LOTACAO } from "@/config/lotacao";
 import { rotuloLotacao } from "@/lib/lotacao";
@@ -61,6 +64,11 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
   if (!d) notFound();
 
   const { praia } = d;
+  const { data: estacionamentos } = await clientePublico()
+    .from("estacionamentos")
+    .select("*")
+    .eq("praia_id", praia.id)
+    .eq("ativo", true);
   const resultado = avaliarPraia(entradaMotor(d, perfil, dados.data), dados.pesos);
   const outros = PERFIS_USUARIO.filter((p) => p !== perfil).map((p) => ({
     perfil: p,
@@ -165,6 +173,14 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
             <MeusAvisos praiaId={praia.id} />
           </div>
         </section>
+
+        <OndeEstacionar
+          praia={praia}
+          pontos={(estacionamentos ?? []) as Estacionamento[]}
+          lotacaoEstacionamento={d.lotacaoEstacionamento}
+          reportes={d.reportes}
+          dicaChegada={d.dicaChegada}
+        />
 
         <section className="mt-6">
           <h2 className="font-semibold">Mar e tempo</h2>
