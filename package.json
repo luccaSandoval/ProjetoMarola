@@ -20,6 +20,8 @@
     "dev:previsao-exemplo": "tsx --env-file=.env.local scripts/previsao-exemplo.ts"
   },
   "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.0",
+    "@fontsource/patrick-hand": "^5.3.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
     "leaflet": "^1.9.4",
