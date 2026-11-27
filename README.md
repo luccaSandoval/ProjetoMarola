@@ -105,6 +105,20 @@ Regras transparentes em [`src/lib/motor`](src/lib/motor/index.ts). Os pesos fica
 - **Sossego:** penaliza lotação estimada da praia e do estacionamento.
 - **Todos:** água imprópria (penalidade forte + alerta), chuva, vento forte e praia fora do perfil.
 
+## Lotação e reportes
+
+- **Estimativa** (`src/lib/lotacao`, parâmetros em `src/config/lotacao.ts`): popularidade da
+  praia × dia da semana × calendário (feriados/temporada, tabela `calendario`) × curva horária ×
+  clima.
+- **Reportes de 1 toque** (Vazia/Ok/Lotada, bandeira vermelha, água-viva, mar agitado): só aparecem
+  para quem está a até 500 m da praia. **A checagem de distância é feita no aparelho; a
+  localização nunca é enviada.** O banco guarda só "praia X, valor, horário" e um id anônimo.
+- Reportes expiram em 2h, se sobrepõem à estimativa conforme o peso (reputação × frescor) e têm
+  anti-spam (1 por praia/tipo a cada 20 min, 8 por hora por aparelho), aplicado no banco
+  (`criar_reporte`).
+- Em desenvolvimento, `NEXT_PUBLIC_REPORTE_IGNORAR_DISTANCIA=true` libera reportar de longe, e
+  `npm run dev:previsao-exemplo` grava uma previsão de exemplo se a API estiver fora.
+
 ## Variáveis de ambiente
 
 Todas estão documentadas em [`.env.example`](.env.example). O arquivo `.env.local` **nunca** vai
