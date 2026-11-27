@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { Compartilhar } from "@/components/ui/Compartilhar";
-import { corNota } from "@/components/ui/Nota";
+import { Carinha, humorDaNota } from "@/components/ui/Carinha";
+import { corNota, fmtNota } from "@/components/ui/Nota";
 import { textoWhatsapp, type DadosBoletim } from "@/lib/boletim";
 import { primeiraMaiuscula } from "@/lib/datas";
 import { descreverTempo, fmtDir, fmtNum } from "@/lib/clima";
@@ -44,6 +45,7 @@ export default async function Boletim() {
     ]),
   ) as DadosBoletim["melhores"];
 
+  const humorDia = humorDaNota(melhores.familia[0]?.nota ?? 5);
   const comBoletim = dados.praias.filter((p) => p.agua.status !== "sem_dados");
   const h = await headers();
   const url = `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}/`;
@@ -74,32 +76,42 @@ export default async function Boletim() {
       {/* Cartão compacto, fácil de virar print para Instagram/WhatsApp. */}
       <article
         id="cartao"
-        className="w-full overflow-hidden rounded-3xl bg-gradient-to-b from-cyan-700 to-cyan-900 p-5 text-white shadow-xl"
+        className="cartao w-full overflow-hidden bg-white p-5 text-tinta dark:bg-white"
       >
-        <header>
-          <p className="text-xs uppercase tracking-widest text-cyan-200">
-            Boletim das praias · Ubatuba
-          </p>
-          <h1 className="mt-1 text-xl font-bold">{primeiraMaiuscula(dataExtenso)}</h1>
-          <p className="mt-1 text-sm text-cyan-100">
-            🌊 {boletim.mar} · ☀️ {sol.nascer}–{sol.por}
-          </p>
-          {boletim.periodos.length > 0 && (
-            <p className="mt-1 text-xs text-cyan-200">📅 {boletim.periodos.join(" · ")}</p>
-          )}
+        <header className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="font-mao text-lg leading-none text-slate-500">
+              boletim das praias · Ubatuba
+            </p>
+            <h1 className="mt-1 text-3xl leading-tight">
+              <span className="marca-texto">{primeiraMaiuscula(dataExtenso)}</span>
+            </h1>
+          </div>
+          <Carinha humor={humorDia} tamanho={58} />
         </header>
-        <div className="mt-3 grid gap-2">
+        <p className="mt-2 text-sm">
+          🌊 {boletim.mar} · ☀️ {sol.nascer}–{sol.por}
+        </p>
+        {boletim.periodos.length > 0 && (
+          <p className="mt-1 text-xs text-slate-600">📅 {boletim.periodos.join(" · ")}</p>
+        )}
+        <div className="mt-4 grid gap-3">
           {(Object.keys(melhores) as PerfilUsuario[]).map((perfil) => (
-            <section key={perfil} className="rounded-2xl bg-white/10 px-3 py-2">
-              <h2 className="text-sm font-semibold">{ROTULO_PERFIL_TEXTO[perfil]}</h2>
-              <ol className="mt-1 flex flex-col gap-0.5">
+            <section key={perfil} className="rabisco px-3 py-2">
+              <h2 className="text-xl leading-tight">{ROTULO_PERFIL_TEXTO[perfil]}</h2>
+              <ol className="mt-1 flex flex-col gap-1">
                 {melhores[perfil].map((i, k) => (
-                  <li key={i.nome} className="flex items-center justify-between text-sm">
-                    <span>
-                      {k + 1}. {i.nome}
+                  <li key={i.nome} className="flex items-center justify-between gap-2 text-sm">
+                    <span className="flex items-center gap-2">
+                      <Carinha humor={humorDaNota(i.nota)} tamanho={20} />
+                      <span>
+                        {k + 1}. {i.nome}
+                      </span>
                     </span>
-                    <span className={`rounded-full px-2 text-xs font-bold ${corNota(i.nota)}`}>
-                      {i.nota.toFixed(1).replace(".", ",")}
+                    <span
+                      className={`rounded-full border-2 border-tinta px-2 font-mao text-base leading-tight ${corNota(i.nota)}`}
+                    >
+                      {fmtNota(i.nota)}
                     </span>
                   </li>
                 ))}
@@ -107,18 +119,23 @@ export default async function Boletim() {
             </section>
           ))}
         </div>
-        <footer className="mt-3 text-xs text-cyan-100">
+        <footer className="mt-4 text-xs">
           {boletim.improprias.length ? (
-            <p className="font-semibold text-rose-200">
+            <p className="rabisco inline-block bg-coral px-2 py-1 font-bold">
               ⚠️ Água imprópria: {boletim.improprias.join(", ")}
             </p>
           ) : (
-            <p>✅ Praias monitoradas próprias para banho</p>
+            <p className="rabisco inline-block bg-menta px-2 py-1 font-bold">
+              ✅ Praias monitoradas próprias para banho
+            </p>
           )}
           {boletim.maisCheias.length > 0 && (
-            <p>👥 Devem encher mais: {boletim.maisCheias.join(", ")}</p>
+            <p className="mt-2">👥 Devem encher mais: {boletim.maisCheias.join(", ")}</p>
           )}
-          <p className="mt-1 text-cyan-300">marola · dados Open-Meteo e CETESB</p>
+          <p className="mt-3 flex items-center gap-2 text-slate-500">
+            <Carinha tamanho={18} /> <span className="font-mao text-base">marola</span> · dados
+            Open-Meteo e CETESB
+          </p>
         </footer>
       </article>
 

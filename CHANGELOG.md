@@ -17,6 +17,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Anunciantes: cadastro pelo admin com período ativo, card "Patrocinado" na página da praia e no bloco de estacionamento, contagem de visualizações e cliques por dia.
 - Boletim público do dia (cartão para print + texto para WhatsApp), PWA instalável com modo offline básico, admin de calendário, pesos do motor e correção manual de balneabilidade.
 
+### Alterado
+
+- Identidade visual baseada no ícone: mascote "carinha" cujo humor mostra a nota, paleta papel/tinta/blush, fontes Patrick Hand e Nunito e bordas desenhadas à mão (ver `docs/identidade-visual.md`).
+- Novo ícone do app.
+
 ### Corrigido
 
 - Contador de visualizações dos avisos (as chamadas não eram enviadas).

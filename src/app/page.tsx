@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MapaPraias } from "@/components/mapa/Mapa";
+import { Logo } from "@/components/ui/Carinha";
 import { Nota } from "@/components/ui/Nota";
 import { Rodape } from "@/components/ui/Rodape";
 import { lerPerfil, ROTULO_PERFIL, SeletorPerfil } from "@/components/ui/SeletorPerfil";
@@ -26,13 +27,18 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     <>
       <main className="mx-auto w-full max-w-xl flex-1 px-4 pt-6">
         <header>
-          <p className="text-sm text-slate-500">
+          <div className="flex items-center justify-between gap-3">
+            <Logo />
+            <Link href="/boletim" className="chip text-xs">
+              📣 Boletim de hoje
+            </Link>
+          </div>
+          <h1 className="mt-5 text-4xl leading-tight">
+            Qual praia <span className="marca-texto">hoje</span> em Ubatuba?
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">
             {primeiraMaiuscula(hoje)} · ☀️ {sol.nascer} – {sol.por}
           </p>
-          <h1 className="mt-1 text-2xl font-bold">Qual praia hoje em Ubatuba?</h1>
-          <Link href="/boletim" className="text-sm text-cyan-800 underline dark:text-cyan-400">
-            Ver o boletim de hoje para compartilhar
-          </Link>
         </header>
 
         <div className="mt-4">
@@ -52,27 +58,27 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           />
         </div>
 
-        <h2 className="mt-6 text-lg font-semibold">
+        <h2 className="titulo-secao mt-7">
           Melhores para {ROTULO_PERFIL[perfil].nome.toLowerCase()} hoje
         </h2>
-        <ol className="mt-2 flex flex-col gap-3">
+        <ol className="mt-3 flex flex-col gap-3">
           {ranking.map(({ item, resultado }, i) => (
             <li key={item.praia.id}>
               <Link
                 href={`/praia/${item.praia.slug}?perfil=${perfil}`}
-                className="flex gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition hover:border-cyan-700 dark:border-slate-800 dark:bg-slate-900"
+                className="cartao-link flex gap-3 p-3"
               >
                 <Nota nota={resultado.nota} />
                 <div className="min-w-0">
-                  <p className="font-semibold">
-                    <span className="text-slate-400">{i + 1}.</span> {item.praia.nome}{" "}
+                  <p className="text-lg font-bold leading-snug">
+                    <span className="font-mao text-slate-400">{i + 1}.</span> {item.praia.nome}{" "}
                     <span className="text-xs font-normal text-slate-500">
                       {ROTULOS.regiao[item.praia.regiao]}
                     </span>
                   </p>
                   <p className="text-sm text-slate-600 dark:text-slate-400">{resultado.resumo}</p>
                   {resultado.alertas.some((a) => a.tipo === "agua_impropria") && (
-                    <p className="mt-1 inline-block rounded bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-800">
+                    <p className="mt-1 inline-block rounded-full border border-tinta bg-coral px-2 py-0.5 text-xs font-bold text-tinta">
                       ⚠️ Água imprópria
                     </p>
                   )}

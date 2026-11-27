@@ -126,23 +126,23 @@ export function BlocoReporte({
   }
   if (estado.fase === "longe") {
     return (
-      <p className="rounded-lg bg-slate-100 p-3 text-sm dark:bg-slate-800">
+      <p className="rabisco bg-white p-3 text-sm dark:bg-slate-900">
         Você está a {(estado.distancia / 1000).toFixed(1).replace(".", ",")} km daqui. Só dá para
         avisar estando a até {raioM} m. Sua localização não é enviada nem guardada.
       </p>
     );
   }
   if (estado.fase === "sem_gps") {
-    return <p className="rounded-lg bg-slate-100 p-3 text-sm dark:bg-slate-800">{estado.motivo}</p>;
+    return <p className="rabisco bg-white p-3 text-sm dark:bg-slate-900">{estado.motivo}</p>;
   }
   if (estado.fase === "enviado") {
-    return <p className="rounded-lg bg-emerald-100 p-3 text-sm text-emerald-900">{estado.texto}</p>;
+    return <p className="rabisco bg-menta p-3 text-sm font-semibold text-tinta">{estado.texto}</p>;
   }
 
   return (
     <div className="flex flex-col gap-3">
       {estado.fase === "erro" && (
-        <p className="rounded-lg bg-rose-100 p-3 text-sm text-rose-900">{estado.texto}</p>
+        <p className="rabisco bg-coral p-3 text-sm font-semibold text-tinta">{estado.texto}</p>
       )}
       {comPreco && (
         <label className="rotulo">
@@ -165,7 +165,7 @@ export function BlocoReporte({
                 key={o.valor}
                 onClick={() => enviar(o)}
                 disabled={estado.fase === "enviando"}
-                className="rounded-full border border-slate-300 bg-white px-3 py-2 text-sm hover:border-cyan-700 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900"
+                className="chip hover:bg-blush-claro disabled:opacity-50"
               >
                 <span aria-hidden>{o.emoji}</span> {o.rotulo}
               </button>

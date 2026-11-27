@@ -12,7 +12,7 @@ export interface MarcadorPraia {
   nota: number;
 }
 
-const cor = (n: number) => (n >= 7.5 ? "#059669" : n >= 5 ? "#f59e0b" : "#e11d48");
+const cor = (n: number) => (n >= 7.5 ? "#9fe3c4" : n >= 5 ? "#ffe08a" : "#f4837c");
 
 const TILE =
   process.env.NEXT_PUBLIC_MAP_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -32,7 +32,7 @@ export default function MapaPraias({
       center={[-23.44, -45.03]}
       zoom={11}
       scrollWheelZoom={false}
-      className="h-72 w-full rounded-xl"
+      className="rabisco h-72 w-full"
       attributionControl
     >
       <TileLayer url={TILE} attribution={ATRIB} />
@@ -41,7 +41,7 @@ export default function MapaPraias({
           key={p.slug}
           center={[p.lat, p.lng]}
           radius={10}
-          pathOptions={{ color: "#fff", weight: 2, fillColor: cor(p.nota), fillOpacity: 0.95 }}
+          pathOptions={{ color: "#141414", weight: 2.5, fillColor: cor(p.nota), fillOpacity: 1 }}
         >
           <Tooltip direction="top">{`${p.nome} · ${p.nota.toFixed(1).replace(".", ",")}`}</Tooltip>
           <Popup>

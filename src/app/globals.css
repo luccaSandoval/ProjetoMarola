@@ -1,63 +1,176 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+/*
+ * Identidade visual do Marola (baseada no ícone):
+ * papel branco, traço de caneta preta irregular e bochechas rosadas.
+ * Detalhes e regras em docs/identidade-visual.md.
+ *
+ * Truque: redefinimos as escalas de cor do Tailwind (slate, cyan, emerald, amber, rose)
+ * para a paleta da marca, assim todas as telas (inclusive o admin) herdam a identidade.
+ */
+@theme {
+  --font-sans: "Nunito Variable", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mao: "Patrick Hand", "Comic Sans MS", "Chalkboard SE", cursive;
+
+  /* Marca */
+  --color-papel: #ffffff;
+  --color-tinta: #141414;
+  --color-blush: #f6a5a0;
+  --color-blush-claro: #fff1f0;
+  --color-menta: #9fe3c4;
+  --color-sol: #ffe08a;
+  --color-coral: #f4837c;
+
+  /* Neutros quentes (substituem o "slate" frio) */
+  --color-slate-50: #fbf9f7;
+  --color-slate-100: #f4f0ec;
+  --color-slate-200: #e7e1db;
+  --color-slate-300: #d3cbc3;
+  --color-slate-400: #a69d94;
+  --color-slate-500: #766e67;
+  --color-slate-600: #57504a;
+  --color-slate-700: #3d3833;
+  --color-slate-800: #2a2622;
+  --color-slate-900: #1c1917;
+  --color-slate-950: #141210;
+
+  /* "cyan" = cor de ação: tinta (claro) e blush (realce/escuro) */
+  --color-cyan-50: #fff1f0;
+  --color-cyan-100: #ffe1df;
+  --color-cyan-200: #fcc9c6;
+  --color-cyan-300: #f6a5a0;
+  --color-cyan-400: #f6a5a0;
+  --color-cyan-500: #3a3a3a;
+  --color-cyan-600: #262626;
+  --color-cyan-700: #141414;
+  --color-cyan-800: #000000;
+  --color-cyan-900: #141414;
+  --color-cyan-950: #2a1d1c;
+
+  /* "emerald" = menta (bom) */
+  --color-emerald-50: #effbf5;
+  --color-emerald-100: #ddf5e9;
+  --color-emerald-600: #2f9e6f;
+  --color-emerald-900: #134e36;
+
+  /* "amber" = sol (atenção) */
+  --color-amber-50: #fff8e1;
+  --color-amber-100: #ffefb8;
+  --color-amber-500: #ffcf4a;
+  --color-amber-900: #5c4300;
+  --color-amber-950: #2e2508;
+
+  /* "rose" = coral (ruim / alerta) */
+  --color-rose-100: #ffe0de;
+  --color-rose-200: #ffc7c3;
+  --color-rose-600: #d9483f;
+  --color-rose-800: #7a1f1a;
+  --color-rose-900: #5e1713;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+:root {
+  --fundo: #ffffff;
+  --texto: #141414;
+  --borda: #141414;
+  --sombra: #141414;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0b1220;
-    --foreground: #e2e8f0;
+    --fundo: #171514;
+    --texto: #f4f0ec;
+    --borda: #f4f0ec;
+    --sombra: #000000;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--font-sans);
 }
 
-/* Componentes utilitários provisórios (identidade visual virá depois). */
+h1,
+h2,
+.mao {
+  font-family: var(--font-mao);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* Borda "desenhada à mão": raios diferentes em cada canto. */
+@utility rabisco {
+  border: 2px solid var(--borda);
+  border-radius: 18px 26px 20px 24px / 24px 18px 26px 20px;
+}
+
 @layer components {
+  .cartao {
+    @apply rabisco bg-white dark:bg-slate-900;
+    box-shadow: 3px 3px 0 var(--sombra);
+  }
+  .cartao-link {
+    @apply rabisco block bg-white transition dark:bg-slate-900;
+    box-shadow: 3px 3px 0 var(--sombra);
+  }
+  .cartao-link:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--sombra);
+  }
+  .chip {
+    @apply rabisco inline-flex items-center justify-center gap-1 bg-white px-3 py-2 text-sm font-semibold dark:bg-slate-900;
+  }
+  .chip[aria-current="page"] {
+    @apply bg-blush text-tinta;
+    box-shadow: 2px 2px 0 var(--sombra);
+  }
   .campo {
-    @apply rounded border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100;
+    @apply rounded-lg border-2 border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100;
+  }
+  .campo:focus {
+    @apply border-tinta outline-none dark:border-slate-100;
   }
   .botao {
-    @apply inline-block rounded bg-cyan-700 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-800 disabled:opacity-60;
+    @apply rabisco inline-block bg-tinta px-4 py-2 text-center text-sm font-bold text-white hover:bg-black disabled:opacity-60 dark:bg-blush dark:text-tinta;
+  }
+  .botao-sec {
+    @apply rabisco inline-block bg-white px-4 py-2 text-center text-sm font-semibold hover:bg-blush-claro dark:bg-slate-900;
   }
   .rotulo {
     @apply flex flex-col gap-1 text-sm;
   }
   .grupo {
-    @apply grid gap-4 rounded border border-slate-200 p-4 sm:grid-cols-2 dark:border-slate-800;
+    @apply rabisco grid gap-4 p-4 sm:grid-cols-2;
   }
   .grupo > legend {
-    @apply px-1 text-sm font-semibold;
+    @apply px-1 font-mao text-lg;
   }
   .tabela {
     @apply w-full text-left text-sm;
   }
   .tabela th {
-    @apply border-b border-slate-200 py-2 pr-4 font-semibold dark:border-slate-700;
+    @apply border-b-2 border-tinta py-2 pr-4 font-bold dark:border-slate-300;
   }
   .tabela td {
-    @apply border-b border-slate-100 py-2 pr-4 dark:border-slate-800;
+    @apply border-b border-slate-200 py-2 pr-4 dark:border-slate-800;
   }
   .selo-ok {
-    @apply rounded bg-green-100 px-2 py-0.5 text-xs text-green-800;
+    @apply rounded-full border border-tinta bg-menta px-2 py-0.5 text-xs text-tinta;
   }
   .selo-alerta {
-    @apply rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-900;
+    @apply rounded-full border border-tinta bg-sol px-2 py-0.5 text-xs text-tinta;
+  }
+  .titulo-secao {
+    @apply font-mao text-2xl leading-tight;
+  }
+  /* Sublinhado de marca-texto rosa, como as bochechas do ícone. */
+  .marca-texto {
+    background: linear-gradient(
+      transparent 58%,
+      var(--color-blush) 58%,
+      var(--color-blush) 88%,
+      transparent 88%
+    );
+    padding-inline: 2px;
   }
 }

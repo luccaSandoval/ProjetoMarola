@@ -1,16 +1,26 @@
+import { Carinha, humorDaNota } from "@/components/ui/Carinha";
+
+export const fmtNota = (n: number) => n.toFixed(1).replace(".", ",");
+
+/** Classe de fundo pela faixa da nota (menta / sol / coral), texto sempre em tinta. */
 export function corNota(nota: number) {
-  if (nota >= 7.5) return "bg-emerald-600 text-white";
-  if (nota >= 5) return "bg-amber-500 text-slate-900";
-  return "bg-rose-600 text-white";
+  if (nota >= 7.5) return "bg-menta text-tinta";
+  if (nota >= 5) return "bg-sol text-tinta";
+  return "bg-coral text-tinta";
 }
 
+/** Nota com a carinha: o humor do mascote mostra se a praia está boa. */
 export function Nota({ nota, grande = false }: { nota: number; grande?: boolean }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-full font-bold tabular-nums ${corNota(nota)} ${grande ? "h-16 w-16 text-2xl" : "h-11 w-11 text-base"}`}
-      aria-label={`Nota ${nota.toFixed(1)} de 10`}
+      className="flex shrink-0 flex-col items-center"
+      aria-label={`Nota ${fmtNota(nota)} de 10`}
+      role="img"
     >
-      {nota.toFixed(1).replace(".", ",")}
+      <Carinha humor={humorDaNota(nota)} tamanho={grande ? 72 : 46} />
+      <span className={`font-mao leading-none ${grande ? "mt-1 text-3xl" : "mt-0.5 text-xl"}`}>
+        {fmtNota(nota)}
+      </span>
     </span>
   );
 }

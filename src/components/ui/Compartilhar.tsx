@@ -27,17 +27,14 @@ export function Compartilhar({ texto, url }: { texto: string; url: string }) {
       <button onClick={compartilhar} className="botao">
         Compartilhar
       </button>
-      <button
-        onClick={copiar}
-        className="rounded border border-slate-300 px-4 py-2 text-sm dark:border-slate-700"
-      >
+      <button onClick={copiar} className="botao-sec">
         {copiado ? "Copiado!" : "Copiar texto para WhatsApp"}
       </button>
       <a
         href={`https://wa.me/?text=${encodeURIComponent(texto)}`}
         target="_blank"
         rel="noreferrer"
-        className="rounded border border-slate-300 px-4 py-2 text-sm dark:border-slate-700"
+        className="botao-sec"
       >
         Enviar no WhatsApp
       </a>
