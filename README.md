@@ -39,14 +39,38 @@ Abra http://localhost:3000.
 
 ### Banco de dados (Supabase)
 
+As migrations ficam em `supabase/migrations/` e o seed em `supabase/seed.sql`.
+
 **Opção A — Supabase na nuvem, plano gratuito (recomendado, não precisa de Docker):**
 
 1. Crie um projeto em https://supabase.com/dashboard.
 2. Em _Project Settings → API_, copie a URL, a `anon key` e a `service_role key` para o `.env.local`.
-3. Aplique as migrations e o seed (detalhes na seção do banco, adicionada na etapa 1).
+3. Vincule o projeto e aplique migrations + seed:
 
-**Opção B — Supabase 100% local:** requer Docker e a
-[Supabase CLI](https://supabase.com/docs/guides/local-development) (`supabase start`).
+   ```bash
+   npx supabase login
+   npx supabase link --project-ref SEU_PROJECT_REF
+   npx supabase db push --include-seed
+   ```
+
+4. Em _Authentication → Sign In / Providers_, habilite **Anonymous sign-ins** (usado nos reportes).
+
+**Opção B — Supabase 100% local:** requer Docker.
+
+```bash
+npx supabase start      # sobe o stack local e mostra URL e chaves
+npm run db:reset        # recria o banco com migrations + seed
+```
+
+Use a URL `http://127.0.0.1:54321` e as chaves exibidas pelo `supabase start` no `.env.local`.
+
+### Criar o primeiro administrador
+
+```bash
+npm run admin:criar -- voce@exemplo.com "uma-senha-forte"
+```
+
+Depois acesse http://localhost:3000/admin.
 
 ## Variáveis de ambiente
 
@@ -55,14 +79,16 @@ para o repositório (está no `.gitignore`).
 
 ## Scripts
 
-| Comando                       | O que faz                     |
-| ----------------------------- | ----------------------------- |
-| `npm run dev`                 | Servidor de desenvolvimento   |
-| `npm run build` / `npm start` | Build e servidor de produção  |
-| `npm run lint`                | ESLint                        |
-| `npm run typecheck`           | Checagem de tipos             |
-| `npm test`                    | Testes (Vitest)               |
-| `npm run format`              | Formata o código com Prettier |
+| Comando                       | O que faz                                |
+| ----------------------------- | ---------------------------------------- |
+| `npm run dev`                 | Servidor de desenvolvimento              |
+| `npm run build` / `npm start` | Build e servidor de produção             |
+| `npm run lint`                | ESLint                                   |
+| `npm run typecheck`           | Checagem de tipos                        |
+| `npm test`                    | Testes (Vitest)                          |
+| `npm run format`              | Formata o código com Prettier            |
+| `npm run db:reset`            | Recria o banco local (migrations + seed) |
+| `npm run admin:criar`         | Cria/promove um usuário admin            |
 
 ## Estrutura de pastas
 
