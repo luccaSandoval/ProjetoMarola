@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { exigirAdmin } from "@/lib/admin";
 import { FONTES } from "@/lib/ingestao";
-import { rodarIngestao } from "../acoes";
+import { corrigirBalneabilidade, rodarIngestao } from "../acoes";
 
 export const metadata: Metadata = { title: "Dados públicos · admin" };
 
@@ -28,6 +28,15 @@ export default async function AdminDados() {
     .order("iniciado_em", { ascending: false })
     .limit(30);
   const ingestoes = (data ?? []) as Ingestao[];
+  const { data: aguas } = await supabase
+    .from("praias")
+    .select("id, nome, balneabilidade(status, data_amostra, fonte)")
+    .order("nome");
+  type LinhaAgua = {
+    id: string;
+    nome: string;
+    balneabilidade: { status: string; data_amostra: string | null; fonte: string } | null;
+  };
 
   return (
     <section>
@@ -43,7 +52,42 @@ export default async function AdminDados() {
           </form>
         ))}
       </div>
-      <div className="mt-6 overflow-x-auto">
+      <h2 className="mt-8 font-semibold">Balneabilidade (correção manual)</h2>
+      <p className="text-xs text-slate-500">
+        Uma correção manual vale até a próxima importação da CETESB.
+      </p>
+      <div className="mt-2 overflow-x-auto">
+        <table className="tabela">
+          <tbody>
+            {((aguas ?? []) as unknown as LinhaAgua[]).map((p) => (
+              <tr key={p.id}>
+                <td>{p.nome}</td>
+                <td className="text-xs text-slate-500">
+                  {p.balneabilidade?.fonte ?? "—"}
+                  {p.balneabilidade?.data_amostra && ` · ${p.balneabilidade.data_amostra}`}
+                </td>
+                <td>
+                  <form action={corrigirBalneabilidade.bind(null, p.id)} className="flex gap-2">
+                    <select
+                      name="status"
+                      defaultValue={p.balneabilidade?.status ?? "sem_dados"}
+                      className="campo"
+                    >
+                      <option value="propria">Própria</option>
+                      <option value="impropria">Imprópria</option>
+                      <option value="sem_dados">Sem dados</option>
+                    </select>
+                    <button className="rounded border px-2 text-xs">Salvar</button>
+                  </form>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 className="mt-8 font-semibold">Histórico de importações</h2>
+      <div className="mt-2 overflow-x-auto">
         <table className="tabela">
           <thead>
             <tr>

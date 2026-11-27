@@ -5,6 +5,8 @@ const LINKS = [
   { href: "/admin/praias", rotulo: "Praias" },
   { href: "/admin/estacionamentos", rotulo: "Estacionamentos" },
   { href: "/admin/anunciantes", rotulo: "Anunciantes" },
+  { href: "/admin/calendario", rotulo: "Calendário" },
+  { href: "/admin/motor", rotulo: "Pesos do motor" },
   { href: "/admin/dados", rotulo: "Dados públicos" },
 ];
 
