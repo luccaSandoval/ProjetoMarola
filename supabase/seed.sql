@@ -53,3 +53,24 @@ values
     array['sossego', 'trilha'], '{"quiosques": true, "estacionamento": false, "banheiro": false}', 2,
     'Vila caiçara dentro do Parque Estadual, mar calmo.', array['UBPC017']::text[])
 on conflict (slug) do nothing;
+
+-- Calendário inicial (A VALIDAR: datas municipais e multiplicadores são estimativas).
+insert into public.calendario (inicio, fim, tipo, nome, multiplicador) values
+  ('2026-12-15', '2027-02-28', 'temporada', 'Temporada de verão', 1.3),
+  ('2027-07-01', '2027-07-31', 'temporada', 'Férias de julho', 1.15),
+  ('2026-12-24', '2026-12-25', 'feriado', 'Natal', 1.7),
+  ('2026-12-30', '2027-01-01', 'feriado', 'Réveillon', 2.2),
+  ('2027-02-06', '2027-02-10', 'feriado', 'Carnaval', 2.2),
+  ('2027-03-26', '2027-03-28', 'feriado', 'Semana Santa', 1.8),
+  ('2027-04-21', '2027-04-21', 'feriado', 'Tiradentes', 1.6),
+  ('2027-05-01', '2027-05-01', 'feriado', 'Dia do Trabalho', 1.6),
+  ('2027-05-27', '2027-05-30', 'feriado', 'Corpus Christi', 1.7),
+  ('2027-06-29', '2027-06-29', 'feriado', 'São Pedro (feriado municipal)', 1.3),
+  ('2027-07-09', '2027-07-09', 'feriado', 'Revolução Constitucionalista', 1.5),
+  ('2027-09-07', '2027-09-07', 'feriado', 'Independência', 1.6),
+  ('2027-10-12', '2027-10-12', 'feriado', 'Nossa Senhora Aparecida', 1.6),
+  ('2027-10-28', '2027-10-28', 'feriado', 'Aniversário de Ubatuba', 1.3),
+  ('2027-11-02', '2027-11-02', 'feriado', 'Finados', 1.5),
+  ('2027-11-15', '2027-11-15', 'feriado', 'Proclamação da República', 1.6),
+  ('2027-11-20', '2027-11-20', 'feriado', 'Consciência Negra', 1.6),
+  ('2027-12-24', '2027-12-25', 'feriado', 'Natal', 1.7);

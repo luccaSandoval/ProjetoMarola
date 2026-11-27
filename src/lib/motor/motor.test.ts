@@ -199,6 +199,16 @@ describe("geral", () => {
     expect(r.nota).toBe(0);
   });
 
+  it("alerta reportado de bandeira vermelha penaliza família mais que surf", () => {
+    const fam = avaliarPraia(entrada({ alertasReportados: ["bandeira_vermelha"] }));
+    const semAlerta = avaliarPraia(entrada({}));
+    expect(semAlerta.nota - fam.nota).toBeCloseTo(
+      PESOS_PADRAO.alertasReportados.bandeira_vermelha.familia,
+      1,
+    );
+    expect(fam.alertas.some((a) => a.tipo === "reportado")).toBe(true);
+  });
+
   it("chuva forte gera alerta", () => {
     const r = avaliarPraia(entrada({ horas: horas({ chuvaProb: 80 }) }));
     expect(r.alertas.map((a) => a.tipo)).toContain("chuva");

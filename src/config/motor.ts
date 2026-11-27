@@ -33,6 +33,13 @@ export const PESOS_PADRAO = {
     semDados: 0.5,
   },
 
+  /** Alertas reportados por usuários (bandeira vermelha etc.), penalidade por perfil. */
+  alertasReportados: {
+    bandeira_vermelha: { familia: 4, surf: 1, sossego: 3 },
+    agua_viva: { familia: 2, surf: 0.5, sossego: 1.5 },
+    mar_agitado: { familia: 2.5, surf: 0, sossego: 1.5 },
+  },
+
   familia: {
     base: 9, // nota de partida; estrutura pode somar até +1
     ondaTranquilaM: 0.4, // até aqui, sem penalidade

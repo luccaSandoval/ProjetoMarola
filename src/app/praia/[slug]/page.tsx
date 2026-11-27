@@ -11,6 +11,11 @@ import { horariosSol } from "@/lib/fontes/sol";
 import { avaliarPraia, PERFIS_USUARIO } from "@/lib/motor";
 import { carregarDadosDoDia, entradaMotor } from "@/lib/painel";
 import { ROTULOS } from "@/lib/tipos";
+import { BlocoReporte } from "@/components/reportes/BlocoReporte";
+import { MeusAvisos, RegistrarVisualizacoes } from "@/components/reportes/Visualizacoes";
+import { CONFIG_LOTACAO } from "@/config/lotacao";
+import { rotuloLotacao } from "@/lib/lotacao";
+import { descreverReporte, OPCOES_ALERTA, OPCOES_LOTACAO, tempoRelativo } from "@/lib/reportes";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +25,18 @@ export async function generateMetadata({ params }: PageProps<"/praia/[slug]">): 
   const d = dados.praias.find((p) => p.praia.slug === slug);
   return { title: d ? `${d.praia.nome} hoje` : "Praia" };
 }
+
+const LOTACAO = {
+  vazia: { texto: "Vazia", classe: "bg-emerald-100 text-emerald-900" },
+  ok: { texto: "Movimento ok", classe: "bg-amber-100 text-amber-900" },
+  lotada: { texto: "Lotada", classe: "bg-rose-100 text-rose-900" },
+};
+
+const FONTE_LOTACAO = {
+  estimativa: "Estimativa pelo dia, horário e clima.",
+  misto: "Estimativa ajustada por avisos recentes de banhistas.",
+  reportes: "Baseado em avisos recentes de banhistas.",
+};
 
 const AGUA = {
   propria: { texto: "Própria para banho", classe: "bg-emerald-100 text-emerald-900" },
@@ -109,6 +126,44 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="mt-6">
+          <h2 className="font-semibold">Lotação agora</h2>
+          <p
+            className={`mt-2 inline-block rounded-lg px-3 py-2 text-sm font-semibold ${LOTACAO[rotuloLotacao(d.lotacaoPraia)].classe}`}
+          >
+            {LOTACAO[rotuloLotacao(d.lotacaoPraia)].texto}
+          </p>
+          <p className="mt-1 text-xs text-slate-500">
+            {FONTE_LOTACAO[d.fonteLotacao]}
+            {dados.periodosAtivos.length > 0 &&
+              ` Hoje: ${dados.periodosAtivos.map((p) => p.nome).join(", ")}.`}
+          </p>
+          {d.reportes.length > 0 && (
+            <ul className="mt-3 flex flex-col gap-1 text-sm">
+              {d.reportes.slice(0, 6).map((r) => (
+                <li key={r.id} className="flex justify-between gap-2">
+                  <span>{descreverReporte(r.tipo, r.valor, r.preco)}</span>
+                  <span className="text-xs text-slate-500">{tempoRelativo(r.criado_em)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <RegistrarVisualizacoes ids={d.reportes.map((r) => r.id)} />
+          <div className="mt-3">
+            <BlocoReporte
+              praiaId={praia.id}
+              lat={praia.lat}
+              lng={praia.lng}
+              raioM={CONFIG_LOTACAO.reportes.raioReporteM}
+              grupos={[
+                { titulo: "Como está a praia?", opcoes: OPCOES_LOTACAO },
+                { titulo: "Algum alerta?", opcoes: OPCOES_ALERTA },
+              ]}
+            />
+            <MeusAvisos praiaId={praia.id} />
+          </div>
         </section>
 
         <section className="mt-6">
