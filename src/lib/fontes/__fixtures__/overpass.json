@@ -1,0 +1,49 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API (fixture de exemplo, formato real)",
+  "elements": [
+    {
+      "type": "node",
+      "id": 1001,
+      "lat": -23.4731,
+      "lon": -45.0662,
+      "tags": { "amenity": "parking", "parking": "street_side" }
+    },
+    {
+      "type": "way",
+      "id": 2002,
+      "center": { "lat": -23.4718, "lon": -45.0689 },
+      "tags": {
+        "amenity": "parking",
+        "name": "Estacionamento do Zé",
+        "fee": "yes",
+        "capacity": "60"
+      }
+    },
+    {
+      "type": "way",
+      "id": 2003,
+      "center": { "lat": -23.4741, "lon": -45.0701 },
+      "tags": { "amenity": "parking", "name": "Pousada Maré Mansa", "access": "customers" }
+    },
+    {
+      "type": "way",
+      "id": 2004,
+      "center": { "lat": -23.4722, "lon": -45.065 },
+      "tags": { "amenity": "parking", "access": "private" }
+    },
+    { "type": "node", "id": 1005, "lat": -23.3, "lon": -44.7, "tags": { "amenity": "parking" } },
+    {
+      "type": "way",
+      "id": 2006,
+      "center": { "lat": -23.465, "lon": -45.056 },
+      "tags": { "amenity": "parking", "fee": "no", "capacity": "abc" }
+    },
+    {
+      "type": "way",
+      "id": 2002,
+      "center": { "lat": -23.4718, "lon": -45.0689 },
+      "tags": { "amenity": "parking", "name": "Estacionamento do Zé", "fee": "yes" }
+    }
+  ]
+}
