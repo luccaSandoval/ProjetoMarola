@@ -14,7 +14,9 @@ export function RegistrarVisualizacoes({ ids }: { ids: string[] }) {
     } catch {}
     const novos = ids.filter((id) => !vistos.includes(id));
     if (novos.length === 0) return;
-    void clienteNavegador().rpc("registrar_visualizacoes", { p_ids: novos });
+    void clienteNavegador()
+      .rpc("registrar_visualizacoes", { p_ids: novos })
+      .then(() => undefined);
     try {
       sessionStorage.setItem("marola:vistos", JSON.stringify([...vistos, ...novos].slice(-200)));
     } catch {}
