@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { exigirAdmin } from "@/lib/admin";
 import { executarIngestao, type Fonte } from "@/lib/ingestao";
 import { clienteServico } from "@/lib/supabase/servico";
+import { lerFormularioEstacionamento } from "@/lib/estacionamento/formulario";
 import { lerFormularioPraia } from "@/lib/praias/formulario";
 import { criarClienteServidor } from "@/lib/supabase/server";
 
@@ -24,6 +25,15 @@ export async function sair() {
   redirect("/admin/login");
 }
 
+function errosPorCampo(issues: { path: PropertyKey[]; message: string }[]) {
+  const erros: Record<string, string[]> = {};
+  for (const issue of issues) {
+    const campo = String(issue.path[0] ?? "geral");
+    (erros[campo] ??= []).push(issue.message);
+  }
+  return erros;
+}
+
 export type EstadoFormulario = { erro?: string; erros?: Record<string, string[]>; ok?: boolean };
 
 export async function salvarPraia(
@@ -33,14 +43,8 @@ export async function salvarPraia(
 ): Promise<EstadoFormulario> {
   const { supabase } = await exigirAdmin();
   const r = lerFormularioPraia(form);
-  if (!r.success) {
-    const erros: Record<string, string[]> = {};
-    for (const issue of r.error.issues) {
-      const campo = String(issue.path[0] ?? "geral");
-      (erros[campo] ??= []).push(issue.message);
-    }
-    return { erro: "Corrija os campos destacados.", erros };
-  }
+  if (!r.success)
+    return { erro: "Corrija os campos destacados.", erros: errosPorCampo(r.error.issues) };
   const consulta = id
     ? supabase.from("praias").update(r.data).eq("id", id).select("id").single()
     : supabase.from("praias").insert(r.data).select("id").single();
@@ -56,4 +60,34 @@ export async function rodarIngestao(fonte: Fonte) {
   // A escrita usa a service role (as tabelas de cache não aceitam escrita via RLS).
   await executarIngestao(clienteServico(), fonte);
   revalidatePath("/", "layout");
+}
+
+export async function salvarEstacionamento(
+  id: string | null,
+  _estado: EstadoFormulario,
+  form: FormData,
+): Promise<EstadoFormulario> {
+  const { supabase } = await exigirAdmin();
+  const r = lerFormularioEstacionamento(form);
+  if (!r.success)
+    return { erro: "Corrija os campos destacados.", erros: errosPorCampo(r.error.issues) };
+  const consulta = id
+    ? supabase.from("estacionamentos").update(r.data).eq("id", id).select("id").single()
+    : supabase
+        .from("estacionamentos")
+        .insert({ ...r.data, fonte: "manual" })
+        .select("id")
+        .single();
+  const { data, error } = await consulta;
+  if (error) return { erro: `Não foi possível salvar: ${error.message}` };
+  revalidatePath("/", "layout");
+  if (!id) redirect(`/admin/estacionamentos/${data.id}`);
+  return { ok: true };
+}
+
+export async function removerEstacionamento(id: string) {
+  const { supabase } = await exigirAdmin();
+  await supabase.from("estacionamentos").delete().eq("id", id);
+  revalidatePath("/", "layout");
+  redirect("/admin/estacionamentos");
 }
