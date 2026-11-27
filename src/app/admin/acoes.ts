@@ -1,0 +1,50 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { exigirAdmin } from "@/lib/admin";
+import { lerFormularioPraia } from "@/lib/praias/formulario";
+import { criarClienteServidor } from "@/lib/supabase/server";
+
+export async function entrar(form: FormData) {
+  const supabase = await criarClienteServidor();
+  const { error } = await supabase.auth.signInWithPassword({
+    email: String(form.get("email") ?? ""),
+    password: String(form.get("senha") ?? ""),
+  });
+  if (error) redirect("/admin/login?erro=credenciais");
+  redirect("/admin");
+}
+
+export async function sair() {
+  const supabase = await criarClienteServidor();
+  await supabase.auth.signOut();
+  redirect("/admin/login");
+}
+
+export type EstadoFormulario = { erro?: string; erros?: Record<string, string[]>; ok?: boolean };
+
+export async function salvarPraia(
+  id: string | null,
+  _estado: EstadoFormulario,
+  form: FormData,
+): Promise<EstadoFormulario> {
+  const { supabase } = await exigirAdmin();
+  const r = lerFormularioPraia(form);
+  if (!r.success) {
+    const erros: Record<string, string[]> = {};
+    for (const issue of r.error.issues) {
+      const campo = String(issue.path[0] ?? "geral");
+      (erros[campo] ??= []).push(issue.message);
+    }
+    return { erro: "Corrija os campos destacados.", erros };
+  }
+  const consulta = id
+    ? supabase.from("praias").update(r.data).eq("id", id).select("id").single()
+    : supabase.from("praias").insert(r.data).select("id").single();
+  const { data, error } = await consulta;
+  if (error) return { erro: `Não foi possível salvar: ${error.message}` };
+  revalidatePath("/", "layout");
+  if (!id) redirect(`/admin/praias/${data.id}`);
+  return { ok: true };
+}

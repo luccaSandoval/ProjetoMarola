@@ -27,3 +27,37 @@ body {
     Roboto,
     sans-serif;
 }
+
+/* Componentes utilitários provisórios (identidade visual virá depois). */
+@layer components {
+  .campo {
+    @apply rounded border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100;
+  }
+  .botao {
+    @apply inline-block rounded bg-cyan-700 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-800 disabled:opacity-60;
+  }
+  .rotulo {
+    @apply flex flex-col gap-1 text-sm;
+  }
+  .grupo {
+    @apply grid gap-4 rounded border border-slate-200 p-4 sm:grid-cols-2 dark:border-slate-800;
+  }
+  .grupo > legend {
+    @apply px-1 text-sm font-semibold;
+  }
+  .tabela {
+    @apply w-full text-left text-sm;
+  }
+  .tabela th {
+    @apply border-b border-slate-200 py-2 pr-4 font-semibold dark:border-slate-700;
+  }
+  .tabela td {
+    @apply border-b border-slate-100 py-2 pr-4 dark:border-slate-800;
+  }
+  .selo-ok {
+    @apply rounded bg-green-100 px-2 py-0.5 text-xs text-green-800;
+  }
+  .selo-alerta {
+    @apply rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-900;
+  }
+}
