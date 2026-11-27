@@ -13,3 +13,4 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Motor "Qual praia hoje?" com regras transparentes por perfil (família, surf, sossego), pesos em `src/config/motor.ts` e sobrescrita pelo banco.
 - Home com seletor de perfil, ranking do dia e mapa; página da praia com nota, motivos, mar, maré, sol e água.
 - Lotação estimada (dia da semana, calendário de feriados/temporada, horário, clima) e reportes colaborativos de 1 toque com expiração, anti-spam, reputação e contador de visualizações.
+- Estacionamento: admin de pontos, bloco "Onde estacionar" com mapa, status por ponto (estimativa + reportes), preço reportado, dica de horário de chegada e "como chegar" via Google Maps/Waze.
