@@ -39,3 +39,8 @@ export function horaDoDia(d: Date = new Date()) {
 export function diaDaSemana(d: Date = new Date()) {
   return new Date(`${dataLocal(d)}T12:00:00-03:00`).getUTCDay();
 }
+
+/** "sexta-feira, 27 de novembro" → "Sexta-feira, 27 de novembro". */
+export function primeiraMaiuscula(texto: string) {
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}

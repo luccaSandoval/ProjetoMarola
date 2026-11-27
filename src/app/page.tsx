@@ -3,6 +3,7 @@ import { MapaPraias } from "@/components/mapa/Mapa";
 import { Nota } from "@/components/ui/Nota";
 import { Rodape } from "@/components/ui/Rodape";
 import { lerPerfil, ROTULO_PERFIL, SeletorPerfil } from "@/components/ui/SeletorPerfil";
+import { primeiraMaiuscula } from "@/lib/datas";
 import { horariosSol } from "@/lib/fontes/sol";
 import { carregarDadosDoDia, rankingDoDia } from "@/lib/painel";
 import { ROTULOS } from "@/lib/tipos";
@@ -25,10 +26,13 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     <>
       <main className="mx-auto w-full max-w-xl flex-1 px-4 pt-6">
         <header>
-          <p className="text-sm capitalize text-slate-500">
-            {hoje} · ☀️ {sol.nascer} – {sol.por}
+          <p className="text-sm text-slate-500">
+            {primeiraMaiuscula(hoje)} · ☀️ {sol.nascer} – {sol.por}
           </p>
           <h1 className="mt-1 text-2xl font-bold">Qual praia hoje em Ubatuba?</h1>
+          <Link href="/boletim" className="text-sm text-cyan-800 underline dark:text-cyan-400">
+            Ver o boletim de hoje para compartilhar
+          </Link>
         </header>
 
         <div className="mt-4">
