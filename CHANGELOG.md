@@ -15,3 +15,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Lotação estimada (dia da semana, calendário de feriados/temporada, horário, clima) e reportes colaborativos de 1 toque com expiração, anti-spam, reputação e contador de visualizações.
 - Estacionamento: admin de pontos, bloco "Onde estacionar" com mapa, status por ponto (estimativa + reportes), preço reportado, dica de horário de chegada e "como chegar" via Google Maps/Waze.
 - Anunciantes: cadastro pelo admin com período ativo, card "Patrocinado" na página da praia e no bloco de estacionamento, contagem de visualizações e cliques por dia.
+- Boletim público do dia (cartão para print + texto para WhatsApp), PWA instalável com modo offline básico, admin de calendário, pesos do motor e correção manual de balneabilidade.
+
+### Corrigido
+
+- Contador de visualizações dos avisos (as chamadas não eram enviadas).

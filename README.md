@@ -198,7 +198,41 @@ No GitHub: _Settings → Rules → Rulesets → New branch ruleset_, alvo `main`
 - ✅ Require status checks to pass → adicione o check **`verificar`** (do workflow CI)
 - (opcional) Require branches to be up to date before merging
 
+## Telas
+
+| Rota            | O que é                                                                                                              |
+| --------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `/`             | Perfil (família/surf/sossego) → ranking das praias de hoje + mapa                                                    |
+| `/praia/[slug]` | Nota e motivos, alertas, lotação + reportes, onde estacionar, mar/tempo/maré/sol, água, destaque patrocinado         |
+| `/boletim`      | Boletim do dia em formato de cartão (print para Instagram) + texto pronto para WhatsApp                              |
+| `/admin`        | Praias, estacionamentos, anunciantes, calendário, pesos do motor, dados públicos e correção manual de balneabilidade |
+
+O app é uma **PWA instalável** (manifest + service worker em `public/sw.js`). O service worker
+só é registrado no build de produção, e páginas já visitadas abrem sem sinal.
+
 ## Deploy
 
-Por enquanto o app roda **apenas localmente** (`npm run build && npm start`). A documentação de
-hospedagem será adicionada quando decidirmos o provedor.
+Por enquanto o app roda **apenas localmente**. Para rodar em modo produção numa máquina:
+
+```bash
+npm ci
+npm run build
+npm start                    # servidor em http://localhost:3000
+npm run ingerir:agendado     # em outro terminal: mantém mar/tempo e balneabilidade atualizados
+```
+
+Em vez do agendador, dá para usar o `cron` do sistema chamando a rota protegida:
+
+```cron
+# a cada 2 horas
+0 */2 * * * curl -s -H "Authorization: Bearer SEU_CRON_SECRET" http://localhost:3000/api/cron/todas
+```
+
+Checklist antes de abrir para o público (quando houver hospedagem):
+
+- [ ] Projeto Supabase de produção com migrations aplicadas e **login anônimo habilitado**
+- [ ] `CRON_SECRET` forte e agendamento da ingestão configurado
+- [ ] Provedor de tiles de mapa próprio (`NEXT_PUBLIC_MAP_TILE_URL`), já que o servidor do OSM não é para produção
+- [ ] Licença comercial do Open-Meteo (`OPEN_METEO_API_KEY`) se houver anunciantes
+- [ ] Política de privacidade (LGPD) publicada
+- [ ] `NEXT_PUBLIC_REPORTE_IGNORAR_DISTANCIA` **desligado**
