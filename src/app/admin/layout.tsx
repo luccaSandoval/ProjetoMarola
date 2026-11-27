@@ -4,6 +4,7 @@ import { sair } from "./acoes";
 const LINKS = [
   { href: "/admin/praias", rotulo: "Praias" },
   { href: "/admin/estacionamentos", rotulo: "Estacionamentos" },
+  { href: "/admin/anunciantes", rotulo: "Anunciantes" },
   { href: "/admin/dados", rotulo: "Dados públicos" },
 ];
 

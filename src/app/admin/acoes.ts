@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { exigirAdmin } from "@/lib/admin";
 import { executarIngestao, type Fonte } from "@/lib/ingestao";
 import { clienteServico } from "@/lib/supabase/servico";
+import { lerFormularioAnunciante } from "@/lib/anunciantes";
 import { lerFormularioEstacionamento } from "@/lib/estacionamento/formulario";
 import { lerFormularioPraia } from "@/lib/praias/formulario";
 import { criarClienteServidor } from "@/lib/supabase/server";
@@ -90,4 +91,23 @@ export async function removerEstacionamento(id: string) {
   await supabase.from("estacionamentos").delete().eq("id", id);
   revalidatePath("/", "layout");
   redirect("/admin/estacionamentos");
+}
+
+export async function salvarAnunciante(
+  id: string | null,
+  _estado: EstadoFormulario,
+  form: FormData,
+): Promise<EstadoFormulario> {
+  const { supabase } = await exigirAdmin();
+  const r = lerFormularioAnunciante(form);
+  if (!r.success)
+    return { erro: "Corrija os campos destacados.", erros: errosPorCampo(r.error.issues) };
+  const consulta = id
+    ? supabase.from("anunciantes").update(r.data).eq("id", id).select("id").single()
+    : supabase.from("anunciantes").insert(r.data).select("id").single();
+  const { data, error } = await consulta;
+  if (error) return { erro: `Não foi possível salvar: ${error.message}` };
+  revalidatePath("/", "layout");
+  if (!id) redirect(`/admin/anunciantes/${data.id}`);
+  return { ok: true };
 }
