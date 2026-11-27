@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { RegistrarSW } from "@/components/pwa/RegistrarSW";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -6,6 +7,15 @@ export const metadata: Metadata = {
   description:
     "Descubra qual praia de Ubatuba está boa hoje para você: mar, água, lotação e estacionamento.",
   applicationName: "Marola",
+  appleWebApp: { capable: true, title: "Marola", statusBarStyle: "default" },
+  icons: {
+    icon: [
+      { url: "/icone.svg", type: "image/svg+xml" },
+      { url: "/icone-192.png", sizes: "192x192" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -17,7 +27,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className="h-full antialiased">
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        <RegistrarSW />
+      </body>
     </html>
   );
 }
