@@ -1,0 +1,175 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Nota } from "@/components/ui/Nota";
+import { Rodape } from "@/components/ui/Rodape";
+import { lerPerfil, ROTULO_PERFIL, SeletorPerfil } from "@/components/ui/SeletorPerfil";
+import { descreverTempo, fmtDir, fmtNum } from "@/lib/clima";
+import { horaLocal } from "@/lib/datas";
+import { extremosMare, tendenciaMare } from "@/lib/fontes/mare";
+import { horariosSol } from "@/lib/fontes/sol";
+import { avaliarPraia, PERFIS_USUARIO } from "@/lib/motor";
+import { carregarDadosDoDia, entradaMotor } from "@/lib/painel";
+import { ROTULOS } from "@/lib/tipos";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: PageProps<"/praia/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const dados = await carregarDadosDoDia();
+  const d = dados.praias.find((p) => p.praia.slug === slug);
+  return { title: d ? `${d.praia.nome} hoje` : "Praia" };
+}
+
+const AGUA = {
+  propria: { texto: "Própria para banho", classe: "bg-emerald-100 text-emerald-900" },
+  impropria: { texto: "IMPRÓPRIA para banho", classe: "bg-rose-100 text-rose-900" },
+  sem_dados: { texto: "Sem boletim recente", classe: "bg-slate-100 text-slate-700" },
+};
+
+function Info({ rotulo, valor }: { rotulo: string; valor: string }) {
+  return (
+    <div className="rounded-lg bg-slate-100 p-2 dark:bg-slate-800">
+      <dt className="text-xs text-slate-500">{rotulo}</dt>
+      <dd className="font-semibold">{valor}</dd>
+    </div>
+  );
+}
+
+export default async function PaginaPraia({ params, searchParams }: PageProps<"/praia/[slug]">) {
+  const { slug } = await params;
+  const perfil = lerPerfil((await searchParams).perfil);
+  const dados = await carregarDadosDoDia();
+  const d = dados.praias.find((p) => p.praia.slug === slug);
+  if (!d) notFound();
+
+  const { praia } = d;
+  const resultado = avaliarPraia(entradaMotor(d, perfil, dados.data), dados.pesos);
+  const outros = PERFIS_USUARIO.filter((p) => p !== perfil).map((p) => ({
+    perfil: p,
+    nota: avaliarPraia(entradaMotor(d, p, dados.data), dados.pesos).nota,
+  }));
+  const agora = horaLocal();
+  const horaAtual = d.horas.find((h) => h.t === agora) ?? null;
+  const c = resultado.condicoes;
+  const mares = extremosMare(d.horas)
+    .filter((m) => m.t >= agora)
+    .slice(0, 2);
+  const tendencia = tendenciaMare(d.horas, agora);
+  const sol = horariosSol(new Date(), praia.lat, praia.lng);
+  const agua = AGUA[d.agua.status];
+
+  return (
+    <>
+      <main className="mx-auto w-full max-w-xl flex-1 px-4 pt-6">
+        <Link
+          href={`/?perfil=${perfil}`}
+          className="text-sm text-cyan-800 hover:underline dark:text-cyan-400"
+        >
+          ← Todas as praias
+        </Link>
+        <header className="mt-2 flex items-center gap-4">
+          <Nota nota={resultado.nota} grande />
+          <div>
+            <h1 className="text-2xl font-bold">{praia.nome}</h1>
+            <p className="text-sm text-slate-500">
+              {ROTULOS.regiao[praia.regiao]} · {ROTULOS.abrigo[praia.abrigo]} ·{" "}
+              {outros
+                .map(
+                  (o) => `${ROTULO_PERFIL[o.perfil].nome} ${o.nota.toFixed(1).replace(".", ",")}`,
+                )
+                .join(" · ")}
+            </p>
+          </div>
+        </header>
+
+        <div className="mt-4">
+          <SeletorPerfil atual={perfil} base={`/praia/${praia.slug}`} />
+        </div>
+
+        {resultado.alertas.map((a) => (
+          <p
+            key={a.tipo}
+            role="alert"
+            className={`mt-3 rounded-lg p-3 text-sm font-semibold ${a.tipo === "agua_impropria" ? "bg-rose-600 text-white" : "bg-amber-100 text-amber-900"}`}
+          >
+            ⚠️ {a.texto}
+          </p>
+        ))}
+
+        <section className="mt-4">
+          <h2 className="font-semibold">Por que essa nota?</h2>
+          <ul className="mt-2 flex flex-col gap-1 text-sm">
+            {resultado.motivos.map((m, i) => (
+              <li key={i} className="flex gap-2">
+                <span aria-hidden>
+                  {m.efeito === "positivo" ? "✅" : m.efeito === "negativo" ? "🔻" : "•"}
+                </span>
+                <span>{m.texto}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-6">
+          <h2 className="font-semibold">Mar e tempo</h2>
+          <dl className="mt-2 grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
+            <Info rotulo="Onda aqui (estimada)" valor={fmtNum(c.ondaEfetivaM, 1, " m")} />
+            <Info
+              rotulo="Swell ao largo"
+              valor={`${fmtNum(c.swellM, 1, " m")} ${fmtDir(c.swellDir)}`}
+            />
+            <Info rotulo="Período" valor={fmtNum(c.periodoS, 0, " s")} />
+            <Info
+              rotulo="Vento"
+              valor={`${fmtNum(c.ventoKmh, 0, " km/h")} ${fmtDir(c.ventoDir)}`}
+            />
+            <Info rotulo="Chuva (máx.)" valor={fmtNum(c.chuvaProbMax, 0, "%")} />
+            <Info rotulo="Água" valor={fmtNum(horaAtual?.tempAguaC ?? null, 0, " °C")} />
+            <Info rotulo="Agora" valor={descreverTempo(horaAtual?.codigoTempo ?? null)} />
+            <Info rotulo="Sol" valor={`${sol.nascer ?? "—"} – ${sol.por ?? "—"}`} />
+            <Info
+              rotulo="Maré (estimativa)"
+              valor={
+                mares.length
+                  ? `${tendencia === "subindo" ? "↑" : tendencia === "baixando" ? "↓" : ""} ${mares
+                      .map((m) => `${m.tipo === "alta" ? "Alta" : "Baixa"} ${m.t.slice(11, 16)}`)
+                      .join(", ")}`
+                  : "—"
+              }
+            />
+          </dl>
+          {d.previsaoEm && (
+            <p className="mt-2 text-xs text-slate-500">
+              Previsão atualizada em{" "}
+              {new Date(d.previsaoEm).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}.
+            </p>
+          )}
+        </section>
+
+        <section className="mt-6">
+          <h2 className="font-semibold">Qualidade da água</h2>
+          <p
+            className={`mt-2 inline-block rounded-lg px-3 py-2 text-sm font-semibold ${agua.classe}`}
+          >
+            {agua.texto}
+            {d.agua.dataAmostra && (
+              <span className="font-normal">
+                {" "}
+                · amostra de {d.agua.dataAmostra.split("-").reverse().join("/")}
+              </span>
+            )}
+          </p>
+        </section>
+
+        {praia.descricao && (
+          <section className="mt-6">
+            <h2 className="font-semibold">Sobre a praia</h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{praia.descricao}</p>
+          </section>
+        )}
+      </main>
+      <Rodape />
+    </>
+  );
+}

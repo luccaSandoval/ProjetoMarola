@@ -10,3 +10,5 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Estrutura inicial do projeto (Next.js, TypeScript, Tailwind, ESLint, Prettier, Vitest, CI).
 - Cadastro das 15 praias iniciais (seed com dados "a validar") e painel admin para editá-las.
 - Importadores de dados públicos: mar/tempo (Open-Meteo), balneabilidade (CETESB), maré estimada, nascer/pôr do sol e seed de estacionamentos (OpenStreetMap), com cache no banco e agendador local.
+- Motor "Qual praia hoje?" com regras transparentes por perfil (família, surf, sossego), pesos em `src/config/motor.ts` e sobrescrita pelo banco.
+- Home com seletor de perfil, ranking do dia e mapa; página da praia com nota, motivos, mar, maré, sol e água.

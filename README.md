@@ -91,6 +91,20 @@ curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/toda
 O histórico das execuções aparece em `/admin/dados`. Detalhes, licenças e limitações de cada
 fonte estão em [`docs/fontes-de-dados.md`](docs/fontes-de-dados.md).
 
+## Motor de recomendação
+
+Regras transparentes em [`src/lib/motor`](src/lib/motor/index.ts). Os pesos ficam em
+[`src/config/motor.ts`](src/config/motor.ts) e podem ser sobrescritos pelo banco
+(`config_motor`). Resumo das regras:
+
+- **Exposição ao swell:** fração do swell que chega à praia = geometria (orientação da praia ×
+  direção do swell) × nível de abrigo, ou o ajuste manual por direção feito no admin.
+- **Família:** penaliza onda efetiva acima de 0,4 m, estacionamento cheio e água imprópria;
+  bônus por estrutura.
+- **Surf:** pontua o tamanho da onda efetiva (ideal 0,8–2 m), período, vento terral/maral.
+- **Sossego:** penaliza lotação estimada da praia e do estacionamento.
+- **Todos:** água imprópria (penalidade forte + alerta), chuva, vento forte e praia fora do perfil.
+
 ## Variáveis de ambiente
 
 Todas estão documentadas em [`.env.example`](.env.example). O arquivo `.env.local` **nunca** vai
