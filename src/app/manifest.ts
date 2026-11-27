@@ -10,14 +10,13 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#f8fafc",
+    background_color: "#ffffff",
     theme_color: "#0e7490",
     categories: ["travel", "weather", "lifestyle"],
     icons: [
       { src: "/icone-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icone-512.png", sizes: "512x512", type: "image/png" },
       { src: "/icone-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
-      { src: "/icone.svg", sizes: "any", type: "image/svg+xml" },
     ],
   };
 }

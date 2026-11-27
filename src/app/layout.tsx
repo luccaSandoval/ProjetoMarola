@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Marola", statusBarStyle: "default" },
   icons: {
     icon: [
-      { url: "/icone.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
       { url: "/icone-192.png", sizes: "192x192" },
     ],
     apple: "/apple-touch-icon.png",
