@@ -11,7 +11,9 @@ import { horariosSol } from "@/lib/fontes/sol";
 import { avaliarPraia, PERFIS_USUARIO } from "@/lib/motor";
 import { carregarDadosDoDia, entradaMotor } from "@/lib/painel";
 import { ROTULOS } from "@/lib/tipos";
+import { Destaque } from "@/components/anuncios/Destaque";
 import { OndeEstacionar } from "@/components/estacionamento/OndeEstacionar";
+import { escolherDestaque, type Anunciante } from "@/lib/anunciantes";
 import { BlocoReporte } from "@/components/reportes/BlocoReporte";
 import type { Estacionamento } from "@/lib/estacionamento";
 import { clientePublico } from "@/lib/supabase/publico";
@@ -64,11 +66,22 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
   if (!d) notFound();
 
   const { praia } = d;
-  const { data: estacionamentos } = await clientePublico()
-    .from("estacionamentos")
-    .select("*")
-    .eq("praia_id", praia.id)
-    .eq("ativo", true);
+  const db = clientePublico();
+  const [{ data: estacionamentos }, { data: anuncios }] = await Promise.all([
+    db.from("estacionamentos").select("*").eq("praia_id", praia.id).eq("ativo", true),
+    // RLS já filtra só anúncios ativos e vigentes.
+    db.from("anunciantes").select("*").eq("praia_id", praia.id),
+  ]);
+  const listaAnuncios = (anuncios ?? []) as Anunciante[];
+  const semente = dados.horaReferencia;
+  const destaquePraia = escolherDestaque(
+    listaAnuncios.filter((a) => a.categoria !== "estacionamento"),
+    semente,
+  );
+  const destaqueEstac = escolherDestaque(
+    listaAnuncios.filter((a) => a.categoria === "estacionamento"),
+    semente,
+  );
   const resultado = avaliarPraia(entradaMotor(d, perfil, dados.data), dados.pesos);
   const outros = PERFIS_USUARIO.filter((p) => p !== perfil).map((p) => ({
     perfil: p,
@@ -180,6 +193,7 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
           lotacaoEstacionamento={d.lotacaoEstacionamento}
           reportes={d.reportes}
           dicaChegada={d.dicaChegada}
+          destaque={destaqueEstac ? <Destaque anuncio={destaqueEstac} /> : undefined}
         />
 
         <section className="mt-6">
@@ -232,6 +246,8 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
             )}
           </p>
         </section>
+
+        {destaquePraia && <Destaque anuncio={destaquePraia} />}
 
         {praia.descricao && (
           <section className="mt-6">
