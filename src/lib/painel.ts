@@ -1,31 +1,61 @@
 import "server-only";
 import { mesclarPesos, type PesosMotor } from "@/config/motor";
-import { dataLocal } from "@/lib/datas";
+import { dataLocal, horaDoDia } from "@/lib/datas";
 import type { HoraPrevisao } from "@/lib/fontes/openMeteo";
 import {
-  ranquear,
-  type EntradaMotor,
+  alertasConfirmados,
+  combinarComReportes,
+  dicaChegada,
+  estimarLotacao,
+  lotacaoEstacionamento,
+  nivelVaga,
   type NivelVaga,
+  type PeriodoCalendario,
+} from "@/lib/lotacao";
+import {
+  ALERTAS_REPORTADOS,
+  ranquear,
+  type AlertaReportado,
+  type EntradaMotor,
   type PerfilUsuario,
   type StatusAgua,
 } from "@/lib/motor";
 import { clientePublico } from "@/lib/supabase/publico";
 import type { Praia } from "@/lib/tipos";
 
+export interface ReportePublico {
+  id: string;
+  praia_id: string;
+  estacionamento_id: string | null;
+  tipo: string;
+  valor: string;
+  preco: number | null;
+  peso: number;
+  criado_em: string;
+  visualizacoes: number;
+}
+
 export interface DadosPraia {
   praia: Praia;
   horas: HoraPrevisao[];
   previsaoEm: string | null;
   agua: { status: StatusAgua; dataAmostra: string | null };
-  lotacaoPraia?: number;
-  estacionamento?: NivelVaga;
+  lotacaoPraia: number;
+  fonteLotacao: "estimativa" | "reportes" | "misto";
+  lotacaoEstacionamento: number;
+  estacionamento: NivelVaga;
   dicaChegada?: string;
+  alertasReportados: AlertaReportado[];
+  reportes: ReportePublico[];
 }
 
 export interface DadosDoDia {
   data: string;
+  /** Hora usada na estimativa de lotação (agora, ou 11h fora do horário de praia). */
+  horaReferencia: number;
   praias: DadosPraia[];
   pesos: PesosMotor;
+  periodosAtivos: PeriodoCalendario[];
 }
 
 type LinhaPrevisao = { praia_id: string; horas: HoraPrevisao[]; buscado_em: string };
@@ -34,11 +64,18 @@ type LinhaAgua = { praia_id: string; status: StatusAgua; data_amostra: string | 
 /** Carrega praias + caches (previsão, balneabilidade) numa única ida ao banco por tabela. */
 export async function carregarDadosDoDia(agora = new Date()): Promise<DadosDoDia> {
   const db = clientePublico();
-  const [praias, previsoes, aguas, config] = await Promise.all([
+  const data = dataLocal(agora);
+  const [praias, previsoes, aguas, config, calendario, reportes] = await Promise.all([
     db.from("praias").select("*").eq("ativo", true).order("nome"),
     db.from("previsoes").select("praia_id, horas, buscado_em"),
     db.from("balneabilidade").select("praia_id, status, data_amostra"),
     db.from("config_motor").select("pesos").eq("id", 1).maybeSingle(),
+    db
+      .from("calendario")
+      .select("inicio, fim, tipo, nome, multiplicador")
+      .lte("inicio", data)
+      .gte("fim", data),
+    db.from("reportes_ativos").select("*").order("criado_em", { ascending: false }),
   ]);
   if (praias.error) throw praias.error;
 
@@ -46,18 +83,62 @@ export async function carregarDadosDoDia(agora = new Date()): Promise<DadosDoDia
     ((previsoes.data ?? []) as LinhaPrevisao[]).map((p) => [p.praia_id, p]),
   );
   const aguaPorPraia = new Map(((aguas.data ?? []) as LinhaAgua[]).map((a) => [a.praia_id, a]));
+  const periodos = ((calendario.data ?? []) as PeriodoCalendario[]).map((p) => ({
+    ...p,
+    multiplicador: Number(p.multiplicador),
+  }));
+  const todosReportes = ((reportes.data ?? []) as ReportePublico[]).map((r) => ({
+    ...r,
+    peso: Number(r.peso),
+    preco: r.preco === null ? null : Number(r.preco),
+  }));
+
+  const horaAgora = horaDoDia(agora);
+  const horaReferencia = horaAgora >= 7 && horaAgora <= 18 ? horaAgora : 11;
+  const horaIso = `${data}T${String(horaReferencia).padStart(2, "0")}:00`;
 
   return {
-    data: dataLocal(agora),
+    data,
+    horaReferencia,
+    periodosAtivos: periodos,
     pesos: mesclarPesos(config.data?.pesos),
-    praias: (praias.data as Praia[]).map((praia) => {
+    praias: (praias.data as Praia[]).map((praia): DadosPraia => {
       const prev = prevPorPraia.get(praia.id);
       const agua = aguaPorPraia.get(praia.id);
+      const horas = prev?.horas ?? [];
+      const h = horas.find((x) => x.t === horaIso);
+      const ctx = {
+        popularidade: praia.popularidade,
+        data,
+        periodos,
+        clima: h ? { chuvaProb: h.chuvaProb, tempC: h.tempC } : undefined,
+      };
+      const reps = todosReportes.filter((r) => r.praia_id === praia.id);
+      const lot = combinarComReportes(
+        estimarLotacao({ ...ctx, hora: horaReferencia }),
+        reps.filter((r) => r.tipo === "lotacao_praia"),
+        agora,
+      );
+      const estac = combinarComReportes(
+        lotacaoEstacionamento(lot.valor),
+        reps.filter((r) => r.tipo === "vaga_estacionamento"),
+        agora,
+      );
+      const alertas = alertasConfirmados(reps, agora).filter((a): a is AlertaReportado =>
+        (ALERTAS_REPORTADOS as readonly string[]).includes(a),
+      );
       return {
         praia,
-        horas: prev?.horas ?? [],
+        horas,
         previsaoEm: prev?.buscado_em ?? null,
         agua: { status: agua?.status ?? "sem_dados", dataAmostra: agua?.data_amostra ?? null },
+        lotacaoPraia: lot.valor,
+        fonteLotacao: lot.fonte,
+        lotacaoEstacionamento: estac.valor,
+        estacionamento: nivelVaga(estac.valor),
+        dicaChegada: praia.estrutura.estacionamento ? (dicaChegada(ctx) ?? undefined) : undefined,
+        alertasReportados: alertas,
+        reportes: reps,
       };
     }),
   };
@@ -73,6 +154,7 @@ export function entradaMotor(d: DadosPraia, perfil: PerfilUsuario, data: string)
     lotacaoPraia: d.lotacaoPraia,
     estacionamento: d.estacionamento,
     dicaChegada: d.dicaChegada,
+    alertasReportados: d.alertasReportados,
   };
 }
 
