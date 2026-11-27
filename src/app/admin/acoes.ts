@@ -6,6 +6,7 @@ import { exigirAdmin } from "@/lib/admin";
 import { executarIngestao, type Fonte } from "@/lib/ingestao";
 import { clienteServico } from "@/lib/supabase/servico";
 import { lerFormularioAnunciante } from "@/lib/anunciantes";
+import { lerPeriodoCalendario, validarPesos } from "@/lib/admin-validacao";
 import { lerFormularioEstacionamento } from "@/lib/estacionamento/formulario";
 import { lerFormularioPraia } from "@/lib/praias/formulario";
 import { criarClienteServidor } from "@/lib/supabase/server";
@@ -110,4 +111,51 @@ export async function salvarAnunciante(
   revalidatePath("/", "layout");
   if (!id) redirect(`/admin/anunciantes/${data.id}`);
   return { ok: true };
+}
+
+export async function adicionarPeriodo(
+  _estado: EstadoFormulario,
+  form: FormData,
+): Promise<EstadoFormulario> {
+  const { supabase } = await exigirAdmin();
+  const r = lerPeriodoCalendario(form);
+  if (!r.success)
+    return { erro: "Corrija os campos destacados.", erros: errosPorCampo(r.error.issues) };
+  const { error } = await supabase.from("calendario").insert(r.data);
+  if (error) return { erro: `Não foi possível salvar: ${error.message}` };
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function removerPeriodo(id: number) {
+  const { supabase } = await exigirAdmin();
+  await supabase.from("calendario").delete().eq("id", id);
+  revalidatePath("/", "layout");
+}
+
+export async function salvarPesos(
+  _estado: EstadoFormulario,
+  form: FormData,
+): Promise<EstadoFormulario> {
+  const { supabase } = await exigirAdmin();
+  const r = validarPesos(String(form.get("pesos") ?? ""));
+  if (!r.ok) return { erro: r.erro };
+  const { error } = await supabase.from("config_motor").update({ pesos: r.pesos }).eq("id", 1);
+  if (error) return { erro: `Não foi possível salvar: ${error.message}` };
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function corrigirBalneabilidade(praiaId: string, form: FormData) {
+  await exigirAdmin();
+  const status = String(form.get("status"));
+  if (!["propria", "impropria", "sem_dados"].includes(status)) return;
+  // Correção manual: vale até a próxima ingestão da CETESB.
+  await clienteServico().from("balneabilidade").upsert({
+    praia_id: praiaId,
+    status,
+    fonte: "manual",
+    atualizado_em: new Date().toISOString(),
+  });
+  revalidatePath("/", "layout");
 }
