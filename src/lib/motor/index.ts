@@ -34,7 +34,18 @@ export interface EntradaMotor {
   estacionamento?: NivelVaga;
   /** Dica de horário de chegada (vem do módulo de lotação). */
   dicaChegada?: string;
+  /** Alertas confirmados por reportes de usuários. */
+  alertasReportados?: AlertaReportado[];
 }
+
+export const ALERTAS_REPORTADOS = ["bandeira_vermelha", "agua_viva", "mar_agitado"] as const;
+export type AlertaReportado = (typeof ALERTAS_REPORTADOS)[number];
+
+const TEXTO_ALERTA_REPORTADO: Record<AlertaReportado, string> = {
+  bandeira_vermelha: "Banhistas avisaram: bandeira vermelha hoje.",
+  agua_viva: "Banhistas avisaram: água-viva na água.",
+  mar_agitado: "Banhistas avisaram: mar agitado agora.",
+};
 
 export type CategoriaMotivo =
   "mar" | "agua" | "tempo" | "lotacao" | "estrutura" | "perfil" | "dica";
@@ -48,7 +59,7 @@ export interface Motivo {
 }
 
 export interface Alerta {
-  tipo: "agua_impropria" | "mar_agitado" | "vento_forte" | "chuva";
+  tipo: "agua_impropria" | "mar_agitado" | "vento_forte" | "chuva" | "reportado";
   texto: string;
 }
 
@@ -225,6 +236,13 @@ function regrasGerais(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: Peso
         `Vento forte (${Math.round(c.ventoKmh)} km/h).`,
       );
     }
+  }
+
+  // Alertas confirmados por usuários
+  for (const a of e.alertasReportados ?? []) {
+    const pen = p.alertasReportados[a]?.[e.perfil] ?? 0;
+    aplicar(acc, "agua", -pen, TEXTO_ALERTA_REPORTADO[a]);
+    acc.alertas.push({ tipo: "reportado", texto: TEXTO_ALERTA_REPORTADO[a] });
   }
 
   // Perfil
@@ -440,6 +458,8 @@ function montarResumo(motivos: Motivo[], alertas: Alerta[], perfil: PerfilUsuari
 
   const partes: string[] = [];
   if (alertas.some((a) => a.tipo === "agua_impropria")) partes.push("Água imprópria para banho");
+  const reportado = alertas.find((a) => a.tipo === "reportado");
+  if (reportado) partes.push(sem(reportado.texto));
   if (principal) partes.push(sem(principal.texto));
   if (penalidade) partes.push(sem(penalidade.texto));
   if (partes.length === 0) return motivos[0]?.texto ?? "Sem dados suficientes.";
