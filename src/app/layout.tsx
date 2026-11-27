@@ -1,0 +1,23 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: { default: "Marola — qual praia hoje?", template: "%s · Marola" },
+  description:
+    "Descubra qual praia de Ubatuba está boa hoje para você: mar, água, lotação e estacionamento.",
+  applicationName: "Marola",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0e7490",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="pt-BR" className="h-full antialiased">
+      <body className="flex min-h-full flex-col">{children}</body>
+    </html>
+  );
+}

@@ -1,1 +1,131 @@
-# ProjetoMarola
+# Marola — qual praia hoje? 🌊
+
+Web app (PWA, mobile-first) que responde **"qual praia de Ubatuba está boa hoje para mim?"**,
+cruzando previsão do mar, balneabilidade, lotação estimada e estacionamento com um motor de
+recomendação de regras transparentes.
+
+> Nome e identidade visual provisórios.
+
+## Sumário
+
+- [Stack](#stack)
+- [Como rodar localmente](#como-rodar-localmente)
+- [Variáveis de ambiente](#variáveis-de-ambiente)
+- [Scripts](#scripts)
+- [Estrutura de pastas](#estrutura-de-pastas)
+- [Como contribuir (branches e commits)](#como-contribuir)
+- [Deploy](#deploy)
+
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router) + TypeScript + Tailwind CSS
+- [Supabase](https://supabase.com) (Postgres, Auth, Realtime)
+- Leaflet + OpenStreetMap
+- Vitest (testes), ESLint + Prettier, GitHub Actions (CI)
+
+## Como rodar localmente
+
+Pré-requisitos: **Node.js 22+** e npm.
+
+```bash
+git clone https://github.com/luccaSandoval/ProjetoMarola.git
+cd ProjetoMarola
+npm install
+cp .env.example .env.local   # preencha as chaves
+npm run dev
+```
+
+Abra http://localhost:3000.
+
+### Banco de dados (Supabase)
+
+**Opção A — Supabase na nuvem, plano gratuito (recomendado, não precisa de Docker):**
+
+1. Crie um projeto em https://supabase.com/dashboard.
+2. Em _Project Settings → API_, copie a URL, a `anon key` e a `service_role key` para o `.env.local`.
+3. Aplique as migrations e o seed (detalhes na seção do banco, adicionada na etapa 1).
+
+**Opção B — Supabase 100% local:** requer Docker e a
+[Supabase CLI](https://supabase.com/docs/guides/local-development) (`supabase start`).
+
+## Variáveis de ambiente
+
+Todas estão documentadas em [`.env.example`](.env.example). O arquivo `.env.local` **nunca** vai
+para o repositório (está no `.gitignore`).
+
+## Scripts
+
+| Comando                       | O que faz                     |
+| ----------------------------- | ----------------------------- |
+| `npm run dev`                 | Servidor de desenvolvimento   |
+| `npm run build` / `npm start` | Build e servidor de produção  |
+| `npm run lint`                | ESLint                        |
+| `npm run typecheck`           | Checagem de tipos             |
+| `npm test`                    | Testes (Vitest)               |
+| `npm run format`              | Formata o código com Prettier |
+
+## Estrutura de pastas
+
+```
+src/
+  app/        rotas (App Router)
+  lib/        lógica de domínio (motor, importadores, utilidades)
+supabase/     migrations e seed do banco
+scripts/      tarefas de linha de comando (ingestão de dados etc.)
+```
+
+## Como contribuir
+
+### Branches
+
+- `main` — só código estável, pronto para produção. **Nunca** commitar direto.
+- `develop` — integração do dia a dia.
+- Branches de trabalho saem da `develop`, com prefixo por tipo e nome em kebab-case:
+  `feat/motor-recomendacao`, `fix/cache-open-meteo`, `chore/setup-supabase`, `docs/readme`.
+
+Fluxo:
+
+```bash
+git checkout develop && git pull
+git checkout -b feat/minha-funcionalidade
+# ...commits...
+git push -u origin feat/minha-funcionalidade
+# abra um PR para develop
+```
+
+### Commits
+
+[Conventional Commits](https://www.conventionalcommits.org/pt-br/), em português, pequenos e com
+um propósito só:
+
+```
+feat(praias): adiciona seed das 15 praias iniciais
+fix(motor): corrige penalização de água imprópria
+chore: configura eslint e prettier
+```
+
+### Pull Requests
+
+- Todo PR vai para `develop`, com título no mesmo padrão dos commits.
+- Descrição: o que mudou, como testar e o que ficou "a validar" (há um template).
+- Rode `npm run lint && npm run typecheck && npm test` antes de abrir. O CI roda o mesmo.
+
+### Releases
+
+PR de `develop` → `main`, atualização do [`CHANGELOG.md`](CHANGELOG.md) e tag semântica
+(`v0.1.0`, `v0.2.0`…).
+
+### Proteção de branch (recomendado)
+
+No GitHub: _Settings → Rules → Rulesets → New branch ruleset_, alvo `main` e `develop`:
+
+- ✅ Restrict deletions
+- ✅ Block force pushes
+- ✅ Require a pull request before merging
+- ✅ Require status checks to pass → adicione o check **`verificar`** (do workflow CI)
+- (opcional) Require branches to be up to date before merging
+
+## Deploy
+
+Por enquanto o app roda **apenas localmente** (`npm run build && npm start`). A documentação de
+hospedagem será adicionada quando decidirmos o provedor.
