@@ -122,6 +122,14 @@ describe("perfil família", () => {
     expect(r.motivos.some((m) => m.texto.includes("15/12"))).toBe(true);
   });
 
+  it("resumo destaca o mar e a maior penalidade, não a estrutura", () => {
+    const r = avaliarPraia(entrada({ estacionamento: "lotado" }));
+    expect(r.resumo).toMatch(/^Mar calmo/);
+    expect(r.resumo).toContain("estacionamento costuma lotar");
+    expect(r.resumo).not.toContain("estrutura");
+    expect(r.motivos.every((m) => m.categoria)).toBe(true);
+  });
+
   it("estacionamento lotado penaliza", () => {
     const livre = avaliarPraia(entrada({ estacionamento: "tem_vaga" }));
     const lotado = avaliarPraia(entrada({ estacionamento: "lotado" }));

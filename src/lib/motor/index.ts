@@ -36,8 +36,12 @@ export interface EntradaMotor {
   dicaChegada?: string;
 }
 
+export type CategoriaMotivo =
+  "mar" | "agua" | "tempo" | "lotacao" | "estrutura" | "perfil" | "dica";
+
 export interface Motivo {
   texto: string;
+  categoria: CategoriaMotivo;
   efeito: "positivo" | "negativo" | "neutro";
   /** Impacto em pontos na nota (negativo = penalidade). Usado para ordenar os motivos. */
   impacto: number;
@@ -158,10 +162,11 @@ export function condicoesDoDia(
 
 type Acumulador = { nota: number; motivos: Motivo[]; alertas: Alerta[] };
 
-function aplicar(acc: Acumulador, impacto: number, texto: string) {
+function aplicar(acc: Acumulador, categoria: CategoriaMotivo, impacto: number, texto: string) {
   acc.nota += impacto;
   acc.motivos.push({
     texto,
+    categoria,
     impacto: arred1(impacto),
     efeito: impacto > 0 ? "positivo" : impacto < 0 ? "negativo" : "neutro",
   });
@@ -172,6 +177,7 @@ function regrasGerais(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: Peso
   if (e.agua.status === "impropria") {
     aplicar(
       acc,
+      "agua",
       -p.agua.impropria[e.perfil],
       `Água imprópria para banho no último boletim da CETESB${e.agua.dataAmostra ? ` (${formatarData(e.agua.dataAmostra)})` : ""}.`,
     );
@@ -180,15 +186,21 @@ function regrasGerais(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: Peso
       texto: "Água IMPRÓPRIA para banho segundo a CETESB. Evite entrar no mar.",
     });
   } else if (e.agua.status === "sem_dados") {
-    aplicar(acc, -p.agua.semDados, "Sem boletim recente de balneabilidade para esta praia.");
+    aplicar(
+      acc,
+      "agua",
+      -p.agua.semDados,
+      "Sem boletim recente de balneabilidade para esta praia.",
+    );
   } else {
-    aplicar(acc, 0, "Água própria para banho no último boletim da CETESB.");
+    aplicar(acc, "agua", 0, "Água própria para banho no último boletim da CETESB.");
   }
 
   // Chuva
   if (c.chuvaProbMax !== null && c.chuvaProbMax >= p.geral.chuvaProbAlta) {
     aplicar(
       acc,
+      "tempo",
       -p.geral.penalidadeChuva,
       `Chance de chuva alta (${Math.round(c.chuvaProbMax)}%).`,
     );
@@ -200,12 +212,18 @@ function regrasGerais(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: Peso
     if (c.ventoKmh >= p.geral.ventoMuitoForteKmh) {
       aplicar(
         acc,
+        "tempo",
         -p.geral.penalidadeVentoMuitoForte,
         `Vento muito forte (${Math.round(c.ventoKmh)} km/h).`,
       );
       acc.alertas.push({ tipo: "vento_forte", texto: "Vento muito forte previsto." });
     } else if (c.ventoKmh >= p.geral.ventoForteKmh) {
-      aplicar(acc, -p.geral.penalidadeVentoForte, `Vento forte (${Math.round(c.ventoKmh)} km/h).`);
+      aplicar(
+        acc,
+        "tempo",
+        -p.geral.penalidadeVentoForte,
+        `Vento forte (${Math.round(c.ventoKmh)} km/h).`,
+      );
     }
   }
 
@@ -213,6 +231,7 @@ function regrasGerais(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: Peso
   if (!e.praia.perfis.includes(e.perfil)) {
     aplicar(
       acc,
+      "perfil",
       -p.geral.penalidadeForaDoPerfil,
       "Praia não é das mais indicadas para este perfil.",
     );
@@ -238,7 +257,12 @@ function regrasFamilia(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: Pes
     const excesso = (c.ondaEfetivaM - f.ondaTranquilaM) / (f.ondaPerigosaM - f.ondaTranquilaM);
     const impacto = -f.penalidadeOndaMax * limitar(excesso, 0, 1);
     const desc = descreverMar(c);
-    aplicar(acc, impacto, desc ? desc[0].toUpperCase() + desc.slice(1) + "." : "Mar sem dados.");
+    aplicar(
+      acc,
+      "mar",
+      impacto,
+      desc ? desc[0].toUpperCase() + desc.slice(1) + "." : "Mar sem dados.",
+    );
     if (c.ondaEfetivaM >= f.ondaPerigosaM) {
       acc.alertas.push({
         tipo: "mar_agitado",
@@ -247,15 +271,20 @@ function regrasFamilia(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: Pes
     }
   }
   if (e.estacionamento === "lotado") {
-    aplicar(acc, -f.penalidadeEstacionamentoLotado, "Estacionamento costuma lotar neste horário.");
+    aplicar(
+      acc,
+      "lotacao",
+      -f.penalidadeEstacionamentoLotado,
+      "Estacionamento costuma lotar neste horário.",
+    );
   } else if (e.estacionamento === "pouca_vaga") {
-    aplicar(acc, -f.penalidadeEstacionamentoPouca, "Pouca vaga para estacionar.");
+    aplicar(acc, "lotacao", -f.penalidadeEstacionamentoPouca, "Pouca vaga para estacionar.");
   }
   const estrutura = [e.praia.estrutura.banheiro, e.praia.estrutura.quiosques].filter(
     Boolean,
   ).length;
   if (estrutura > 0) {
-    aplicar(acc, f.bonusEstrutura * estrutura, "Tem estrutura (quiosques/banheiro).");
+    aplicar(acc, "estrutura", f.bonusEstrutura * estrutura, "Tem estrutura (quiosques/banheiro).");
   }
 }
 
@@ -265,7 +294,7 @@ function regrasSurf(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: PesosM
   acc.nota = 0;
   const onda = c.ondaEfetivaM;
   if (onda === null) {
-    aplicar(acc, 5, "Sem previsão de ondas.");
+    aplicar(acc, "mar", 5, "Sem previsão de ondas.");
     return;
   }
   let pontosOnda: number;
@@ -288,18 +317,20 @@ function regrasSurf(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: PesosM
         : onda <= s.ondaIdealMaxM
           ? "Bom tamanho"
           : "Ondas grandes";
-  aplicar(acc, pontosOnda, `${qualidade}: ${desc}.`);
+  aplicar(acc, "mar", pontosOnda, `${qualidade}: ${desc}.`);
 
   if (c.periodoS !== null) {
     if (c.periodoS < s.periodoCurtoS) {
       aplicar(
         acc,
+        "mar",
         -s.penalidadePeriodoCurto,
         `Período curto (${Math.round(c.periodoS)} s), mar mexido.`,
       );
     } else if (c.periodoS >= s.periodoBomS) {
       aplicar(
         acc,
+        "mar",
         s.bonusPeriodoBom,
         `Período bom (${Math.round(c.periodoS)} s), ondulação de fundo.`,
       );
@@ -311,16 +342,18 @@ function regrasSurf(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: PesosM
     const terra = (e.praia.orientacao_graus + 180) % 360;
     const diffTerral = diferencaAngular(c.ventoDir, terra);
     if (c.ventoKmh <= s.ventoFracoKmh) {
-      aplicar(acc, s.bonusVentoFraco, "Vento fraco, mar liso.");
+      aplicar(acc, "tempo", s.bonusVentoFraco, "Vento fraco, mar liso.");
     } else if (diffTerral <= 60) {
       aplicar(
         acc,
+        "tempo",
         s.bonusTerral,
         `Vento terral (${pontoCardeal(c.ventoDir)}), ondas mais organizadas.`,
       );
     } else if (diffTerral >= 120 && c.ventoKmh >= s.maralMinKmh) {
       aplicar(
         acc,
+        "tempo",
         -s.penalidadeMaral,
         `Vento maral de ${pontoCardeal(c.ventoDir)} bagunçando o mar.`,
       );
@@ -332,7 +365,7 @@ function regrasSossego(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: Pes
   const s = p.sossego;
   acc.nota = s.base;
   if (e.praia.perfis.includes("sossego"))
-    aplicar(acc, s.bonusPerfil, "Praia tranquila por natureza.");
+    aplicar(acc, "perfil", s.bonusPerfil, "Praia tranquila por natureza.");
   if (e.lotacaoPraia !== undefined) {
     const impacto = -s.penalidadeLotacaoPraia * limitar(e.lotacaoPraia, 0, 1);
     const texto =
@@ -341,15 +374,15 @@ function regrasSossego(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: Pes
         : e.lotacaoPraia >= 0.4
           ? "Movimento moderado esperado."
           : "Deve estar vazia.";
-    aplicar(acc, impacto, texto);
+    aplicar(acc, "lotacao", impacto, texto);
   }
   if (e.estacionamento === "lotado") {
-    aplicar(acc, -s.penalidadeLotacaoEstacionamento, "Estacionamento costuma lotar.");
+    aplicar(acc, "lotacao", -s.penalidadeLotacaoEstacionamento, "Estacionamento costuma lotar.");
   } else if (e.estacionamento === "pouca_vaga") {
-    aplicar(acc, -s.penalidadeLotacaoEstacionamento / 2, "Pouca vaga para estacionar.");
+    aplicar(acc, "lotacao", -s.penalidadeLotacaoEstacionamento / 2, "Pouca vaga para estacionar.");
   }
   if (c.ondaEfetivaM !== null && c.ondaEfetivaM >= s.ondaForteM) {
-    aplicar(acc, -s.penalidadeOndaForte, "Mar forte para quem quer só relaxar.");
+    aplicar(acc, "mar", -s.penalidadeOndaForte, "Mar forte para quem quer só relaxar.");
   }
 }
 
@@ -370,11 +403,12 @@ export function avaliarPraia(e: EntradaMotor, pesos: PesosMotor = PESOS_PADRAO):
   if (e.perfil === "surf") regrasSurf(acc, e, c, pesos);
   if (e.perfil === "sossego") regrasSossego(acc, e, c, pesos);
   regrasGerais(acc, e, c, pesos);
-  if (e.dicaChegada) aplicar(acc, 0, e.dicaChegada);
+  if (e.dicaChegada) aplicar(acc, "dica", 0, e.dicaChegada);
 
   if (c.semPrevisao) {
     acc.motivos.push({
       texto: "Previsão do mar indisponível no momento.",
+      categoria: "mar",
       efeito: "neutro",
       impacto: 0,
     });
@@ -383,25 +417,33 @@ export function avaliarPraia(e: EntradaMotor, pesos: PesosMotor = PESOS_PADRAO):
   const motivos = [...acc.motivos].sort((a, b) => Math.abs(b.impacto) - Math.abs(a.impacto));
   return {
     nota: arred1(limitar(acc.nota)),
-    resumo: montarResumo(motivos, acc.alertas),
+    resumo: montarResumo(motivos, acc.alertas, e.perfil),
     motivos,
     alertas: acc.alertas,
     condicoes: { ...c, ondaEfetivaM: c.ondaEfetivaM === null ? null : arred1(c.ondaEfetivaM) },
   };
 }
 
-/** Frase curta: o alerta mais grave (se houver) ou os dois motivos de maior impacto. */
-function montarResumo(motivos: Motivo[], alertas: Alerta[]): string {
-  const agua = alertas.find((a) => a.tipo === "agua_impropria");
-  const principais = motivos
-    .filter((m) => m.texto)
-    .slice(0, 2)
-    .map((m) => m.texto.replace(/\.$/, ""));
-  if (agua)
-    return `Água imprópria para banho. ${principais.find((t) => !t.startsWith("Água")) ?? ""}`.trim();
-  if (principais.length === 0) return "Sem dados suficientes.";
-  const [a, b] = principais;
-  return b ? `${a}; ${b.charAt(0).toLowerCase()}${b.slice(1)}.` : `${a}.`;
+/**
+ * Frase curta: (1) alerta de água imprópria, se houver; (2) a principal frase sobre o mar (ou a
+ * lotação, no perfil sossego); (3) a maior penalidade restante, se houver.
+ */
+function montarResumo(motivos: Motivo[], alertas: Alerta[], perfil: PerfilUsuario): string {
+  const sem = (t: string) => t.replace(/\.$/, "");
+  const minuscula = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+  const principalCat: CategoriaMotivo = perfil === "sossego" ? "lotacao" : "mar";
+  const principal =
+    motivos.find((m) => m.categoria === principalCat) ?? motivos.find((m) => m.categoria === "mar");
+  const penalidade = motivos.find(
+    (m) => m !== principal && m.impacto < 0 && m.categoria !== "agua",
+  );
+
+  const partes: string[] = [];
+  if (alertas.some((a) => a.tipo === "agua_impropria")) partes.push("Água imprópria para banho");
+  if (principal) partes.push(sem(principal.texto));
+  if (penalidade) partes.push(sem(penalidade.texto));
+  if (partes.length === 0) return motivos[0]?.texto ?? "Sem dados suficientes.";
+  return partes.map((t, k) => (k === 0 ? t : minuscula(t))).join("; ") + ".";
 }
 
 export interface ItemRanking<T> {
