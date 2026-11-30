@@ -1,6 +1,7 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
+import { TILE_ATRIBUICAO, TILE_SUBDOMINIOS, TILE_URL } from "./tiles";
 import { CircleMarker, MapContainer, TileLayer, Tooltip } from "react-leaflet";
 
 export interface PontoMapa {
@@ -12,12 +13,6 @@ export interface PontoMapa {
 }
 
 const COR = { tem_vaga: "#9fe3c4", pouca_vaga: "#ffe08a", lotado: "#f4837c" };
-const TILE =
-  process.env.NEXT_PUBLIC_MAP_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-const ATRIB =
-  process.env.NEXT_PUBLIC_MAP_ATTRIBUTION ||
-  '&copy; <a href="https://www.openstreetmap.org/copyright">contribuidores do OpenStreetMap</a>';
-
 export default function MapaEstacionamentos({
   praia,
   pontos,
@@ -32,7 +27,7 @@ export default function MapaEstacionamentos({
       scrollWheelZoom={false}
       className="rabisco h-60 w-full"
     >
-      <TileLayer url={TILE} attribution={ATRIB} />
+      <TileLayer url={TILE_URL} attribution={TILE_ATRIBUICAO} subdomains={TILE_SUBDOMINIOS} />
       <CircleMarker
         center={[praia.lat, praia.lng]}
         radius={8}
