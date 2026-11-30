@@ -250,7 +250,7 @@ Checklist antes de abrir para o público (quando houver hospedagem):
 
 - [ ] Projeto Supabase de produção com migrations aplicadas e **login anônimo habilitado**
 - [ ] `CRON_SECRET` forte e agendamento da ingestão configurado
-- [ ] Provedor de tiles de mapa próprio (`NEXT_PUBLIC_MAP_TILE_URL`), já que o servidor do OSM não é para produção
+- [ ] Conferir os limites do provedor de mapa (padrão: CARTO Positron). Para muito tráfego ou uso comercial, um provedor com chave (`NEXT_PUBLIC_MAP_TILE_URL`)
 - [ ] Licença comercial do Open-Meteo (`OPEN_METEO_API_KEY`) se houver anunciantes
 - [ ] Política de privacidade (LGPD) publicada
 - [ ] `NEXT_PUBLIC_REPORTE_IGNORAR_DISTANCIA` **desligado**
