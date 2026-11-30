@@ -23,6 +23,24 @@ recomendação de regras transparentes.
 - Leaflet + OpenStreetMap
 - Vitest (testes), ESLint + Prettier, GitHub Actions (CI)
 
+## Rodar sem instalar nada (GitHub Codespaces)
+
+Funciona só com o navegador, inclusive em computador corporativo:
+
+1. No GitHub, abra o repositório → botão verde **Code** → aba **Codespaces** →
+   **Create codespace on develop**.
+2. Espere a configuração automática (na primeira vez leva alguns minutos). O script
+   `.devcontainer/iniciar.sh` sobe o banco local, cria o `.env.local`, carrega as praias e inicia
+   o app.
+3. O app abre sozinho (ou vá na aba **Portas** → porta **3000** → ícone do globo).
+   Admin: `/admin` com `admin@marola.local` / `marola123` (só desse ambiente de teste).
+
+**Acompanhar alterações ao vivo:** no terminal do Codespace, rode `npm run ao-vivo`. Ele puxa as
+alterações da branch a cada 10 s, e o navegador atualiza sozinho.
+
+O plano gratuito do GitHub inclui horas de Codespaces por mês. **Pare o codespace quando não estiver
+usando** (github.com/codespaces → ⋯ → Stop) para não gastar as horas.
+
 ## Como rodar localmente
 
 Pré-requisitos: **Node.js 22+** e npm.
