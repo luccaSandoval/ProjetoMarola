@@ -33,7 +33,7 @@ As escalas `slate`, `cyan`, `emerald`, `amber` e `rose` do Tailwind foram **rede
 ## Tipografia
 
 - **Patrick Hand** (títulos, números das notas, logo): manuscrita, combina com o traço do ícone.
-- **Nunito** (texto): arredondada e muito legível no celular.
+- **Manrope** (texto, interface e números): geométrica, moderna e bem legível no celular.
 - As duas vêm por `@fontsource` (hospedadas pelo próprio app, sem depender do Google Fonts).
 
 ## Formas

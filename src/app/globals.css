@@ -9,7 +9,7 @@
  * para a paleta da marca, assim todas as telas (inclusive o admin) herdam a identidade.
  */
 @theme {
-  --font-sans: "Nunito Variable", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mao: "Patrick Hand", "Comic Sans MS", "Chalkboard SE", cursive;
 
   /* Marca */
