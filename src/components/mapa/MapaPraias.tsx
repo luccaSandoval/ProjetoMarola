@@ -3,7 +3,8 @@
 import "leaflet/dist/leaflet.css";
 import { FundoMapa } from "./FundoMapa";
 import Link from "next/link";
-import { CircleMarker, MapContainer, Popup, Tooltip } from "react-leaflet";
+import { MapContainer, Marker, Popup, Tooltip } from "react-leaflet";
+import { iconePraia } from "./marcadores";
 
 export interface MarcadorPraia {
   slug: string;
@@ -12,8 +13,6 @@ export interface MarcadorPraia {
   lng: number;
   nota: number;
 }
-
-const cor = (n: number) => (n >= 7.5 ? "#9fe3c4" : n >= 5 ? "#ffe08a" : "#f4837c");
 
 export default function MapaPraias({
   praias,
@@ -27,17 +26,12 @@ export default function MapaPraias({
       center={[-23.44, -45.03]}
       zoom={11}
       scrollWheelZoom={false}
-      className="rabisco h-72 w-full"
+      className="h-72 w-full"
       attributionControl
     >
       <FundoMapa />
       {praias.map((p) => (
-        <CircleMarker
-          key={p.slug}
-          center={[p.lat, p.lng]}
-          radius={10}
-          pathOptions={{ color: "#141414", weight: 2.5, fillColor: cor(p.nota), fillOpacity: 1 }}
-        >
+        <Marker key={p.slug} position={[p.lat, p.lng]} icon={iconePraia(p.nota)}>
           <Tooltip direction="top">{`${p.nome} · ${p.nota.toFixed(1).replace(".", ",")}`}</Tooltip>
           <Popup>
             <strong>{p.nome}</strong>
@@ -46,7 +40,7 @@ export default function MapaPraias({
             <br />
             <Link href={`/praia/${p.slug}?perfil=${perfil}`}>Ver detalhes →</Link>
           </Popup>
-        </CircleMarker>
+        </Marker>
       ))}
     </MapContainer>
   );
