@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ImagemSegura } from "@/components/fotos/ImagemSegura";
 import { MapaPraias } from "@/components/mapa/Mapa";
 import { Logo } from "@/components/ui/Carinha";
 import { agitacaoDaOnda, Cena } from "@/components/ui/Cena";
@@ -7,6 +8,7 @@ import { Nota } from "@/components/ui/Nota";
 import { Rodape } from "@/components/ui/Rodape";
 import { lerPerfil, ROTULO_PERFIL, SeletorPerfil } from "@/components/ui/SeletorPerfil";
 import { primeiraMaiuscula } from "@/lib/datas";
+import { credito, miniatura } from "@/lib/fotos";
 import { horariosSol } from "@/lib/fontes/sol";
 import { carregarDadosDoDia, rankingDoDia } from "@/lib/painel";
 import { ROTULOS } from "@/lib/tipos";
@@ -72,6 +74,19 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                     aviso={item.agua.status === "impropria"}
                     className="absolute inset-0 h-full w-full"
                   />
+                  {item.fotos[0] && (
+                    <ImagemSegura
+                      src={miniatura(item.fotos[0].url, 500)}
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover"
+                      loading="lazy"
+                      extras={
+                        <span className="absolute top-3 left-3 max-w-[55%] truncate rounded-full bg-black/45 px-2 py-0.5 text-[9px] text-white">
+                          📷 {credito(item.fotos[0])}
+                        </span>
+                      }
+                    />
+                  )}
                   <span className="absolute top-3 right-3">
                     <Nota nota={resultado.nota} />
                   </span>

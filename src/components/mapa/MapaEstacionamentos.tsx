@@ -1,8 +1,9 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
+import { MapContainer, Marker, Tooltip } from "react-leaflet";
 import { FundoMapa } from "./FundoMapa";
-import { CircleMarker, MapContainer, Tooltip } from "react-leaflet";
+import { iconeAPraia, iconeEstacionamento } from "./marcadores";
 
 export interface PontoMapa {
   id: string;
@@ -12,7 +13,6 @@ export interface PontoMapa {
   nivel: "tem_vaga" | "pouca_vaga" | "lotado";
 }
 
-const COR = { tem_vaga: "#9fe3c4", pouca_vaga: "#ffe08a", lotado: "#f4837c" };
 export default function MapaEstacionamentos({
   praia,
   pontos,
@@ -25,27 +25,18 @@ export default function MapaEstacionamentos({
       center={[praia.lat, praia.lng]}
       zoom={15}
       scrollWheelZoom={false}
-      className="rabisco h-60 w-full"
+      className="h-60 w-full rounded-3xl"
     >
       <FundoMapa />
-      <CircleMarker
-        center={[praia.lat, praia.lng]}
-        radius={8}
-        pathOptions={{ color: "#141414", weight: 2.5, fillColor: "#f6a5a0", fillOpacity: 1 }}
-      >
+      <Marker position={[praia.lat, praia.lng]} icon={iconeAPraia()}>
         <Tooltip permanent direction="top">
-          🏖️ {praia.nome}
+          {praia.nome}
         </Tooltip>
-      </CircleMarker>
+      </Marker>
       {pontos.map((p, i) => (
-        <CircleMarker
-          key={p.id}
-          center={[p.lat, p.lng]}
-          radius={9}
-          pathOptions={{ color: "#141414", weight: 2.5, fillColor: COR[p.nivel], fillOpacity: 1 }}
-        >
+        <Marker key={p.id} position={[p.lat, p.lng]} icon={iconeEstacionamento(p.nivel, i + 1)}>
           <Tooltip direction="top">{`P${i + 1} · ${p.nome}`}</Tooltip>
-        </CircleMarker>
+        </Marker>
       ))}
     </MapContainer>
   );

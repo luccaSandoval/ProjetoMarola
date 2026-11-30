@@ -51,6 +51,10 @@ if [ ! -f supabase/.temp/banco-pronto ]; then
   mkdir -p supabase/.temp && touch supabase/.temp/banco-pronto
 fi
 
+# Fotos curadas das praias (idempotente; só insere as novas). Aplica migrations pendentes antes.
+npx supabase migration up >/dev/null 2>&1 || true
+npm run --silent fotos:importar || true
+
 if ! curl -s -o /dev/null http://localhost:3000; then
   echo "▶ Iniciando o app…"
   nohup npm run dev >/tmp/marola-dev.log 2>&1 &

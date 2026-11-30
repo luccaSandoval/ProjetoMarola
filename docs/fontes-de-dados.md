@@ -62,3 +62,18 @@ Itens marcados com ⚠️ precisam de decisão/validação antes de uso comercia
   derivada (OSM + correções) for distribuída publicamente, ela também precisa ser ODbL.
 - ⚠️ Cobertura do OSM em Ubatuba é irregular: espere poucos pontos. O cadastro manual pelo admin
   é o caminho principal.
+
+## Fotos das praias — Wikimedia Commons
+
+- 72 fotos (até 5 por praia) em `src/data/fotos-praias.json`, importadas com `npm run fotos:importar`
+  (o `iniciar.sh` do Codespaces faz isso sozinho). Tabela `fotos_praia`.
+- Só licenças livres que permitem uso comercial: **CC BY, CC BY-SA, CC0 e domínio público**.
+- ⚠️ **Crédito obrigatório**: cada foto mostra "Foto: autor · licença" com link para a página no
+  Commons. Não remova o crédito. Fotos CC BY-SA modificadas (recortes, filtros) devem manter a
+  mesma licença.
+- ⚠️ Curadoria: Lagoinha, Domingas Dias e Lázaro foram conferidas visualmente. As demais foram
+  escolhidas pelo título/descrição do arquivo (séries como "Praia-do-tenorio-ubatuba-…") e estão
+  "a validar". Remova pelo admin/banco qualquer foto errada.
+- As imagens são carregadas direto do Wikimedia (hotlink permitido). Para produção com muito
+  tráfego, considere copiar as fotos para o próprio armazenamento (Supabase Storage), mantendo os
+  créditos.

@@ -200,3 +200,17 @@ h2 {
     padding-inline: 2px;
   }
 }
+
+/* Marcadores do mapa (alfinetes SVG): sem o fundo/borda padrão do Leaflet. */
+.marcador-marola {
+  background: none;
+  border: 0;
+}
+.marcador-marola svg {
+  display: block;
+  transition: transform 0.15s ease;
+  transform-origin: 50% 100%;
+}
+.marcador-marola:hover svg {
+  transform: scale(1.12);
+}

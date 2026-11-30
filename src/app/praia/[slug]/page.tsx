@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Galeria } from "@/components/fotos/Galeria";
 import { agitacaoDaOnda, Cena } from "@/components/ui/Cena";
 import { Bloco, type NomeIcone } from "@/components/ui/Icone";
 import { NavInferior } from "@/components/ui/NavInferior";
@@ -117,7 +118,8 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
   return (
     <>
       <main className="mx-auto w-full max-w-xl flex-1 pb-36">
-        <div className="relative h-72 overflow-hidden rounded-b-[2.5rem] sm:mt-4 sm:rounded-[2.5rem]">
+        <div className="relative h-80 overflow-hidden rounded-b-[2.5rem] sm:mt-4 sm:rounded-[2.5rem]">
+          {/* A ilustração fica por baixo: aparece se não houver fotos ou se elas não carregarem. */}
           <Cena
             semente={praia.slug}
             agitacao={agitacaoDaOnda(c.ondaEfetivaM)}
@@ -125,6 +127,7 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
             className="absolute inset-0 h-full w-full"
             titulo={`Ilustração da praia ${praia.nome}`}
           />
+          {d.fotos.length > 0 && <Galeria fotos={d.fotos} nome={praia.nome} />}
           <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
             <Link
               href={`/?perfil=${perfil}`}
