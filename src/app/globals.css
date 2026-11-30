@@ -90,8 +90,14 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Títulos em Manrope bem pesada; a letra manuscrita fica para o logo e as notas (.mao). */
 h1,
-h2,
+h2 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
 .mao {
   font-family: var(--font-mao);
   font-weight: 400;
@@ -143,7 +149,7 @@ h2,
     @apply rabisco grid gap-4 p-4 sm:grid-cols-2;
   }
   .grupo > legend {
-    @apply px-1 font-mao text-lg;
+    @apply px-1 text-base font-extrabold;
   }
   .tabela {
     @apply w-full text-left text-sm;
@@ -161,7 +167,7 @@ h2,
     @apply rounded-full border border-tinta bg-sol px-2 py-0.5 text-xs text-tinta;
   }
   .titulo-secao {
-    @apply font-mao text-2xl leading-tight;
+    @apply text-2xl leading-tight font-extrabold tracking-tight;
   }
   /* Sublinhado de marca-texto rosa, como as bochechas do ícone. */
   .marca-texto {
