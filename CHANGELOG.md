@@ -23,6 +23,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Novo ícone do app.
 
 - Fonte do texto trocada de Nunito para Manrope.
+- Novo layout "cartão-postal de praia": ilustrações de praia geradas por praia, ícones chapados próprios, carrossel de destaques, barra de navegação inferior, página da praia com imagem no topo e blocos de informação, botão "Como chegar".
 
 ### Corrigido
 
