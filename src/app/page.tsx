@@ -71,7 +71,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                 <Nota nota={resultado.nota} />
                 <div className="min-w-0">
                   <p className="text-lg font-bold leading-snug">
-                    <span className="font-mao text-slate-400">{i + 1}.</span> {item.praia.nome}{" "}
+                    <span className="text-slate-400">{i + 1}.</span> {item.praia.nome}{" "}
                     <span className="text-xs font-normal text-slate-500">
                       {ROTULOS.regiao[item.praia.regiao]}
                     </span>

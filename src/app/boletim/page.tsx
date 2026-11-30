@@ -80,7 +80,7 @@ export default async function Boletim() {
       >
         <header className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="font-mao text-lg leading-none text-slate-500">
+            <p className="text-sm font-semibold leading-none text-slate-500">
               boletim das praias · Ubatuba
             </p>
             <h1 className="mt-1 text-3xl leading-tight">

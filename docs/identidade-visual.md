@@ -32,8 +32,8 @@ As escalas `slate`, `cyan`, `emerald`, `amber` e `rose` do Tailwind foram **rede
 
 ## Tipografia
 
-- **Patrick Hand** (títulos, números das notas, logo): manuscrita, combina com o traço do ícone.
-- **Manrope** (texto, interface e números): geométrica, moderna e bem legível no celular.
+- **Patrick Hand** (logo "marola" e números das notas): manuscrita, combina com o traço do ícone.
+- **Manrope** (títulos em peso 800, texto e interface): geométrica, moderna e bem legível no celular.
 - As duas vêm por `@fontsource` (hospedadas pelo próprio app, sem depender do Google Fonts).
 
 ## Formas

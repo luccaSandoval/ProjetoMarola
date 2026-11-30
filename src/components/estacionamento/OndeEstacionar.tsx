@@ -89,7 +89,7 @@ export function OndeEstacionar({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="font-semibold">
-                        <span className="font-mao text-slate-400">P{i + 1}</span>{" "}
+                        <span className="text-slate-400">P{i + 1}</span>{" "}
                         {p.nome ?? ROTULO_TIPO[p.tipo]}
                       </p>
                       <p className="text-xs text-slate-500">
