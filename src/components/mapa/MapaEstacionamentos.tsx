@@ -1,8 +1,8 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { TILE_ATRIBUICAO, TILE_SUBDOMINIOS, TILE_URL } from "./tiles";
-import { CircleMarker, MapContainer, TileLayer, Tooltip } from "react-leaflet";
+import { FundoMapa } from "./FundoMapa";
+import { CircleMarker, MapContainer, Tooltip } from "react-leaflet";
 
 export interface PontoMapa {
   id: string;
@@ -27,7 +27,7 @@ export default function MapaEstacionamentos({
       scrollWheelZoom={false}
       className="rabisco h-60 w-full"
     >
-      <TileLayer url={TILE_URL} attribution={TILE_ATRIBUICAO} subdomains={TILE_SUBDOMINIOS} />
+      <FundoMapa />
       <CircleMarker
         center={[praia.lat, praia.lng]}
         radius={8}

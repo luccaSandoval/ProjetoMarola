@@ -20,7 +20,7 @@ recomendação de regras transparentes.
 
 - [Next.js](https://nextjs.org) (App Router) + TypeScript + Tailwind CSS
 - [Supabase](https://supabase.com) (Postgres, Auth, Realtime)
-- Leaflet + OpenStreetMap
+- Leaflet + MapLibre (mapa OpenFreeMap / OpenStreetMap)
 - Vitest (testes), ESLint + Prettier, GitHub Actions (CI)
 
 ## Rodar sem instalar nada (GitHub Codespaces)
@@ -250,7 +250,7 @@ Checklist antes de abrir para o público (quando houver hospedagem):
 
 - [ ] Projeto Supabase de produção com migrations aplicadas e **login anônimo habilitado**
 - [ ] `CRON_SECRET` forte e agendamento da ingestão configurado
-- [ ] Conferir os limites do provedor de mapa (padrão: CARTO Positron). Para muito tráfego ou uso comercial, um provedor com chave (`NEXT_PUBLIC_MAP_TILE_URL`)
+- [ ] Mapa: o padrão é o OpenFreeMap (grátis, sem chave). Se precisar de SLA, use um provedor pago via `NEXT_PUBLIC_MAP_STYLE_URL` ou `NEXT_PUBLIC_MAP_TILE_URL`
 - [ ] Licença comercial do Open-Meteo (`OPEN_METEO_API_KEY`) se houver anunciantes
 - [ ] Política de privacidade (LGPD) publicada
 - [ ] `NEXT_PUBLIC_REPORTE_IGNORAR_DISTANCIA` **desligado**
