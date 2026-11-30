@@ -21,6 +21,7 @@ import {
   type StatusAgua,
 } from "@/lib/motor";
 import { clientePublico } from "@/lib/supabase/publico";
+import type { FotoPraia } from "@/lib/fotos";
 import type { Praia } from "@/lib/tipos";
 
 export interface ReportePublico {
@@ -47,6 +48,7 @@ export interface DadosPraia {
   dicaChegada?: string;
   alertasReportados: AlertaReportado[];
   reportes: ReportePublico[];
+  fotos: FotoPraia[];
 }
 
 export interface DadosDoDia {
@@ -65,7 +67,7 @@ type LinhaAgua = { praia_id: string; status: StatusAgua; data_amostra: string | 
 export async function carregarDadosDoDia(agora = new Date()): Promise<DadosDoDia> {
   const db = clientePublico();
   const data = dataLocal(agora);
-  const [praias, previsoes, aguas, config, calendario, reportes] = await Promise.all([
+  const [praias, previsoes, aguas, config, calendario, reportes, fotos] = await Promise.all([
     db.from("praias").select("*").eq("ativo", true).order("nome"),
     db.from("previsoes").select("praia_id, horas, buscado_em"),
     db.from("balneabilidade").select("praia_id, status, data_amostra"),
@@ -76,6 +78,11 @@ export async function carregarDadosDoDia(agora = new Date()): Promise<DadosDoDia
       .lte("inicio", data)
       .gte("fim", data),
     db.from("reportes_ativos").select("*").order("criado_em", { ascending: false }),
+    db
+      .from("fotos_praia")
+      .select("praia_id, url, autor, licenca, licenca_url, fonte_url, descricao, ordem")
+      .eq("ativo", true)
+      .order("ordem"),
   ]);
   if (praias.error) throw praias.error;
 
@@ -139,6 +146,7 @@ export async function carregarDadosDoDia(agora = new Date()): Promise<DadosDoDia
         dicaChegada: praia.estrutura.estacionamento ? (dicaChegada(ctx) ?? undefined) : undefined,
         alertasReportados: alertas,
         reportes: reps,
+        fotos: ((fotos.data ?? []) as FotoPraia[]).filter((f) => f.praia_id === praia.id),
       };
     }),
   };

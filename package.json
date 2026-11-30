@@ -19,7 +19,8 @@
     "ingerir:agendado": "tsx --env-file=.env.local scripts/ingerir.ts --agendado",
     "dev:previsao-exemplo": "tsx --env-file=.env.local scripts/previsao-exemplo.ts",
     "ao-vivo": "bash scripts/ao-vivo.sh",
-    "postinstall": "node scripts/copiar-worker-mapa.mjs"
+    "postinstall": "node scripts/copiar-worker-mapa.mjs",
+    "fotos:importar": "tsx --env-file=.env.local scripts/importar-fotos.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",

@@ -7,6 +7,7 @@ import { Nota } from "@/components/ui/Nota";
 import { Rodape } from "@/components/ui/Rodape";
 import { lerPerfil, ROTULO_PERFIL, SeletorPerfil } from "@/components/ui/SeletorPerfil";
 import { primeiraMaiuscula } from "@/lib/datas";
+import { credito, miniatura } from "@/lib/fotos";
 import { horariosSol } from "@/lib/fontes/sol";
 import { carregarDadosDoDia, rankingDoDia } from "@/lib/painel";
 import { ROTULOS } from "@/lib/tipos";
@@ -66,12 +67,22 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                   href={`/praia/${item.praia.slug}?perfil=${perfil}`}
                   className="relative block h-80 w-56 overflow-hidden rounded-[2rem] sombra-suave"
                 >
-                  <Cena
-                    semente={item.praia.slug}
-                    agitacao={agitacaoDaOnda(resultado.condicoes.ondaEfetivaM)}
-                    aviso={item.agua.status === "impropria"}
-                    className="absolute inset-0 h-full w-full"
-                  />
+                  {item.fotos[0] ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- foto externa (Commons) já redimensionada
+                    <img
+                      src={miniatura(item.fotos[0].url, 640)}
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <Cena
+                      semente={item.praia.slug}
+                      agitacao={agitacaoDaOnda(resultado.condicoes.ondaEfetivaM)}
+                      aviso={item.agua.status === "impropria"}
+                      className="absolute inset-0 h-full w-full"
+                    />
+                  )}
                   <span className="absolute top-3 right-3">
                     <Nota nota={resultado.nota} />
                   </span>
@@ -85,6 +96,11 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                     <span className="mt-1.5 line-clamp-2 block text-xs text-white/90">
                       {resultado.resumo}
                     </span>
+                    {item.fotos[0] && (
+                      <span className="mt-1.5 block truncate text-[9px] text-white/70">
+                        📷 {credito(item.fotos[0])}
+                      </span>
+                    )}
                   </span>
                 </Link>
               </li>
