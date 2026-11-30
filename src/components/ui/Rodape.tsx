@@ -2,8 +2,8 @@ import { Carinha } from "@/components/ui/Carinha";
 
 export function Rodape() {
   return (
-    <footer className="mx-auto w-full max-w-xl px-4 pb-8 pt-6 text-xs text-slate-500">
-      <div className="flex items-start gap-3 border-t-2 border-dashed border-slate-300 pt-4 dark:border-slate-700">
+    <footer className="mx-auto w-full max-w-xl px-5 pt-2 pb-32 text-xs text-slate-500">
+      <div className="flex items-start gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
         <Carinha tamanho={28} />
         <div>
           <p>

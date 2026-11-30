@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 /*
- * Identidade visual do Marola (baseada no ícone):
- * papel branco, traço de caneta preta irregular e bochechas rosadas.
- * Detalhes e regras em docs/identidade-visual.md.
+ * Identidade visual do Marola, v2: "cartão-postal de praia".
+ * Céu claro, mar azul, areia, sol com carinha e bochechas rosadas (do ícone).
+ * Cartões grandes e bem arredondados, sombras suaves, ilustrações chapadas.
+ * Detalhes em docs/identidade-visual.md.
  *
- * Truque: redefinimos as escalas de cor do Tailwind (slate, cyan, emerald, amber, rose)
- * para a paleta da marca, assim todas as telas (inclusive o admin) herdam a identidade.
+ * Redefinimos as escalas do Tailwind (slate, cyan, emerald, amber, rose) para a paleta da marca,
+ * assim todas as telas (inclusive o admin) herdam a identidade sem reescrever classes.
  */
 @theme {
   --font-sans: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -14,73 +15,79 @@
 
   /* Marca */
   --color-papel: #ffffff;
-  --color-tinta: #141414;
+  --color-tinta: #0f2a4a; /* azul-marinho: texto e ícones */
+  --color-oceano: #1673d1; /* ação principal */
+  --color-oceano-claro: #e3f0fc;
+  --color-ceu: #eef6fd;
+  --color-areia: #f7ecd8;
   --color-blush: #f6a5a0;
   --color-blush-claro: #fff1f0;
-  --color-menta: #9fe3c4;
-  --color-sol: #ffe08a;
-  --color-coral: #f4837c;
+  --color-menta: #8fdcc4;
+  --color-sol: #ffd66b;
+  --color-coral: #ff8f80;
 
-  /* Neutros quentes (substituem o "slate" frio) */
-  --color-slate-50: #fbf9f7;
-  --color-slate-100: #f4f0ec;
-  --color-slate-200: #e7e1db;
-  --color-slate-300: #d3cbc3;
-  --color-slate-400: #a69d94;
-  --color-slate-500: #766e67;
-  --color-slate-600: #57504a;
-  --color-slate-700: #3d3833;
-  --color-slate-800: #2a2622;
-  --color-slate-900: #1c1917;
-  --color-slate-950: #141210;
+  /* Neutros azulados */
+  --color-slate-50: #f6f9fc;
+  --color-slate-100: #edf2f8;
+  --color-slate-200: #dde6f0;
+  --color-slate-300: #c3d0de;
+  --color-slate-400: #93a3b8;
+  --color-slate-500: #66778d;
+  --color-slate-600: #4a5a70;
+  --color-slate-700: #334257;
+  --color-slate-800: #1d2b3e;
+  --color-slate-900: #13202f;
+  --color-slate-950: #0b1522;
 
-  /* "cyan" = cor de ação: tinta (claro) e blush (realce/escuro) */
-  --color-cyan-50: #fff1f0;
-  --color-cyan-100: #ffe1df;
-  --color-cyan-200: #fcc9c6;
-  --color-cyan-300: #f6a5a0;
-  --color-cyan-400: #f6a5a0;
-  --color-cyan-500: #3a3a3a;
-  --color-cyan-600: #262626;
-  --color-cyan-700: #141414;
-  --color-cyan-800: #000000;
-  --color-cyan-900: #141414;
-  --color-cyan-950: #2a1d1c;
+  /* "cyan" = oceano (ação, links) */
+  --color-cyan-50: #eef6fd;
+  --color-cyan-100: #e3f0fc;
+  --color-cyan-200: #c4dff8;
+  --color-cyan-300: #8cc0f0;
+  --color-cyan-400: #6fb1f0;
+  --color-cyan-500: #2b88e0;
+  --color-cyan-600: #1673d1;
+  --color-cyan-700: #1673d1;
+  --color-cyan-800: #0f5ba8;
+  --color-cyan-900: #0f2a4a;
+  --color-cyan-950: #0d2340;
 
   /* "emerald" = menta (bom) */
-  --color-emerald-50: #effbf5;
-  --color-emerald-100: #ddf5e9;
-  --color-emerald-600: #2f9e6f;
-  --color-emerald-900: #134e36;
+  --color-emerald-50: #eefaf6;
+  --color-emerald-100: #d8f3ea;
+  --color-emerald-600: #23a37f;
+  --color-emerald-900: #0f4f3d;
 
   /* "amber" = sol (atenção) */
-  --color-amber-50: #fff8e1;
-  --color-amber-100: #ffefb8;
-  --color-amber-500: #ffcf4a;
+  --color-amber-50: #fff8e6;
+  --color-amber-100: #ffefc2;
+  --color-amber-500: #ffc94a;
   --color-amber-900: #5c4300;
   --color-amber-950: #2e2508;
 
   /* "rose" = coral (ruim / alerta) */
-  --color-rose-100: #ffe0de;
-  --color-rose-200: #ffc7c3;
-  --color-rose-600: #d9483f;
-  --color-rose-800: #7a1f1a;
-  --color-rose-900: #5e1713;
+  --color-rose-100: #ffe5e1;
+  --color-rose-200: #ffcbc4;
+  --color-rose-600: #e0544a;
+  --color-rose-800: #7a231c;
+  --color-rose-900: #5e1a14;
 }
 
 :root {
-  --fundo: #ffffff;
-  --texto: #141414;
-  --borda: #141414;
-  --sombra: #141414;
+  --fundo: #f4f9fe;
+  --superficie: #ffffff;
+  --texto: #0f2a4a;
+  --linha: #dde6f0;
+  --sombra-suave: 0 10px 30px -12px rgba(15, 42, 74, 0.25);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fundo: #171514;
-    --texto: #f4f0ec;
-    --borda: #f4f0ec;
-    --sombra: #000000;
+    --fundo: #0b1522;
+    --superficie: #13202f;
+    --texto: #eaf2fb;
+    --linha: #24344a;
+    --sombra-suave: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
   }
 }
 
@@ -90,12 +97,11 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Títulos em Manrope bem pesada; a letra manuscrita fica para o logo e as notas (.mao). */
 h1,
 h2 {
   font-family: var(--font-sans);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .mao {
@@ -104,78 +110,92 @@ h2 {
   letter-spacing: 0.01em;
 }
 
-/* Borda "desenhada à mão": raios diferentes em cada canto. */
+/* Superfície arredondada com borda fina (antes era a borda "desenhada à mão"). */
 @utility rabisco {
-  border: 2px solid var(--borda);
-  border-radius: 18px 26px 20px 24px / 24px 18px 26px 20px;
+  border: 1px solid var(--linha);
+  border-radius: 20px;
+}
+
+@utility sombra-suave {
+  box-shadow: var(--sombra-suave);
+}
+
+/* Barra de rolagem escondida nos carrosséis horizontais. */
+@utility sem-barra {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @layer components {
   .cartao {
-    @apply rabisco bg-white dark:bg-slate-900;
-    box-shadow: 3px 3px 0 var(--sombra);
+    @apply rounded-3xl bg-white dark:bg-slate-900;
+    box-shadow: var(--sombra-suave);
   }
   .cartao-link {
-    @apply rabisco block bg-white transition dark:bg-slate-900;
-    box-shadow: 3px 3px 0 var(--sombra);
+    @apply block rounded-3xl bg-white transition dark:bg-slate-900;
+    box-shadow: var(--sombra-suave);
   }
   .cartao-link:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 var(--sombra);
+    transform: translateY(-2px);
   }
   .chip {
-    @apply rabisco inline-flex items-center justify-center gap-1 bg-white px-3 py-2 text-sm font-semibold dark:bg-slate-900;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-600 dark:bg-slate-900 dark:text-slate-300;
+    box-shadow: var(--sombra-suave);
   }
   .chip[aria-current="page"] {
-    @apply bg-blush text-tinta;
-    box-shadow: 2px 2px 0 var(--sombra);
+    @apply bg-oceano text-white;
   }
   .campo {
-    @apply rounded-lg border-2 border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100;
+    @apply rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100;
   }
   .campo:focus {
-    @apply border-tinta outline-none dark:border-slate-100;
+    @apply border-oceano outline-none;
   }
   .botao {
-    @apply rabisco inline-block bg-tinta px-4 py-2 text-center text-sm font-bold text-white hover:bg-black disabled:opacity-60 dark:bg-blush dark:text-tinta;
+    @apply inline-block rounded-full bg-oceano px-5 py-3 text-center text-sm font-bold text-white hover:bg-cyan-800 disabled:opacity-60;
+    box-shadow: 0 10px 24px -10px rgba(22, 115, 209, 0.7);
   }
   .botao-sec {
-    @apply rabisco inline-block bg-white px-4 py-2 text-center text-sm font-semibold hover:bg-blush-claro dark:bg-slate-900;
+    @apply inline-block rounded-full bg-white px-5 py-3 text-center text-sm font-semibold text-tinta hover:bg-ceu dark:bg-slate-900 dark:text-slate-100;
+    box-shadow: var(--sombra-suave);
   }
   .rotulo {
     @apply flex flex-col gap-1 text-sm;
   }
   .grupo {
-    @apply rabisco grid gap-4 p-4 sm:grid-cols-2;
+    @apply grid gap-4 rounded-3xl bg-white p-5 sm:grid-cols-2 dark:bg-slate-900;
+    box-shadow: var(--sombra-suave);
   }
   .grupo > legend {
-    @apply px-1 text-base font-extrabold;
+    @apply float-left mb-1 w-full text-base font-extrabold;
   }
   .tabela {
     @apply w-full text-left text-sm;
   }
   .tabela th {
-    @apply border-b-2 border-tinta py-2 pr-4 font-bold dark:border-slate-300;
+    @apply border-b border-slate-300 py-2 pr-4 font-bold text-slate-500 dark:border-slate-700;
   }
   .tabela td {
-    @apply border-b border-slate-200 py-2 pr-4 dark:border-slate-800;
+    @apply border-b border-slate-100 py-2 pr-4 dark:border-slate-800;
   }
   .selo-ok {
-    @apply rounded-full border border-tinta bg-menta px-2 py-0.5 text-xs text-tinta;
+    @apply rounded-full bg-menta px-2 py-0.5 text-xs font-semibold text-tinta;
   }
   .selo-alerta {
-    @apply rounded-full border border-tinta bg-sol px-2 py-0.5 text-xs text-tinta;
+    @apply rounded-full bg-sol px-2 py-0.5 text-xs font-semibold text-tinta;
   }
   .titulo-secao {
-    @apply text-2xl leading-tight font-extrabold tracking-tight;
+    @apply text-xl leading-tight font-extrabold tracking-tight;
   }
-  /* Sublinhado de marca-texto rosa, como as bochechas do ícone. */
+  /* Destaque rosa (bochechas do ícone) atrás de uma palavra do título. */
   .marca-texto {
     background: linear-gradient(
-      transparent 58%,
-      var(--color-blush) 58%,
-      var(--color-blush) 88%,
-      transparent 88%
+      transparent 62%,
+      var(--color-blush) 62%,
+      var(--color-blush) 92%,
+      transparent 92%
     );
     padding-inline: 2px;
   }

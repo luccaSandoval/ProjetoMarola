@@ -3,6 +3,8 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { Compartilhar } from "@/components/ui/Compartilhar";
 import { Carinha, humorDaNota } from "@/components/ui/Carinha";
+import { Cena } from "@/components/ui/Cena";
+import { NavInferior } from "@/components/ui/NavInferior";
 import { corNota, fmtNota } from "@/components/ui/Nota";
 import { textoWhatsapp, type DadosBoletim } from "@/lib/boletim";
 import { primeiraMaiuscula } from "@/lib/datas";
@@ -72,80 +74,92 @@ export default async function Boletim() {
   };
 
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-4 py-6">
-      {/* Cartão compacto, fácil de virar print para Instagram/WhatsApp. */}
-      <article
-        id="cartao"
-        className="cartao w-full overflow-hidden bg-white p-5 text-tinta dark:bg-white"
-      >
-        <header className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold leading-none text-slate-500">
-              boletim das praias · Ubatuba
-            </p>
-            <h1 className="mt-1 text-3xl leading-tight">
-              <span className="marca-texto">{primeiraMaiuscula(dataExtenso)}</span>
-            </h1>
+    <>
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-4 pt-6 pb-32">
+        {/* Cartão compacto, fácil de virar print para Instagram/WhatsApp. */}
+        <article
+          id="cartao"
+          className="cartao w-full overflow-hidden bg-white text-tinta dark:bg-white"
+        >
+          <div className="relative h-36">
+            <Cena
+              semente="ubatuba-boletim"
+              agitacao={0.35}
+              className="absolute inset-0 h-full w-full"
+            />
           </div>
-          <Carinha humor={humorDia} tamanho={58} />
-        </header>
-        <p className="mt-2 text-sm">
-          🌊 {boletim.mar} · ☀️ {sol.nascer}–{sol.por}
-        </p>
-        {boletim.periodos.length > 0 && (
-          <p className="mt-1 text-xs text-slate-600">📅 {boletim.periodos.join(" · ")}</p>
-        )}
-        <div className="mt-4 grid gap-3">
-          {(Object.keys(melhores) as PerfilUsuario[]).map((perfil) => (
-            <section key={perfil} className="rabisco px-3 py-2">
-              <h2 className="text-xl leading-tight">{ROTULO_PERFIL_TEXTO[perfil]}</h2>
-              <ol className="mt-1 flex flex-col gap-1">
-                {melhores[perfil].map((i, k) => (
-                  <li key={i.nome} className="flex items-center justify-between gap-2 text-sm">
-                    <span className="flex items-center gap-2">
-                      <Carinha humor={humorDaNota(i.nota)} tamanho={20} />
-                      <span>
-                        {k + 1}. {i.nome}
-                      </span>
-                    </span>
-                    <span
-                      className={`rounded-full border-2 border-tinta px-2 font-mao text-base leading-tight ${corNota(i.nota)}`}
-                    >
-                      {fmtNota(i.nota)}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          ))}
-        </div>
-        <footer className="mt-4 text-xs">
-          {boletim.improprias.length ? (
-            <p className="rabisco inline-block bg-coral px-2 py-1 font-bold">
-              ⚠️ Água imprópria: {boletim.improprias.join(", ")}
+          <div className="p-5">
+            <header className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold leading-none text-slate-500">
+                  boletim das praias · Ubatuba
+                </p>
+                <h1 className="mt-1 text-3xl leading-tight">
+                  <span className="marca-texto">{primeiraMaiuscula(dataExtenso)}</span>
+                </h1>
+              </div>
+              <Carinha humor={humorDia} tamanho={58} />
+            </header>
+            <p className="mt-2 text-sm">
+              🌊 {boletim.mar} · ☀️ {sol.nascer}–{sol.por}
             </p>
-          ) : (
-            <p className="rabisco inline-block bg-menta px-2 py-1 font-bold">
-              ✅ Praias monitoradas próprias para banho
-            </p>
-          )}
-          {boletim.maisCheias.length > 0 && (
-            <p className="mt-2">👥 Devem encher mais: {boletim.maisCheias.join(", ")}</p>
-          )}
-          <p className="mt-3 flex items-center gap-2 text-slate-500">
-            <Carinha tamanho={18} /> <span className="font-mao text-base">marola</span> · dados
-            Open-Meteo e CETESB
-          </p>
-        </footer>
-      </article>
+            {boletim.periodos.length > 0 && (
+              <p className="mt-1 text-xs text-slate-600">📅 {boletim.periodos.join(" · ")}</p>
+            )}
+            <div className="mt-4 grid gap-3">
+              {(Object.keys(melhores) as PerfilUsuario[]).map((perfil) => (
+                <section key={perfil} className="rabisco px-3 py-2">
+                  <h2 className="text-xl leading-tight">{ROTULO_PERFIL_TEXTO[perfil]}</h2>
+                  <ol className="mt-1 flex flex-col gap-1">
+                    {melhores[perfil].map((i, k) => (
+                      <li key={i.nome} className="flex items-center justify-between gap-2 text-sm">
+                        <span className="flex items-center gap-2">
+                          <Carinha humor={humorDaNota(i.nota)} tamanho={20} />
+                          <span>
+                            {k + 1}. {i.nome}
+                          </span>
+                        </span>
+                        <span
+                          className={`rounded-full border-2 border-tinta px-2 font-mao text-base leading-tight ${corNota(i.nota)}`}
+                        >
+                          {fmtNota(i.nota)}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              ))}
+            </div>
+            <footer className="mt-4 text-xs">
+              {boletim.improprias.length ? (
+                <p className="rabisco inline-block bg-coral px-2 py-1 font-bold">
+                  ⚠️ Água imprópria: {boletim.improprias.join(", ")}
+                </p>
+              ) : (
+                <p className="rabisco inline-block bg-menta px-2 py-1 font-bold">
+                  ✅ Praias monitoradas próprias para banho
+                </p>
+              )}
+              {boletim.maisCheias.length > 0 && (
+                <p className="mt-2">👥 Devem encher mais: {boletim.maisCheias.join(", ")}</p>
+              )}
+              <p className="mt-3 flex items-center gap-2 text-slate-500">
+                <Carinha tamanho={18} /> <span className="font-mao text-base">marola</span> · dados
+                Open-Meteo e CETESB
+              </p>
+            </footer>
+          </div>
+        </article>
 
-      <Compartilhar texto={textoWhatsapp(boletim)} url={url + "boletim"} />
-      <p className="text-xs text-slate-500 print:hidden">
-        Dica: tire um print do cartão para postar no Instagram.{" "}
-        <Link href="/" className="underline">
-          Voltar ao app
-        </Link>
-      </p>
-    </main>
+        <Compartilhar texto={textoWhatsapp(boletim)} url={url + "boletim"} />
+        <p className="text-xs text-slate-500 print:hidden">
+          Dica: tire um print do cartão para postar no Instagram.{" "}
+          <Link href="/" className="underline">
+            Voltar ao app
+          </Link>
+        </p>
+      </main>
+      <NavInferior ativo="boletim" />
+    </>
   );
 }
