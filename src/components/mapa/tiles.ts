@@ -1,15 +1,18 @@
 /**
- * Camada de mapa (tiles). Padrão: CARTO "Positron" (dados OpenStreetMap), claro e limpo,
- * sem chave e gratuito para uso moderado. O servidor tile.openstreetmap.org NÃO pode ser usado
- * por apps (bloqueia com "Access blocked"). Para trocar de provedor (MapTiler, Stadia…),
- * defina NEXT_PUBLIC_MAP_TILE_URL e NEXT_PUBLIC_MAP_ATTRIBUTION.
+ * Fundo do mapa.
+ *
+ * Padrão: OpenFreeMap "Positron" (dados OpenStreetMap), vetorial, claro e limpo.
+ * É gratuito, sem chave, sem cadastro e permite uso comercial (https://openfreemap.org).
+ * Não use tile.openstreetmap.org (bloqueia apps) nem CARTO (exige chave).
+ *
+ * Para usar outro provedor de tiles raster (MapTiler, Stadia…), defina
+ * NEXT_PUBLIC_MAP_TILE_URL e NEXT_PUBLIC_MAP_ATTRIBUTION; aí o estilo vetorial é ignorado.
  */
-export const TILE_URL =
-  process.env.NEXT_PUBLIC_MAP_TILE_URL ||
-  "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+export const ESTILO_VETORIAL =
+  process.env.NEXT_PUBLIC_MAP_STYLE_URL || "https://tiles.openfreemap.org/styles/positron";
 
-export const TILE_ATRIBUICAO =
+export const TILE_URL_RASTER = process.env.NEXT_PUBLIC_MAP_TILE_URL || null;
+
+export const ATRIBUICAO =
   process.env.NEXT_PUBLIC_MAP_ATTRIBUTION ||
-  '&copy; <a href="https://www.openstreetmap.org/copyright">contribuidores do OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
-
-export const TILE_SUBDOMINIOS = "abcd";
+  '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">contribuidores do OpenStreetMap</a>';

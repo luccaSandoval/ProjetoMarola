@@ -49,3 +49,6 @@ supabase/.branches
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# worker do MapLibre (copiado no postinstall)
+/public/maplibre-gl-worker.mjs

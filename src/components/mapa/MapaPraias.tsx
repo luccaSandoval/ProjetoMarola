@@ -1,9 +1,9 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { TILE_ATRIBUICAO, TILE_SUBDOMINIOS, TILE_URL } from "./tiles";
+import { FundoMapa } from "./FundoMapa";
 import Link from "next/link";
-import { CircleMarker, MapContainer, Popup, TileLayer, Tooltip } from "react-leaflet";
+import { CircleMarker, MapContainer, Popup, Tooltip } from "react-leaflet";
 
 export interface MarcadorPraia {
   slug: string;
@@ -30,7 +30,7 @@ export default function MapaPraias({
       className="rabisco h-72 w-full"
       attributionControl
     >
-      <TileLayer url={TILE_URL} attribution={TILE_ATRIBUICAO} subdomains={TILE_SUBDOMINIOS} />
+      <FundoMapa />
       {praias.map((p) => (
         <CircleMarker
           key={p.slug}
