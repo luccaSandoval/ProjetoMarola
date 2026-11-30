@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ImagemSegura } from "@/components/fotos/ImagemSegura";
 import { MapaPraias } from "@/components/mapa/Mapa";
 import { Logo } from "@/components/ui/Carinha";
 import { agitacaoDaOnda, Cena } from "@/components/ui/Cena";
@@ -67,20 +68,23 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                   href={`/praia/${item.praia.slug}?perfil=${perfil}`}
                   className="relative block h-80 w-56 overflow-hidden rounded-[2rem] sombra-suave"
                 >
-                  {item.fotos[0] ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- foto externa (Commons) já redimensionada
-                    <img
-                      src={miniatura(item.fotos[0].url, 640)}
+                  <Cena
+                    semente={item.praia.slug}
+                    agitacao={agitacaoDaOnda(resultado.condicoes.ondaEfetivaM)}
+                    aviso={item.agua.status === "impropria"}
+                    className="absolute inset-0 h-full w-full"
+                  />
+                  {item.fotos[0] && (
+                    <ImagemSegura
+                      src={miniatura(item.fotos[0].url, 500)}
                       alt=""
                       className="absolute inset-0 h-full w-full object-cover"
                       loading="lazy"
-                    />
-                  ) : (
-                    <Cena
-                      semente={item.praia.slug}
-                      agitacao={agitacaoDaOnda(resultado.condicoes.ondaEfetivaM)}
-                      aviso={item.agua.status === "impropria"}
-                      className="absolute inset-0 h-full w-full"
+                      extras={
+                        <span className="absolute top-3 left-3 max-w-[55%] truncate rounded-full bg-black/45 px-2 py-0.5 text-[9px] text-white">
+                          📷 {credito(item.fotos[0])}
+                        </span>
+                      }
                     />
                   )}
                   <span className="absolute top-3 right-3">
@@ -96,11 +100,6 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                     <span className="mt-1.5 line-clamp-2 block text-xs text-white/90">
                       {resultado.resumo}
                     </span>
-                    {item.fotos[0] && (
-                      <span className="mt-1.5 block truncate text-[9px] text-white/70">
-                        📷 {credito(item.fotos[0])}
-                      </span>
-                    )}
                   </span>
                 </Link>
               </li>

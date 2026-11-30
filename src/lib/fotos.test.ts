@@ -1,17 +1,23 @@
 import { describe, expect, it } from "vitest";
 import { credito, miniatura } from "./fotos";
 
+const BASE = "https://upload.wikimedia.org/wikipedia/commons";
+
 describe("fotos", () => {
-  it("troca a largura das miniaturas do Commons", () => {
-    const u =
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Praia_X.jpg/1200px-Praia_X.jpg";
-    expect(miniatura(u, 400)).toBe(
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Praia_X.jpg/400px-Praia_X.jpg",
+  it("gera miniatura a partir de outra miniatura", () => {
+    expect(miniatura(`${BASE}/thumb/a/ab/Praia_X.jpg/1280px-Praia_X.jpg`, 500)).toBe(
+      `${BASE}/thumb/a/ab/Praia_X.jpg/500px-Praia_X.jpg`,
+    );
+  });
+
+  it("gera miniatura a partir do arquivo original (e ignora parâmetros)", () => {
+    expect(miniatura(`${BASE}/b/b1/Praia_Y.jpg?utm_source=x`, 500)).toBe(
+      `${BASE}/thumb/b/b1/Praia_Y.jpg/500px-Praia_Y.jpg`,
     );
   });
 
   it("não mexe em outras URLs", () => {
-    expect(miniatura("https://exemplo.com/foto.jpg", 400)).toBe("https://exemplo.com/foto.jpg");
+    expect(miniatura("https://exemplo.com/foto.jpg", 500)).toBe("https://exemplo.com/foto.jpg");
   });
 
   it("monta o crédito", () => {
