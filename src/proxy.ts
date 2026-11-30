@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 /** Renova a sessão do Supabase e protege as rotas /admin. */
 export async function proxy(request: NextRequest) {
   let resposta = NextResponse.next({ request });
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = process.env.SUPABASE_URL_INTERNA || process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anonKey) return resposta;
 
