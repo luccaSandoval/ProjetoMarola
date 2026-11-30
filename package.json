@@ -17,7 +17,8 @@
     "db:push": "supabase db push",
     "ingerir": "tsx --env-file=.env.local scripts/ingerir.ts",
     "ingerir:agendado": "tsx --env-file=.env.local scripts/ingerir.ts --agendado",
-    "dev:previsao-exemplo": "tsx --env-file=.env.local scripts/previsao-exemplo.ts"
+    "dev:previsao-exemplo": "tsx --env-file=.env.local scripts/previsao-exemplo.ts",
+    "ao-vivo": "bash scripts/ao-vivo.sh"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.0",
