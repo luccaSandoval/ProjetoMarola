@@ -60,7 +60,9 @@ fi
 cat <<MSG
 
 ✅ Marola rodando!
-   App:    ${URL_APP}   (aba "Portas" → porta 3000, se não abrir sozinho)
+   App:    ${URL_APP}
+           (Ctrl+clique no link para abrir numa aba do navegador; o "Navegador Simples"
+            do VS Code não abre portas privadas)
    Admin:  ${URL_APP}/admin   (admin@marola.local / marola123)
    Logs:   tail -f /tmp/marola-dev.log
    Ao vivo (puxa alterações a cada 10 s): npm run ao-vivo
