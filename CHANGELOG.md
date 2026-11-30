@@ -22,6 +22,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Identidade visual baseada no ícone: mascote "carinha" cujo humor mostra a nota, paleta papel/tinta/blush, fontes Patrick Hand e Nunito e bordas desenhadas à mão (ver `docs/identidade-visual.md`).
 - Novo ícone do app.
 
+- Fonte do texto trocada de Nunito para Manrope.
+
 ### Corrigido
 
 - Contador de visualizações dos avisos (as chamadas não eram enviadas).

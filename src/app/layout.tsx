@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource/patrick-hand";
-import "@fontsource-variable/nunito";
+import "@fontsource-variable/manrope";
 import { RegistrarSW } from "@/components/pwa/RegistrarSW";
 import "./globals.css";
 
