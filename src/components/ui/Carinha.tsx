@@ -113,7 +113,8 @@ export function LogoSol({ tamanho = 40, titulo }: { tamanho?: number; titulo?: s
     >
       <path d={CABECA} fill="#ffffff" stroke={T} strokeWidth="44" strokeLinejoin="round" />
       <Rosto humor="neutro" />
-      <g fill="none" stroke={T} strokeWidth="44" strokeLinecap="round">
+      {/* Raios na cor do texto: escuros no tema claro, claros no escuro (senão somem no fundo). */}
+      <g fill="none" stroke="currentColor" strokeWidth="44" strokeLinecap="round">
         {RAIOS.map((d) => (
           <path key={d} d={d} />
         ))}
