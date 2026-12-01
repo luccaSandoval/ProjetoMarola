@@ -26,6 +26,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Novo layout "cartão-postal de praia": ilustrações de praia geradas por praia, ícones chapados próprios, carrossel de destaques, barra de navegação inferior, página da praia com imagem no topo e blocos de informação, botão "Como chegar".
 - Marcadores do mapa em alfinete com guarda-sol (cor da nota) e "P" para estacionamentos.
 - Fotos reais das praias (até 5 por praia, Wikimedia Commons com licença livre), sempre com crédito; se uma foto não carregar, a ilustração aparece no lugar.
+- Visual "ilha tropical": paleta areia/verde-água/hibisco, saudação, praias em stories, perfil segmentado, faixa de onda e barra inferior com rótulos.
+- Página da praia em abas deslizáveis (Resumo, Mar e tempo, Água, Lotação, Estacionar, Sobre) e galeria com setas e bolinhas.
 
 ### Corrigido
 

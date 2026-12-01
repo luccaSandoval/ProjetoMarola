@@ -22,8 +22,8 @@ export function NavInferior({
       style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
     >
       <div
-        className="flex w-full max-w-sm items-center justify-around rounded-full bg-white p-1.5 dark:bg-slate-900"
-        style={{ boxShadow: "0 12px 30px -10px rgba(15,42,74,.35)" }}
+        className="flex w-full max-w-sm items-center justify-around rounded-[1.75rem] bg-papel p-1.5 dark:bg-slate-900"
+        style={{ boxShadow: "0 12px 30px -10px rgba(18,52,59,.35)" }}
       >
         {ITENS.map((i) => {
           const on = i.chave === ativo;
@@ -34,13 +34,16 @@ export function NavInferior({
               key={i.chave}
               href={href}
               aria-current={on ? "page" : undefined}
-              className={`flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold ${
-                on ? "bg-oceano text-white" : "text-slate-400 hover:text-oceano"
+              className={`flex flex-1 flex-col items-center gap-0.5 rounded-full px-3 py-1.5 text-[11px] font-bold ${
+                on ? "text-oceano" : "text-slate-400 hover:text-oceano"
               }`}
             >
-              <Icone nome={i.icone} tamanho={20} />
-              {on && i.rotulo}
-              {!on && <span className="sr-only">{i.rotulo}</span>}
+              <span
+                className={`flex h-8 w-12 items-center justify-center rounded-full ${on ? "bg-oceano-claro dark:bg-cyan-950" : ""}`}
+              >
+                <Icone nome={i.icone} tamanho={20} />
+              </span>
+              {i.rotulo}
             </Link>
           );
         })}

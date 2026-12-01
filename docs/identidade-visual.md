@@ -1,8 +1,8 @@
-# Identidade visual (v2: "cartão-postal de praia")
+# Identidade visual (v3: "ilha tropical")
 
-Inspirada em referências de apps de viagem: telas leves em azul-céu, cartões grandes e bem
-arredondados, ilustrações chapadas de praia como protagonistas e ícones "fofos" em quadradinhos
-pastel. O mascote do ícone (rosto com bochechas rosadas) continua como o selo da nota.
+Inspirada em referências de apps tropicais: fundo creme de areia, verde-água do mar como cor de
+ação, hibisco coral como detalhe, avatares redondos tipo "stories", abas em pílula e uma faixa de
+onda. O mascote do ícone (rosto com bochechas rosadas) continua como o selo da nota.
 
 ## Mascote: a "carinha"
 
@@ -27,21 +27,21 @@ sol com carinha, maré, pessoas, carro, chuva, bandeira, termômetro e os ícone
 
 ## Cores
 
-| Nome        | Hex                   | Uso                                           |
-| ----------- | --------------------- | --------------------------------------------- |
-| Fundo       | `#F4F9FE`             | Fundo das telas (azul-céu bem claro)          |
-| Superfície  | `#FFFFFF`             | Cartões                                       |
-| Tinta       | `#0F2A4A`             | Texto e contornos (azul-marinho)              |
-| Oceano      | `#1673D1`             | Ação: botões, perfil ativo, links             |
-| Céu / Areia | `#EEF6FD` / `#F7ECD8` | Fundos de ícones e etiquetas                  |
-| Blush       | `#F6A5A0`             | Bochechas, sol das ilustrações                |
-| Menta       | `#8FDCC4`             | Bom: nota alta, água própria, vazia, tem vaga |
-| Sol         | `#FFD66B`             | Atenção: nota média, movimento ok, pouca vaga |
-| Coral       | `#FF8F80`             | Ruim: nota baixa, água imprópria, lotado      |
+| Nome                | Hex       | Uso                                           |
+| ------------------- | --------- | --------------------------------------------- |
+| Fundo (areia)       | `#FAF3E8` | Fundo das telas                               |
+| Superfície          | `#FFFDF9` | Cartões                                       |
+| Tinta               | `#12343B` | Texto e contornos (verde-petróleo escuro)     |
+| Oceano (verde-água) | `#1D8A8A` | Ação: botões, abas e perfil ativos, links     |
+| Hibisco             | `#F07F5F` | Detalhe decorativo (flor, destaques)          |
+| Areia               | `#F2E3CC` | Fundos de etiquetas                           |
+| Blush               | `#F6A5A0` | Bochechas do mascote                          |
+| Menta               | `#8FD3B6` | Bom: nota alta, água própria, vazia, tem vaga |
+| Sol                 | `#F6C453` | Atenção: nota média, movimento ok, pouca vaga |
+| Coral               | `#F4917A` | Ruim: nota baixa, água imprópria, lotado      |
 
-O modo escuro usa azul-noite (`#0B1522` / `#13202F`). As escalas do Tailwind (`slate`, `cyan`,
-`emerald`, `amber`, `rose`) estão redefinidas em `src/app/globals.css`, então o admin também segue
-a paleta.
+Modo escuro: verde-petróleo noturno (`#0E1F22` / `#15292C`). As escalas do Tailwind (`slate`,
+`cyan`, `emerald`, `amber`, `rose`) estão redefinidas em `src/app/globals.css`.
 
 ## Tipografia
 
@@ -55,6 +55,10 @@ a paleta.
 - Pílulas para botões, etiquetas e notas.
 - Barra de navegação inferior flutuante (Praias, Mapa, Boletim) e botão fixo "Como chegar" na
   página da praia.
-- Home: categorias de perfil, carrossel de destaques ilustrados, mapa e lista com miniaturas.
-- Página da praia: ilustração no topo, cartão sobreposto com nome e nota, blocos de
-  informação com ícones (onda, vento, água, maré…).
+- Home: saudação ("Bom dia! 🌺 O mar está chamando"), praias em círculos tipo stories (anel na
+  cor da nota), perfil em controle segmentado, carrossel de destaques, mapa, lista com fotos e a
+  faixa de onda "Siga a maré" levando ao boletim.
+- Página da praia: fotos no topo com setas ‹ › e bolinhas, cartão sobreposto com nome e nota e
+  conteúdo em **abas** (Resumo, Mar e tempo, Água, Lotação, Estacionar, Sobre), que se trocam
+  tocando no nome ou deslizando para o lado (`Abas.tsx`).
+- Barra inferior com ícone + rótulo (Praias, Mapa, Boletim).
