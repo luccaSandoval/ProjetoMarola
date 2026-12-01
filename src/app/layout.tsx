@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource/patrick-hand";
 import "@fontsource-variable/manrope";
 import { RegistrarSW } from "@/components/pwa/RegistrarSW";
+import { SCRIPT_TEMA } from "@/lib/tema";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,11 +12,9 @@ export const metadata: Metadata = {
   applicationName: "Marola",
   appleWebApp: { capable: true, title: "Marola", statusBarStyle: "default" },
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icone.svg", type: "image/svg+xml" },
-      { url: "/icone-192.png", sizes: "192x192" },
-    ],
+    // Ícone da aba: sol com fundo de areia (aparece em abas claras e escuras).
+    // O favicon.ico de src/app entra sozinho (o Next acrescenta um hash para furar o cache).
+    icon: [{ url: "/icone-aba.svg", type: "image/svg+xml" }],
     apple: "/apple-touch-icon.png",
   },
   formatDetection: { telephone: false },
@@ -29,7 +28,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className="h-full antialiased">
+    // suppressHydrationWarning: o data-tema é posto pelo script antes da hidratação.
+    <html lang="pt-BR" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
+      </head>
       <body className="flex min-h-full flex-col">
         {children}
         <RegistrarSW />

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ImagemSegura } from "@/components/fotos/ImagemSegura";
 import { MapaPraias } from "@/components/mapa/Mapa";
 import { Logo } from "@/components/ui/Carinha";
+import { BotaoTema } from "@/components/tema/BotaoTema";
 import { Hibisco } from "@/components/ui/Hibisco";
 import { BannerOnda } from "@/components/ui/Onda";
 import { Stories } from "@/components/ui/Stories";
@@ -41,8 +42,11 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         <header className="px-5">
           <div className="flex items-center justify-between gap-3">
             <Logo tamanho={30} />
-            <span className="rounded-full bg-papel px-3 py-1.5 text-xs font-semibold text-slate-500 dark:bg-slate-900 sombra-suave">
-              ☀️ {sol.nascer} – {sol.por}
+            <span className="flex items-center gap-2">
+              <span className="rounded-full bg-papel px-3 py-1.5 text-xs font-semibold text-slate-500 dark:bg-slate-900 sombra-suave">
+                ☀️ {sol.nascer} – {sol.por}
+              </span>
+              <BotaoTema />
             </span>
           </div>
           <p className="mt-6 text-sm font-semibold text-slate-500">
