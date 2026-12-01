@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bloco, type NomeIcone } from "@/components/ui/Icone";
+import { Icone, type NomeIcone } from "@/components/ui/Icone";
 import type { PerfilUsuario } from "@/lib/motor";
 
 export const ROTULO_PERFIL: Record<
@@ -11,12 +11,10 @@ export const ROTULO_PERFIL: Record<
   sossego: { nome: "Sossego", emoji: "🌴", icone: "sossego" },
 };
 
-const FUNDO = { familia: "coral", surf: "sol", sossego: "menta" } as const;
-
-/** Perfis como "categorias" redondas com ícone, no estilo das referências. */
+/** Perfis como controle segmentado em pílulas (estilo da referência). */
 export function SeletorPerfil({ atual, base = "/" }: { atual: PerfilUsuario; base?: string }) {
   return (
-    <nav aria-label="Perfil" className="flex gap-3">
+    <nav aria-label="Perfil" className="flex gap-1 rounded-full bg-slate-100 p-1 dark:bg-slate-800">
       {(Object.keys(ROTULO_PERFIL) as PerfilUsuario[]).map((p) => {
         const ativo = p === atual;
         return (
@@ -24,14 +22,11 @@ export function SeletorPerfil({ atual, base = "/" }: { atual: PerfilUsuario; bas
             key={p}
             href={`${base}?perfil=${p}`}
             aria-current={ativo ? "page" : undefined}
-            className={`flex flex-1 items-center gap-2 rounded-2xl p-2 pr-3 text-sm font-bold transition ${
-              ativo
-                ? "bg-oceano text-white"
-                : "bg-white text-slate-600 dark:bg-slate-900 dark:text-slate-300"
+            className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm font-bold transition ${
+              ativo ? "bg-oceano text-white shadow-md" : "text-slate-500 hover:text-tinta"
             }`}
-            style={{ boxShadow: "var(--sombra-suave)" }}
           >
-            <Bloco nome={ROTULO_PERFIL[p].icone} fundo={FUNDO[p]} tamanho={36} />
+            <Icone nome={ROTULO_PERFIL[p].icone} tamanho={20} />
             {ROTULO_PERFIL[p].nome}
           </Link>
         );

@@ -22,7 +22,7 @@ export type NomeIcone =
   | "mapa"
   | "boletim";
 
-const T = "#0f2a4a"; // tinta
+const T = "#12343b"; // tinta
 
 const DESENHOS: Record<NomeIcone, ReactNode> = {
   familia: (
@@ -64,7 +64,7 @@ const DESENHOS: Record<NomeIcone, ReactNode> = {
     <>
       <path
         d="M4 30 C 10 18 22 14 30 20 C 24 20 22 26 26 30 C 30 34 38 32 44 28 V 42 H 4 Z"
-        fill="#1673d1"
+        fill="#1d8a8a"
       />
       <path
         d="M30 20 C 24 20 22 26 26 30"
@@ -76,7 +76,7 @@ const DESENHOS: Record<NomeIcone, ReactNode> = {
     </>
   ),
   vento: (
-    <g stroke="#1673d1" strokeWidth="3.5" fill="none" strokeLinecap="round">
+    <g stroke="#1d8a8a" strokeWidth="3.5" fill="none" strokeLinecap="round">
       <path d="M6 18 H 30 a 6 6 0 1 0 -6 -6" />
       <path d="M6 26 H 38 a 6 6 0 1 1 -6 6" />
       <path d="M6 34 H 22" />
@@ -112,7 +112,7 @@ const DESENHOS: Record<NomeIcone, ReactNode> = {
       <path d="M4 34 q 5 -5 10 0 t 10 0 t 10 0 t 10 0 V 44 H 4 Z" fill="#3fb1ec" />
       <path
         d="M24 26 V 6 M17 13 L 24 6 L 31 13"
-        stroke="#1673d1"
+        stroke="#1d8a8a"
         strokeWidth="3.5"
         fill="none"
         strokeLinecap="round"
@@ -124,14 +124,14 @@ const DESENHOS: Record<NomeIcone, ReactNode> = {
     <>
       <circle cx="17" cy="16" r="6" fill="#ff8f80" />
       <path d="M6 40 a 11 11 0 0 1 22 0 Z" fill="#ff8f80" />
-      <circle cx="32" cy="18" r="5" fill="#1673d1" />
-      <path d="M23 40 a 9.5 9.5 0 0 1 19 0 Z" fill="#1673d1" />
+      <circle cx="32" cy="18" r="5" fill="#1d8a8a" />
+      <path d="M23 40 a 9.5 9.5 0 0 1 19 0 Z" fill="#1d8a8a" />
     </>
   ),
   carro: (
     <>
       <path d="M8 30 L 12 18 Q 13 15 17 15 H 31 Q 35 15 36 18 L 40 30 Z" fill="#3fb1ec" />
-      <rect x="5" y="28" width="38" height="10" rx="4" fill="#1673d1" />
+      <rect x="5" y="28" width="38" height="10" rx="4" fill="#1d8a8a" />
       <rect x="15" y="19" width="18" height="8" rx="2" fill="#e3f0fc" />
       <circle cx="14" cy="39" r="4.5" fill={T} />
       <circle cx="34" cy="39" r="4.5" fill={T} />
@@ -161,7 +161,7 @@ const DESENHOS: Record<NomeIcone, ReactNode> = {
         height="28"
         rx="5"
         fill="#e3f0fc"
-        stroke="#1673d1"
+        stroke="#1d8a8a"
         strokeWidth="2"
       />
       <circle cx="24" cy="36" r="8" fill="#ff8f80" />

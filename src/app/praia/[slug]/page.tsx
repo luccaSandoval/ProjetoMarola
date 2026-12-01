@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Galeria } from "@/components/fotos/Galeria";
+import { Abas } from "@/components/ui/Abas";
 import { agitacaoDaOnda, Cena } from "@/components/ui/Cena";
 import { Bloco, type NomeIcone } from "@/components/ui/Icone";
 import { NavInferior } from "@/components/ui/NavInferior";
@@ -36,9 +37,9 @@ export async function generateMetadata({ params }: PageProps<"/praia/[slug]">): 
 }
 
 const LOTACAO = {
-  vazia: { texto: "🏝️ Vazia", classe: "bg-menta text-tinta" },
-  ok: { texto: "🙂 Movimento ok", classe: "bg-sol text-tinta" },
-  lotada: { texto: "🥵 Lotada", classe: "bg-coral text-tinta" },
+  vazia: { texto: "🏝️ Vazia", curto: "Vazia", classe: "bg-menta text-tinta" },
+  ok: { texto: "🙂 Movimento ok", curto: "Ok", classe: "bg-sol text-tinta" },
+  lotada: { texto: "🥵 Lotada", curto: "Lotada", classe: "bg-coral text-tinta" },
 };
 
 const FONTE_LOTACAO = {
@@ -48,10 +49,15 @@ const FONTE_LOTACAO = {
 };
 
 const AGUA = {
-  propria: { texto: "💧 Própria para banho", classe: "bg-menta text-tinta" },
-  impropria: { texto: "🚫 IMPRÓPRIA para banho", classe: "bg-coral text-tinta" },
+  propria: { texto: "💧 Própria para banho", curto: "Própria", classe: "bg-menta text-tinta" },
+  impropria: {
+    texto: "🚫 IMPRÓPRIA para banho",
+    curto: "Imprópria",
+    classe: "bg-coral text-tinta",
+  },
   sem_dados: {
     texto: "Sem boletim recente",
+    curto: "Sem dados",
     classe: "bg-white text-tinta dark:bg-slate-900 dark:text-slate-100",
   },
 };
@@ -128,7 +134,7 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
             titulo={`Ilustração da praia ${praia.nome}`}
           />
           {d.fotos.length > 0 && <Galeria fotos={d.fotos} nome={praia.nome} />}
-          <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
+          <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between p-4">
             <Link
               href={`/?perfil=${perfil}`}
               aria-label="Voltar para todas as praias"
@@ -171,172 +177,267 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
           <div className="mt-4">
             <SeletorPerfil atual={perfil} base={`/praia/${praia.slug}`} />
           </div>
-
-          {resultado.alertas.map((a) => (
-            <p
-              key={a.tipo}
-              role="alert"
-              className={`mt-3 rounded-2xl p-3 text-sm font-bold text-tinta ${a.tipo === "agua_impropria" ? "bg-coral" : "bg-sol"}`}
-            >
-              ⚠️ {a.texto}
-            </p>
-          ))}
-
-          <section className="cartao mt-6 p-5">
-            <h2 className="titulo-secao">Por que essa nota?</h2>
-            <ul className="mt-3 flex flex-col gap-2 text-sm">
-              {resultado.motivos.map((m, i) => (
-                <li key={i} className="flex gap-2">
-                  <span aria-hidden>
-                    {m.efeito === "positivo" ? "✅" : m.efeito === "negativo" ? "🔻" : "•"}
-                  </span>
-                  <span>{m.texto}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="cartao mt-6 p-5">
-            <div className="flex items-center gap-3">
-              <Bloco nome="pessoas" fundo="coral" tamanho={40} />
-              <h2 className="titulo-secao">Lotação agora</h2>
-            </div>
-            <p
-              className={`mt-2 inline-block rounded-full px-4 py-2 text-sm font-bold ${LOTACAO[rotuloLotacao(d.lotacaoPraia)].classe}`}
-            >
-              {LOTACAO[rotuloLotacao(d.lotacaoPraia)].texto}
-            </p>
-            <p className="mt-1 text-xs text-slate-500">
-              {FONTE_LOTACAO[d.fonteLotacao]}
-              {dados.periodosAtivos.length > 0 &&
-                ` Hoje: ${dados.periodosAtivos.map((p) => p.nome).join(", ")}.`}
-            </p>
-            {d.reportes.length > 0 && (
-              <ul className="mt-3 flex flex-col gap-1 text-sm">
-                {d.reportes.slice(0, 6).map((r) => (
-                  <li key={r.id} className="flex justify-between gap-2">
-                    <span>{descreverReporte(r.tipo, r.valor, r.preco)}</span>
-                    <span className="text-xs text-slate-500">{tempoRelativo(r.criado_em)}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <RegistrarVisualizacoes ids={d.reportes.map((r) => r.id)} />
-            <div className="mt-3">
-              <BlocoReporte
-                praiaId={praia.id}
-                lat={praia.lat}
-                lng={praia.lng}
-                raioM={CONFIG_LOTACAO.reportes.raioReporteM}
-                grupos={[
-                  { titulo: "Como está a praia?", opcoes: OPCOES_LOTACAO },
-                  { titulo: "Algum alerta?", opcoes: OPCOES_ALERTA },
-                ]}
-              />
-              <MeusAvisos praiaId={praia.id} />
-            </div>
-          </section>
-
-          <OndeEstacionar
-            praia={praia}
-            pontos={(estacionamentos ?? []) as Estacionamento[]}
-            lotacaoEstacionamento={d.lotacaoEstacionamento}
-            reportes={d.reportes}
-            dicaChegada={d.dicaChegada}
-            destaque={destaqueEstac ? <Destaque anuncio={destaqueEstac} /> : undefined}
-          />
-
-          <section className="mt-8">
-            <h2 className="titulo-secao">Mar e tempo</h2>
-            <dl className="mt-3 grid grid-cols-3 gap-3">
-              <Info icone="onda" rotulo="Onda aqui" valor={fmtNum(c.ondaEfetivaM, 1, " m")} />
-              <Info
-                icone="onda"
-                fundo="areia"
-                rotulo="Swell ao largo"
-                valor={`${fmtNum(c.swellM, 1, " m")} ${fmtDir(c.swellDir)}`}
-              />
-              <Info
-                icone="mare"
-                fundo="menta"
-                rotulo="Período"
-                valor={fmtNum(c.periodoS, 0, " s")}
-              />
-              <Info
-                icone="vento"
-                rotulo="Vento"
-                valor={`${fmtNum(c.ventoKmh, 0, " km/h")} ${fmtDir(c.ventoDir)}`}
-              />
-              <Info
-                icone="chuva"
-                fundo="areia"
-                rotulo="Chuva (máx.)"
-                valor={fmtNum(c.chuvaProbMax, 0, "%")}
-              />
-              <Info
-                icone="termometro"
-                fundo="coral"
-                rotulo="Água"
-                valor={fmtNum(horaAtual?.tempAguaC ?? null, 0, " °C")}
-              />
-              <Info
-                icone="sol"
-                fundo="sol"
-                rotulo="Agora"
-                valor={descreverTempo(horaAtual?.codigoTempo ?? null)}
-              />
-              <Info
-                icone="sol"
-                fundo="sol"
-                rotulo="Sol"
-                valor={`${sol.nascer ?? "—"} – ${sol.por ?? "—"}`}
-              />
-              <Info
-                icone="mare"
-                rotulo="Maré (estim.)"
-                valor={
-                  mares.length
-                    ? `${tendencia === "subindo" ? "↑" : tendencia === "baixando" ? "↓" : ""} ${mares
-                        .map((m) => `${m.tipo === "alta" ? "Alta" : "Baixa"} ${m.t.slice(11, 16)}`)
-                        .join(", ")}`
-                    : "—"
-                }
-              />
-            </dl>
-            {d.previsaoEm && (
-              <p className="mt-2 text-xs text-slate-500">
-                Previsão atualizada em{" "}
-                {new Date(d.previsaoEm).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}.
-              </p>
-            )}
-          </section>
-
-          <section className="cartao mt-6 p-5">
-            <div className="flex items-center gap-3">
-              <Bloco nome="gota" tamanho={40} />
-              <h2 className="titulo-secao">Qualidade da água</h2>
-            </div>
-            <p
-              className={`mt-2 inline-block rounded-full px-4 py-2 text-sm font-bold ${agua.classe}`}
-            >
-              {agua.texto}
-              {d.agua.dataAmostra && (
-                <span className="font-normal">
-                  {" "}
-                  · amostra de {d.agua.dataAmostra.split("-").reverse().join("/")}
-                </span>
-              )}
-            </p>
-          </section>
-
-          {destaquePraia && <Destaque anuncio={destaquePraia} />}
-
-          {praia.descricao && (
-            <section className="mt-8">
-              <h2 className="titulo-secao">Sobre a praia</h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{praia.descricao}</p>
-            </section>
-          )}
+          <div className="mt-2">
+            <Abas
+              abas={[
+                {
+                  id: "resumo",
+                  rotulo: "Resumo",
+                  emoji: "⭐",
+                  conteudo: (
+                    <>
+                      {resultado.alertas.map((a) => (
+                        <p
+                          key={a.tipo}
+                          role="alert"
+                          className={`mt-3 rounded-2xl p-3 text-sm font-bold text-tinta ${a.tipo === "agua_impropria" ? "bg-coral" : "bg-sol"}`}
+                        >
+                          ⚠️ {a.texto}
+                        </p>
+                      ))}
+                      <div className="mt-3 grid grid-cols-3 gap-3">
+                        <Info
+                          icone="onda"
+                          rotulo="Onda aqui"
+                          valor={fmtNum(c.ondaEfetivaM, 1, " m")}
+                        />
+                        <Info icone="gota" fundo="menta" rotulo="Água" valor={agua.curto} />
+                        <Info
+                          icone="pessoas"
+                          fundo="coral"
+                          rotulo="Lotação"
+                          valor={LOTACAO[rotuloLotacao(d.lotacaoPraia)].curto}
+                        />
+                      </div>
+                      <section className="cartao mt-4 p-5">
+                        <h2 className="titulo-secao">Por que essa nota?</h2>
+                        <ul className="mt-3 flex flex-col gap-2 text-sm">
+                          {resultado.motivos.map((m, i) => (
+                            <li key={i} className="flex gap-2">
+                              <span aria-hidden>
+                                {m.efeito === "positivo"
+                                  ? "✅"
+                                  : m.efeito === "negativo"
+                                    ? "🔻"
+                                    : "•"}
+                              </span>
+                              <span>{m.texto}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    </>
+                  ),
+                },
+                {
+                  id: "mar",
+                  rotulo: "Mar e tempo",
+                  emoji: "🌊",
+                  conteudo: (
+                    <section>
+                      <dl className="grid grid-cols-3 gap-3">
+                        <Info
+                          icone="onda"
+                          rotulo="Onda aqui"
+                          valor={fmtNum(c.ondaEfetivaM, 1, " m")}
+                        />
+                        <Info
+                          icone="onda"
+                          fundo="areia"
+                          rotulo="Swell ao largo"
+                          valor={`${fmtNum(c.swellM, 1, " m")} ${fmtDir(c.swellDir)}`}
+                        />
+                        <Info
+                          icone="mare"
+                          fundo="menta"
+                          rotulo="Período"
+                          valor={fmtNum(c.periodoS, 0, " s")}
+                        />
+                        <Info
+                          icone="vento"
+                          rotulo="Vento"
+                          valor={`${fmtNum(c.ventoKmh, 0, " km/h")} ${fmtDir(c.ventoDir)}`}
+                        />
+                        <Info
+                          icone="chuva"
+                          fundo="areia"
+                          rotulo="Chuva (máx.)"
+                          valor={fmtNum(c.chuvaProbMax, 0, "%")}
+                        />
+                        <Info
+                          icone="termometro"
+                          fundo="coral"
+                          rotulo="Água"
+                          valor={fmtNum(horaAtual?.tempAguaC ?? null, 0, " °C")}
+                        />
+                        <Info
+                          icone="sol"
+                          fundo="sol"
+                          rotulo="Agora"
+                          valor={descreverTempo(horaAtual?.codigoTempo ?? null)}
+                        />
+                        <Info
+                          icone="sol"
+                          fundo="sol"
+                          rotulo="Sol"
+                          valor={`${sol.nascer ?? "—"} – ${sol.por ?? "—"}`}
+                        />
+                        <Info
+                          icone="mare"
+                          rotulo="Maré (estim.)"
+                          valor={
+                            mares.length
+                              ? `${tendencia === "subindo" ? "↑" : tendencia === "baixando" ? "↓" : ""} ${mares
+                                  .map(
+                                    (m) =>
+                                      `${m.tipo === "alta" ? "Alta" : "Baixa"} ${m.t.slice(11, 16)}`,
+                                  )
+                                  .join(", ")}`
+                              : "—"
+                          }
+                        />
+                      </dl>
+                      {d.previsaoEm && (
+                        <p className="mt-2 text-xs text-slate-500">
+                          Previsão atualizada em{" "}
+                          {new Date(d.previsaoEm).toLocaleString("pt-BR", {
+                            timeZone: "America/Sao_Paulo",
+                          })}
+                          .
+                        </p>
+                      )}
+                    </section>
+                  ),
+                },
+                {
+                  id: "agua",
+                  rotulo: "Água",
+                  emoji: "💧",
+                  conteudo: (
+                    <section className="cartao p-5">
+                      <div className="flex items-center gap-3">
+                        <Bloco nome="gota" tamanho={40} />
+                        <h2 className="titulo-secao">Qualidade da água</h2>
+                      </div>
+                      <p
+                        className={`mt-2 inline-block rounded-full px-4 py-2 text-sm font-bold ${agua.classe}`}
+                      >
+                        {agua.texto}
+                        {d.agua.dataAmostra && (
+                          <span className="font-normal">
+                            {" "}
+                            · amostra de {d.agua.dataAmostra.split("-").reverse().join("/")}
+                          </span>
+                        )}
+                      </p>
+                    </section>
+                  ),
+                },
+                {
+                  id: "lotacao",
+                  rotulo: "Lotação",
+                  emoji: "👥",
+                  conteudo: (
+                    <section className="cartao p-5">
+                      <div className="flex items-center gap-3">
+                        <Bloco nome="pessoas" fundo="coral" tamanho={40} />
+                        <h2 className="titulo-secao">Lotação agora</h2>
+                      </div>
+                      <p
+                        className={`mt-2 inline-block rounded-full px-4 py-2 text-sm font-bold ${LOTACAO[rotuloLotacao(d.lotacaoPraia)].classe}`}
+                      >
+                        {LOTACAO[rotuloLotacao(d.lotacaoPraia)].texto}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {FONTE_LOTACAO[d.fonteLotacao]}
+                        {dados.periodosAtivos.length > 0 &&
+                          ` Hoje: ${dados.periodosAtivos.map((p) => p.nome).join(", ")}.`}
+                      </p>
+                      {d.reportes.length > 0 && (
+                        <ul className="mt-3 flex flex-col gap-1 text-sm">
+                          {d.reportes.slice(0, 6).map((r) => (
+                            <li key={r.id} className="flex justify-between gap-2">
+                              <span>{descreverReporte(r.tipo, r.valor, r.preco)}</span>
+                              <span className="text-xs text-slate-500">
+                                {tempoRelativo(r.criado_em)}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <RegistrarVisualizacoes ids={d.reportes.map((r) => r.id)} />
+                      <div className="mt-3">
+                        <BlocoReporte
+                          praiaId={praia.id}
+                          lat={praia.lat}
+                          lng={praia.lng}
+                          raioM={CONFIG_LOTACAO.reportes.raioReporteM}
+                          grupos={[
+                            { titulo: "Como está a praia?", opcoes: OPCOES_LOTACAO },
+                            { titulo: "Algum alerta?", opcoes: OPCOES_ALERTA },
+                          ]}
+                        />
+                        <MeusAvisos praiaId={praia.id} />
+                      </div>
+                    </section>
+                  ),
+                },
+                {
+                  id: "estacionar",
+                  rotulo: "Estacionar",
+                  emoji: "🚗",
+                  conteudo: (
+                    <OndeEstacionar
+                      praia={praia}
+                      pontos={(estacionamentos ?? []) as Estacionamento[]}
+                      lotacaoEstacionamento={d.lotacaoEstacionamento}
+                      reportes={d.reportes}
+                      dicaChegada={d.dicaChegada}
+                      destaque={destaqueEstac ? <Destaque anuncio={destaqueEstac} /> : undefined}
+                    />
+                  ),
+                },
+                {
+                  id: "sobre",
+                  rotulo: "Sobre",
+                  emoji: "🌺",
+                  conteudo: (
+                    <div className="cartao p-5">
+                      <h2 className="titulo-secao">Sobre a praia</h2>
+                      <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                        {praia.descricao ?? "Ainda sem descrição."}
+                      </p>
+                      <p className="mt-4 text-xs font-bold text-slate-500 uppercase">Boa para</p>
+                      <p className="mt-1 flex flex-wrap gap-2">
+                        {praia.perfis.map((pf) => (
+                          <span
+                            key={pf}
+                            className="rounded-full bg-ceu px-3 py-1 text-xs font-semibold dark:bg-slate-800"
+                          >
+                            {ROTULOS.perfil[pf]}
+                          </span>
+                        ))}
+                      </p>
+                      <p className="mt-4 text-xs font-bold text-slate-500 uppercase">Estrutura</p>
+                      <p className="mt-1 flex flex-wrap gap-2">
+                        {(Object.keys(praia.estrutura) as (keyof typeof praia.estrutura)[]).map(
+                          (k) => (
+                            <span
+                              key={k}
+                              className={`rounded-full px-3 py-1 text-xs font-semibold ${praia.estrutura[k] ? "bg-oceano-claro text-cyan-800 dark:bg-cyan-950 dark:text-cyan-200" : "bg-slate-100 text-slate-400 line-through dark:bg-slate-800"}`}
+                            >
+                              {ROTULOS.estrutura[k]}
+                            </span>
+                          ),
+                        )}
+                      </p>
+                      {destaquePraia && <Destaque anuncio={destaquePraia} />}
+                    </div>
+                  ),
+                },
+              ]}
+            />
+          </div>
         </div>
       </main>
       <Rodape />

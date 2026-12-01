@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /*
- * Identidade visual do Marola, v2: "cartão-postal de praia".
- * Céu claro, mar azul, areia, sol com carinha e bochechas rosadas (do ícone).
- * Cartões grandes e bem arredondados, sombras suaves, ilustrações chapadas.
- * Detalhes em docs/identidade-visual.md.
+ * Identidade visual do Marola, v3: "ilha tropical".
+ * Fundo creme de areia, verde-água do mar como cor de ação, hibisco coral como destaque,
+ * mascote com bochechas rosadas (do ícone). Cartões arredondados, avatares tipo "stories",
+ * pílulas e uma onda decorativa. Detalhes em docs/identidade-visual.md.
  *
  * Redefinimos as escalas do Tailwind (slate, cyan, emerald, amber, rose) para a paleta da marca,
  * assim todas as telas (inclusive o admin) herdam a identidade sem reescrever classes.
@@ -14,43 +14,44 @@
   --font-mao: "Patrick Hand", "Comic Sans MS", "Chalkboard SE", cursive;
 
   /* Marca */
-  --color-papel: #ffffff;
-  --color-tinta: #0f2a4a; /* azul-marinho: texto e ícones */
-  --color-oceano: #1673d1; /* ação principal */
-  --color-oceano-claro: #e3f0fc;
-  --color-ceu: #eef6fd;
-  --color-areia: #f7ecd8;
+  --color-papel: #fffdf9;
+  --color-tinta: #12343b; /* verde-petróleo escuro: texto e ícones */
+  --color-oceano: #1d8a8a; /* verde-água: ação principal */
+  --color-oceano-claro: #dff1ef;
+  --color-ceu: #f3ece0; /* fundo de etiquetas (areia clara) */
+  --color-areia: #f2e3cc;
+  --color-hibisco: #f07f5f;
   --color-blush: #f6a5a0;
-  --color-blush-claro: #fff1f0;
-  --color-menta: #8fdcc4;
-  --color-sol: #ffd66b;
-  --color-coral: #ff8f80;
+  --color-blush-claro: #fdeee7;
+  --color-menta: #8fd3b6;
+  --color-sol: #f6c453;
+  --color-coral: #f4917a;
 
-  /* Neutros azulados */
-  --color-slate-50: #f6f9fc;
-  --color-slate-100: #edf2f8;
-  --color-slate-200: #dde6f0;
-  --color-slate-300: #c3d0de;
-  --color-slate-400: #93a3b8;
-  --color-slate-500: #66778d;
-  --color-slate-600: #4a5a70;
-  --color-slate-700: #334257;
-  --color-slate-800: #1d2b3e;
-  --color-slate-900: #13202f;
-  --color-slate-950: #0b1522;
+  /* Neutros quentes (areia) */
+  --color-slate-50: #fbf7f1;
+  --color-slate-100: #f4ede2;
+  --color-slate-200: #e9dfd0;
+  --color-slate-300: #d6c8b4;
+  --color-slate-400: #a89884;
+  --color-slate-500: #7c6f60;
+  --color-slate-600: #5a5046;
+  --color-slate-700: #3f3831;
+  --color-slate-800: #2a2520;
+  --color-slate-900: #1c1916;
+  --color-slate-950: #12100e;
 
-  /* "cyan" = oceano (ação, links) */
-  --color-cyan-50: #eef6fd;
-  --color-cyan-100: #e3f0fc;
-  --color-cyan-200: #c4dff8;
-  --color-cyan-300: #8cc0f0;
-  --color-cyan-400: #6fb1f0;
-  --color-cyan-500: #2b88e0;
-  --color-cyan-600: #1673d1;
-  --color-cyan-700: #1673d1;
-  --color-cyan-800: #0f5ba8;
-  --color-cyan-900: #0f2a4a;
-  --color-cyan-950: #0d2340;
+  /* "cyan" = verde-água (ação, links) */
+  --color-cyan-50: #eef8f6;
+  --color-cyan-100: #dff1ef;
+  --color-cyan-200: #bfe3df;
+  --color-cyan-300: #8ccfc8;
+  --color-cyan-400: #5cbab2;
+  --color-cyan-500: #2fa19c;
+  --color-cyan-600: #1d8a8a;
+  --color-cyan-700: #1d8a8a;
+  --color-cyan-800: #156b6c;
+  --color-cyan-900: #12343b;
+  --color-cyan-950: #0d2a2e;
 
   /* "emerald" = menta (bom) */
   --color-emerald-50: #eefaf6;
@@ -74,19 +75,19 @@
 }
 
 :root {
-  --fundo: #f4f9fe;
-  --superficie: #ffffff;
-  --texto: #0f2a4a;
-  --linha: #dde6f0;
-  --sombra-suave: 0 10px 30px -12px rgba(15, 42, 74, 0.25);
+  --fundo: #faf3e8;
+  --superficie: #fffdf9;
+  --texto: #12343b;
+  --linha: #e9dfd0;
+  --sombra-suave: 0 10px 28px -14px rgba(18, 52, 59, 0.3);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fundo: #0b1522;
-    --superficie: #13202f;
-    --texto: #eaf2fb;
-    --linha: #24344a;
+    --fundo: #0e1f22;
+    --superficie: #15292c;
+    --texto: #f1ece3;
+    --linha: #24393c;
     --sombra-suave: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
   }
 }
@@ -130,11 +131,11 @@ h2 {
 
 @layer components {
   .cartao {
-    @apply rounded-3xl bg-white dark:bg-slate-900;
+    @apply rounded-3xl bg-papel dark:bg-slate-900;
     box-shadow: var(--sombra-suave);
   }
   .cartao-link {
-    @apply block rounded-3xl bg-white transition dark:bg-slate-900;
+    @apply block rounded-3xl bg-papel transition dark:bg-slate-900;
     box-shadow: var(--sombra-suave);
   }
   .cartao-link:hover {
@@ -155,7 +156,7 @@ h2 {
   }
   .botao {
     @apply inline-block rounded-full bg-oceano px-5 py-3 text-center text-sm font-bold text-white hover:bg-cyan-800 disabled:opacity-60;
-    box-shadow: 0 10px 24px -10px rgba(22, 115, 209, 0.7);
+    box-shadow: 0 10px 24px -10px rgba(29, 138, 138, 0.75);
   }
   .botao-sec {
     @apply inline-block rounded-full bg-white px-5 py-3 text-center text-sm font-semibold text-tinta hover:bg-ceu dark:bg-slate-900 dark:text-slate-100;

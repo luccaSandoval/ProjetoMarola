@@ -44,12 +44,12 @@ export function Carinha({
       <path
         d="M51 7 C73 6 93 25 92 49 C93 73 73 93 49 92 C25 93 7 74 8 50 C7 26 28 8 51 7 Z"
         fill={PREENCHIMENTO[humor]}
-        stroke="#0f2a4a"
+        stroke="#12343b"
         strokeWidth="3.5"
         strokeLinejoin="round"
       />
-      <circle cx="36" cy="43" r="4.5" fill="#0f2a4a" />
-      <circle cx="65" cy="42" r="4.5" fill="#0f2a4a" />
+      <circle cx="36" cy="43" r="4.5" fill="#12343b" />
+      <circle cx="65" cy="42" r="4.5" fill="#12343b" />
       <g opacity={humor === "neutro" ? 1 : 0.95}>
         <ellipse cx="25" cy="56" rx="10" ry="6.5" fill="#f6a5a0" />
         <ellipse cx="76" cy="56" rx="10" ry="6.5" fill="#f6a5a0" />
@@ -72,7 +72,7 @@ export function Carinha({
           transform="rotate(8 76 56)"
         />
       </g>
-      <path d={BOCA[humor]} fill="none" stroke="#0f2a4a" strokeWidth="3.5" strokeLinecap="round" />
+      <path d={BOCA[humor]} fill="none" stroke="#12343b" strokeWidth="3.5" strokeLinecap="round" />
     </svg>
   );
 }

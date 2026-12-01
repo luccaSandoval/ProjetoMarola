@@ -2,12 +2,15 @@ import Link from "next/link";
 import { ImagemSegura } from "@/components/fotos/ImagemSegura";
 import { MapaPraias } from "@/components/mapa/Mapa";
 import { Logo } from "@/components/ui/Carinha";
+import { Hibisco } from "@/components/ui/Hibisco";
+import { BannerOnda } from "@/components/ui/Onda";
+import { Stories } from "@/components/ui/Stories";
 import { agitacaoDaOnda, Cena } from "@/components/ui/Cena";
 import { NavInferior } from "@/components/ui/NavInferior";
 import { Nota } from "@/components/ui/Nota";
 import { Rodape } from "@/components/ui/Rodape";
 import { lerPerfil, ROTULO_PERFIL, SeletorPerfil } from "@/components/ui/SeletorPerfil";
-import { primeiraMaiuscula } from "@/lib/datas";
+import { horaDoDia, primeiraMaiuscula } from "@/lib/datas";
 import { credito, miniatura } from "@/lib/fotos";
 import { horariosSol } from "@/lib/fontes/sol";
 import { carregarDadosDoDia, rankingDoDia } from "@/lib/painel";
@@ -27,6 +30,8 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     month: "long",
     timeZone: "America/Sao_Paulo",
   });
+  const hora = horaDoDia();
+  const saudacao = hora < 12 ? "Bom dia" : hora < 18 ? "Boa tarde" : "Boa noite";
   const temAlerta = (r: (typeof ranking)[number]) =>
     r.resultado.alertas.some((a) => a.tipo === "agua_impropria" || a.tipo === "reportado");
 
@@ -36,19 +41,33 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         <header className="px-5">
           <div className="flex items-center justify-between gap-3">
             <Logo tamanho={30} />
-            <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-500 dark:bg-slate-900 sombra-suave">
+            <span className="rounded-full bg-papel px-3 py-1.5 text-xs font-semibold text-slate-500 dark:bg-slate-900 sombra-suave">
               ☀️ {sol.nascer} – {sol.por}
             </span>
           </div>
           <p className="mt-6 text-sm font-semibold text-slate-500">
             {primeiraMaiuscula(hoje)} · Ubatuba
           </p>
-          <h1 className="mt-1 text-[2.5rem] leading-[1.05]">
-            Qual praia <span className="text-oceano">hoje</span>?
+          <h1 className="mt-1 flex items-center gap-2 text-[2.1rem] leading-[1.1]">
+            {saudacao}! <Hibisco tamanho={34} />
           </h1>
+          <p className="mt-1 text-base text-slate-500">O mar está chamando. Qual praia hoje?</p>
         </header>
 
-        <div className="mt-5 px-5">
+        <section className="mt-5" aria-label="Praias mais bem avaliadas agora">
+          <Stories
+            perfil={perfil}
+            itens={ranking.map(({ item, resultado }) => ({
+              slug: item.praia.slug,
+              nome: item.praia.nome,
+              nota: resultado.nota,
+              ondaM: resultado.condicoes.ondaEfetivaM,
+              foto: item.fotos[0],
+            }))}
+          />
+        </section>
+
+        <div className="mt-4 px-5">
           <SeletorPerfil atual={perfil} />
         </div>
 
@@ -90,7 +109,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                   <span className="absolute top-3 right-3">
                     <Nota nota={resultado.nota} />
                   </span>
-                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0f2a4a]/85 via-[#0f2a4a]/40 to-transparent p-4 pt-14 text-white">
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#12343b]/85 via-[#12343b]/35 to-transparent p-4 pt-14 text-white">
                     <span className="block text-xl leading-tight font-extrabold">
                       {item.praia.nome}
                     </span>
@@ -177,6 +196,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             Fotos: Wikimedia Commons, com licenças livres. Autor e licença de cada foto na página da
             praia (ou passando o mouse na miniatura).
           </p>
+          <BannerOnda />
           {ranking.length === 0 && (
             <p className="mt-4 text-sm text-slate-500">Nenhuma praia cadastrada ainda.</p>
           )}

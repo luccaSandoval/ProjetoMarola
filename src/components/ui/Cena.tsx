@@ -157,7 +157,7 @@ export function Cena({
 
       {aviso && (
         <g transform={`translate(${coqueiroLado ? 150 : 250} 280)`}>
-          <line x1="0" y1="0" x2="0" y2="-44" stroke="#0f2a4a" strokeWidth="3" />
+          <line x1="0" y1="0" x2="0" y2="-44" stroke="#12343b" strokeWidth="3" />
           <path d="M0 -44 L 26 -36 L 0 -28 Z" fill="#e0544a" />
         </g>
       )}
