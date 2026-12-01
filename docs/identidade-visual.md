@@ -4,11 +4,11 @@ Inspirada em referências de apps tropicais: fundo creme de areia, verde-água d
 ação, hibisco coral como detalhe, avatares redondos tipo "stories", abas em pílula e uma faixa de
 onda. O mascote do ícone (rosto com bochechas rosadas) continua como o selo da nota.
 
-## Logo e mascote: a "carinha"
+## Logo e mascote: o sol
 
-- Logo (`public/icone.svg` e PNGs): rosto branco rindo, olhos fechados em arco, boca aberta com
-  língua rosa, bochechas rosadas com dois risquinhos brancos e **contorno preto levemente trêmulo**
-  (traço à mão).
+- Logo (`public/icone.svg` e PNGs; `<LogoSol>` no app): **sol sorridente** em traço preto feito à
+  mão, com olhinhos fechados, sorriso e 16 raios curtos irregulares.
+- Selo de nota (`<Carinha>`): só o rosto do sol (sem raios), preenchido pela cor da nota.
 
 - `src/components/ui/Carinha.tsx`, versão chapada (contorno azul-marinho fino).
 - **O humor mostra a nota**: feliz/menta (≥ 7,5), ok/sol (≥ 5), triste/coral (< 5).

@@ -28,7 +28,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Fotos reais das praias (até 5 por praia, Wikimedia Commons com licença livre), sempre com crédito; se uma foto não carregar, a ilustração aparece no lugar.
 - Visual "ilha tropical": paleta areia/verde-água/hibisco, saudação, praias em stories, perfil segmentado, faixa de onda e barra inferior com rótulos.
 - Página da praia em abas deslizáveis (Resumo, Mar e tempo, Água, Lotação, Estacionar, Sobre) e galeria com setas e bolinhas.
-- Nova logo (rosto rindo com contorno de traço à mão) no ícone do app, favicon e mascote da nota.
+- Nova logo: sol sorridente em traço à mão (ícone do app, favicon, topo do app); o selo de nota usa o rosto do sol.
 
 ### Corrigido
 
