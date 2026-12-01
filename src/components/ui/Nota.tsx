@@ -1,6 +1,6 @@
 import { Carinha, humorDaNota } from "@/components/ui/Carinha";
-
-export const fmtNota = (n: number) => n.toFixed(1).replace(".", ",");
+import { Estrelas } from "@/components/ui/Estrelas";
+import { notaParaEstrelas, rotuloEstrelas } from "@/lib/estrelas";
 
 /** Classe de fundo pela faixa da nota (menta / sol / coral), texto sempre em tinta. */
 export function corNota(nota: number) {
@@ -9,19 +9,19 @@ export function corNota(nota: number) {
   return "bg-coral text-tinta";
 }
 
-/** Selo de nota: carinha (humor pela nota) + número. */
+/** Selo de nota: carinha (humor pela nota) + 5 estrelas (com meias). */
 export function Nota({ nota, grande = false }: { nota: number; grande?: boolean }) {
+  const estrelas = notaParaEstrelas(nota);
   return (
     <span
-      role="img"
-      aria-label={`Nota ${fmtNota(nota)} de 10`}
-      className={`inline-flex shrink-0 items-center rounded-full bg-white font-extrabold text-tinta dark:bg-slate-900 dark:text-slate-100 ${
-        grande ? "gap-2 py-1.5 pr-4 pl-1.5 text-2xl" : "gap-1 py-1 pr-2.5 pl-1 text-sm"
+      title={rotuloEstrelas(estrelas)}
+      className={`inline-flex shrink-0 items-center rounded-full bg-papel text-tinta dark:bg-slate-900 ${
+        grande ? "flex-col gap-1 rounded-3xl px-3 py-2" : "gap-1 py-1 pr-2 pl-1"
       }`}
       style={{ boxShadow: "var(--sombra-suave)" }}
     >
-      <Carinha humor={humorDaNota(nota)} tamanho={grande ? 40 : 24} />
-      {fmtNota(nota)}
+      <Carinha humor={humorDaNota(nota)} tamanho={grande ? 40 : 22} />
+      <Estrelas valor={estrelas} tamanho={grande ? 18 : 12} />
     </span>
   );
 }

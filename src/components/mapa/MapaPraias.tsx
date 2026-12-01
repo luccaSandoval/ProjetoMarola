@@ -5,6 +5,7 @@ import { FundoMapa } from "./FundoMapa";
 import Link from "next/link";
 import { MapContainer, Marker, Popup, Tooltip } from "react-leaflet";
 import { iconePraia } from "./marcadores";
+import { notaParaEstrelas, rotuloEstrelas, textoEstrelas } from "@/lib/estrelas";
 
 export interface MarcadorPraia {
   slug: string;
@@ -32,11 +33,11 @@ export default function MapaPraias({
       <FundoMapa />
       {praias.map((p) => (
         <Marker key={p.slug} position={[p.lat, p.lng]} icon={iconePraia(p.nota)}>
-          <Tooltip direction="top">{`${p.nome} · ${p.nota.toFixed(1).replace(".", ",")}`}</Tooltip>
+          <Tooltip direction="top">{`${p.nome} · ${textoEstrelas(notaParaEstrelas(p.nota))}`}</Tooltip>
           <Popup>
             <strong>{p.nome}</strong>
             <br />
-            Nota {p.nota.toFixed(1).replace(".", ",")}
+            {textoEstrelas(notaParaEstrelas(p.nota))} ({rotuloEstrelas(notaParaEstrelas(p.nota))})
             <br />
             <Link href={`/praia/${p.slug}?perfil=${perfil}`}>Ver detalhes →</Link>
           </Popup>

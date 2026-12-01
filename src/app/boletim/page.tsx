@@ -5,7 +5,8 @@ import { Compartilhar } from "@/components/ui/Compartilhar";
 import { Carinha, humorDaNota } from "@/components/ui/Carinha";
 import { Cena } from "@/components/ui/Cena";
 import { NavInferior } from "@/components/ui/NavInferior";
-import { corNota, fmtNota } from "@/components/ui/Nota";
+import { Estrelas } from "@/components/ui/Estrelas";
+import { notaParaEstrelas } from "@/lib/estrelas";
 import { textoWhatsapp, type DadosBoletim } from "@/lib/boletim";
 import { primeiraMaiuscula } from "@/lib/datas";
 import { descreverTempo, fmtDir, fmtNum } from "@/lib/clima";
@@ -119,11 +120,7 @@ export default async function Boletim() {
                             {k + 1}. {i.nome}
                           </span>
                         </span>
-                        <span
-                          className={`rounded-full border-2 border-tinta px-2 font-mao text-base leading-tight ${corNota(i.nota)}`}
-                        >
-                          {fmtNota(i.nota)}
-                        </span>
+                        <Estrelas valor={notaParaEstrelas(i.nota)} tamanho={14} />
                       </li>
                     ))}
                   </ol>
