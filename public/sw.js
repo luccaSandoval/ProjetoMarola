@@ -2,7 +2,7 @@
  * - Páginas: rede primeiro (dados do dia mudam), com cópia em cache como reserva.
  * - Arquivos estáticos (_next/static, ícones): cache primeiro.
  * Ao mudar este arquivo, incremente VERSAO para limpar caches antigos. */
-const VERSAO = "marola-v3";
+const VERSAO = "marola-v4";
 const OFFLINE = "/offline";
 const PRECACHE = [OFFLINE, "/icone-192.png"];
 
