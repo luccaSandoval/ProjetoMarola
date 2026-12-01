@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BotaoTema } from "@/components/tema/BotaoTema";
 import { Logo } from "@/components/ui/Carinha";
 import { sair } from "./acoes";
 
@@ -24,7 +25,8 @@ export default function LayoutAdmin({ children }: LayoutProps<"/admin">) {
               {l.rotulo}
             </Link>
           ))}
-          <form action={sair} className="ml-auto">
+          <BotaoTema className="ml-auto" />
+          <form action={sair}>
             <button className="text-slate-500 hover:underline">Sair</button>
           </form>
         </nav>

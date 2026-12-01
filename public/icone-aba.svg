@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 310 1330 1330">
+  <!-- Ícone da aba do navegador: fundo de areia para aparecer em abas claras e escuras. -->
+  <rect x="300" y="310" width="1330" height="1330" rx="300" fill="#faf3e8"/>
+  <path d="M975 585 C 1110 588 1240 640 1305 725 C 1385 830 1382 965 1360 1062 C 1330 1185 1262 1268 1180 1318 C 1098 1362 1000 1360 942 1358 C 800 1354 662 1310 600 1203 C 545 1103 553 962 598 860 C 648 742 800 622 975 585 Z" fill="#ffffff" stroke="#12343b" stroke-width="64" stroke-linejoin="round"/>
+  <g fill="none" stroke="#12343b" stroke-width="64" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M710 915 Q 722 990 770 990 Q 812 990 817 917"/>
+    <path d="M1118 922 Q 1116 990 1160 990 Q 1198 986 1205 920"/>
+    <path d="M830 1095 Q 895 1176 960 1173 Q 1030 1170 1095 1095"/>
+    <path d="M825 402 Q 824 434 848 460"/>
+    <path d="M1062 380 L 1057 438"/>
+    <path d="M1305 490 Q 1286 500 1270 514"/>
+    <path d="M1467 638 Q 1446 653 1427 672"/>
+    <path d="M1555 836 Q 1528 836 1505 846"/>
+    <path d="M1499 1037 Q 1528 1043 1557 1045"/>
+    <path d="M1435 1252 Q 1460 1268 1480 1288"/>
+    <path d="M1263 1414 Q 1282 1438 1297 1462"/>
+    <path d="M1069 1497 Q 1075 1523 1077 1550"/>
+    <path d="M829 1502 L 819 1550"/>
+    <path d="M632 1415 Q 614 1442 590 1464"/>
+    <path d="M512 1281 L 458 1307"/>
+    <path d="M440 1063 Q 410 1080 378 1074"/>
+    <path d="M433 873 Q 402 874 373 866"/>
+    <path d="M498 690 Q 474 683 460 662"/>
+    <path d="M596 515 Q 609 538 628 560"/>
+  </g>
+</svg>
