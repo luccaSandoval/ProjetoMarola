@@ -12,9 +12,9 @@ export const metadata: Metadata = {
   applicationName: "Marola",
   appleWebApp: { capable: true, title: "Marola", statusBarStyle: "default" },
   icons: {
-    // Ícone da aba: sol com fundo de areia (aparece em abas claras e escuras).
+    // Ícone da aba: sol sem fundo; o SVG troca a cor do traço conforme o tema (claro/escuro).
     // O favicon.ico de src/app entra sozinho (o Next acrescenta um hash para furar o cache).
-    icon: [{ url: "/icone-aba.svg", type: "image/svg+xml" }],
+    icon: [{ url: "/icone-aba.svg?v=2", type: "image/svg+xml" }],
     apple: "/apple-touch-icon.png",
   },
   formatDetection: { telephone: false },

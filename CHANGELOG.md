@@ -30,7 +30,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Página da praia em abas deslizáveis (Resumo, Mar e tempo, Água, Lotação, Estacionar, Sobre) e galeria com setas e bolinhas.
 - Nova logo: sol sorridente em traço à mão (ícone do app, favicon, topo do app); o selo de nota usa o rosto do sol.
 - Botão de modo claro/escuro no topo da tela inicial e do admin; a escolha fica salva no navegador (sem escolha, segue o sistema).
-- Ícone da aba do navegador com o sol sobre fundo de areia (visível em abas claras e escuras).
+- Ícone da aba do navegador com o sol, sem fundo: traço escuro em abas claras e claro em abas escuras.
 - Nota exibida em estrelas (0 a 5, com meias estrelas) em vez de número; o motor continua calculando de 0 a 10.
 
 ### Corrigido
