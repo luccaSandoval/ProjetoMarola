@@ -227,6 +227,9 @@ No GitHub: _Settings → Rules → Rulesets → New branch ruleset_, alvo `main`
 | `/boletim`      | Boletim do dia em formato de cartão (print para Instagram) + texto pronto para WhatsApp                              |
 | `/admin`        | Praias, estacionamentos, anunciantes, calendário, pesos do motor, dados públicos e correção manual de balneabilidade |
 
+A nota aparece em **estrelas** (0 a 5, com meias), e o botão no topo da tela inicial alterna entre
+o **modo claro e o escuro**. A escolha fica salva no navegador; sem escolha, segue o sistema.
+
 O app é uma **PWA instalável** (manifest + service worker em `public/sw.js`). O service worker
 só é registrado no build de produção, e páginas já visitadas abrem sem sinal.
 
