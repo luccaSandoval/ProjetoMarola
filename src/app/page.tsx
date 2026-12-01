@@ -133,13 +133,24 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                   href={`/praia/${r.item.praia.slug}?perfil=${perfil}`}
                   className="cartao-link flex items-center gap-3 p-2.5 pr-3"
                 >
-                  <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl">
+                  <span
+                    className="relative h-[4.5rem] w-[4.5rem] shrink-0 overflow-hidden rounded-2xl"
+                    title={r.item.fotos[0] ? credito(r.item.fotos[0]) : undefined}
+                  >
                     <Cena
                       semente={r.item.praia.slug}
                       agitacao={agitacaoDaOnda(r.resultado.condicoes.ondaEfetivaM)}
                       aviso={r.item.agua.status === "impropria"}
-                      className="h-full w-full"
+                      className="absolute inset-0 h-full w-full"
                     />
+                    {r.item.fotos[0] && (
+                      <ImagemSegura
+                        src={miniatura(r.item.fotos[0].url, 250)}
+                        alt={`Foto da praia ${r.item.praia.nome} (${credito(r.item.fotos[0])})`}
+                        className="absolute inset-0 h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    )}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-extrabold leading-snug">
@@ -162,6 +173,10 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               </li>
             ))}
           </ol>
+          <p className="mt-3 text-[11px] text-slate-400">
+            Fotos: Wikimedia Commons, com licenças livres. Autor e licença de cada foto na página da
+            praia (ou passando o mouse na miniatura).
+          </p>
           {ranking.length === 0 && (
             <p className="mt-4 text-sm text-slate-500">Nenhuma praia cadastrada ainda.</p>
           )}
