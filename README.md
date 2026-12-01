@@ -111,6 +111,8 @@ fonte estão em [`docs/fontes-de-dados.md`](docs/fontes-de-dados.md).
 
 ## Motor de recomendação
 
+A nota é calculada de 0 a 10 e **exibida em estrelas** (0 a 5, com meias estrelas: `src/lib/estrelas.ts`).
+
 Regras transparentes em [`src/lib/motor`](src/lib/motor/index.ts). Os pesos ficam em
 [`src/config/motor.ts`](src/config/motor.ts) e podem ser sobrescritos pelo banco
 (`config_motor`). Resumo das regras:

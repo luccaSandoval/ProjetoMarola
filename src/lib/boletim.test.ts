@@ -21,7 +21,7 @@ describe("textoWhatsapp", () => {
   it("monta o texto com destaques e alerta de água", () => {
     const t = textoWhatsapp(base);
     expect(t).toContain("*Boletim das praias de Ubatuba*");
-    expect(t).toContain("👨‍👩‍👧 Família: Lázaro (9,5)");
+    expect(t).toContain("👨‍👩‍👧 Família: Lázaro (★★★★★)");
     expect(t).toContain("⚠️ Água imprópria (CETESB): Itaguá");
     expect(t).toContain("📅 Temporada de verão");
     expect(t.endsWith("https://marola.app/boletim")).toBe(true);

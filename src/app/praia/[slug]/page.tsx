@@ -6,7 +6,9 @@ import { Abas } from "@/components/ui/Abas";
 import { agitacaoDaOnda, Cena } from "@/components/ui/Cena";
 import { Bloco, type NomeIcone } from "@/components/ui/Icone";
 import { NavInferior } from "@/components/ui/NavInferior";
-import { fmtNota, Nota } from "@/components/ui/Nota";
+import { Estrelas } from "@/components/ui/Estrelas";
+import { Nota } from "@/components/ui/Nota";
+import { notaParaEstrelas } from "@/lib/estrelas";
 import { Rodape } from "@/components/ui/Rodape";
 import { lerPerfil, ROTULO_PERFIL, SeletorPerfil } from "@/components/ui/SeletorPerfil";
 import { descreverTempo, fmtDir, fmtNum } from "@/lib/clima";
@@ -164,9 +166,10 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
                 <Link
                   key={o.perfil}
                   href={`/praia/${praia.slug}?perfil=${o.perfil}`}
-                  className="rounded-full bg-ceu px-2.5 py-1 font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-ceu px-2.5 py-1 font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                 >
-                  {ROTULO_PERFIL[o.perfil].nome} {fmtNota(o.nota)}
+                  {ROTULO_PERFIL[o.perfil].nome}{" "}
+                  <Estrelas valor={notaParaEstrelas(o.nota)} tamanho={11} />
                 </Link>
               ))}
             </p>
