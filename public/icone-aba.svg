@@ -1,8 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 310 1330 1330">
-  <!-- Ícone da aba do navegador: fundo de areia para aparecer em abas claras e escuras. -->
-  <rect x="300" y="310" width="1330" height="1330" rx="300" fill="#faf3e8"/>
-  <path d="M975 585 C 1110 588 1240 640 1305 725 C 1385 830 1382 965 1360 1062 C 1330 1185 1262 1268 1180 1318 C 1098 1362 1000 1360 942 1358 C 800 1354 662 1310 600 1203 C 545 1103 553 962 598 860 C 648 742 800 622 975 585 Z" fill="#ffffff" stroke="#12343b" stroke-width="64" stroke-linejoin="round"/>
-  <g fill="none" stroke="#12343b" stroke-width="64" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="340 350 1250 1250">
+  <style>
+    .traco { stroke: #12343b; }
+    .rosto { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .traco { stroke: #f1ece3; }
+      .rosto { fill: #12343b; }
+    }
+  </style>
+  <!-- Ícone da aba, sem fundo: traço escuro em abas claras e claro em abas escuras. -->
+  <path d="M975 585 C 1110 588 1240 640 1305 725 C 1385 830 1382 965 1360 1062 C 1330 1185 1262 1268 1180 1318 C 1098 1362 1000 1360 942 1358 C 800 1354 662 1310 600 1203 C 545 1103 553 962 598 860 C 648 742 800 622 975 585 Z" class="rosto traco" stroke-width="64" stroke-linejoin="round"/>
+  <g fill="none" class="traco" stroke-width="64" stroke-linecap="round" stroke-linejoin="round">
     <path d="M710 915 Q 722 990 770 990 Q 812 990 817 917"/>
     <path d="M1118 922 Q 1116 990 1160 990 Q 1198 986 1205 920"/>
     <path d="M830 1095 Q 895 1176 960 1173 Q 1030 1170 1095 1095"/>
