@@ -1,6 +1,6 @@
 import "server-only";
 import { mesclarPesos, type PesosMotor } from "@/config/motor";
-import { dataLocal, horaDoDia } from "@/lib/datas";
+import { dataLocal, horaDoDia, horaLocal } from "@/lib/datas";
 import type { HoraPrevisao } from "@/lib/fontes/openMeteo";
 import {
   aguaReportada,
@@ -21,6 +21,7 @@ import {
   type PerfilUsuario,
   type StatusAgua,
 } from "@/lib/motor";
+import { garantirPrevisao } from "@/lib/ingestao/automatica";
 import { clientePublico } from "@/lib/supabase/publico";
 import type { FotoPraia } from "@/lib/fotos";
 import type { Praia } from "@/lib/tipos";
@@ -72,8 +73,12 @@ type LinhaPrevisao = { praia_id: string; horas: HoraPrevisao[]; buscado_em: stri
 type LinhaAgua = { praia_id: string; status: StatusAgua; data_amostra: string | null };
 
 /** Carrega praias + caches (previsão, balneabilidade) numa única ida ao banco por tabela. */
-export async function carregarDadosDoDia(agora = new Date()): Promise<DadosDoDia> {
-  const db = clientePublico();
+export async function carregarDadosDoDia(
+  agora = new Date(),
+  podeAtualizar = true,
+): Promise<DadosDoDia> {
+  // Na releitura depois de atualizar a previsão, sem reaproveitar as leituras anteriores.
+  const db = clientePublico({ semMemo: !podeAtualizar });
   const data = dataLocal(agora);
   const [praias, previsoes, aguas, config, calendario, reportes, fotos] = await Promise.all([
     db.from("praias").select("*").eq("ativo", true).order("nome"),
@@ -93,6 +98,21 @@ export async function carregarDadosDoDia(agora = new Date()): Promise<DadosDoDia
       .order("ordem"),
   ]);
   if (praias.error) throw praias.error;
+
+  // Previsão velha ou que não cobre a hora atual: busca de novo (ver ingestao/automatica.ts).
+  if (podeAtualizar && (praias.data?.length ?? 0) > 0) {
+    const ativas = new Set((praias.data as Praia[]).map((p) => p.id));
+    const linhas = ((previsoes.data ?? []) as LinhaPrevisao[]).filter((l) =>
+      ativas.has(l.praia_id),
+    );
+    const agoraIso = horaLocal(agora);
+    const completas = linhas.length >= ativas.size;
+    const buscouNovo = await garantirPrevisao({
+      buscadoEm: completas ? linhas.map((l) => l.buscado_em).sort()[0] : null,
+      cobreAgora: completas && linhas.every((l) => l.horas.some((h) => h.t === agoraIso)),
+    });
+    if (buscouNovo) return carregarDadosDoDia(agora, false);
+  }
 
   const prevPorPraia = new Map(
     ((previsoes.data ?? []) as LinhaPrevisao[]).map((p) => [p.praia_id, p]),

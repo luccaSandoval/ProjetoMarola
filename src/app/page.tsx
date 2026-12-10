@@ -11,9 +11,9 @@ import { Nota } from "@/components/ui/Nota";
 import { Rodape } from "@/components/ui/Rodape";
 import { COR_PONTO_LOTACAO, SeloLotacao } from "@/components/ui/Selos";
 import { lerPerfil, SeletorPerfil } from "@/components/ui/SeletorPerfil";
-import { ROTULO_LOTACAO } from "@/lib/apresentacao";
-import { fmtNum } from "@/lib/clima";
-import { primeiraMaiuscula } from "@/lib/datas";
+import { descreverUV, ROTULO_LOTACAO } from "@/lib/apresentacao";
+import { climaDaCidade, fmtNum } from "@/lib/clima";
+import { horaLocal, primeiraMaiuscula } from "@/lib/datas";
 import { credito, miniatura } from "@/lib/fotos";
 import { carregarDadosDoDia, rankingDoDia } from "@/lib/painel";
 import { ROTULOS } from "@/lib/tipos";
@@ -51,6 +51,10 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   const data = primeiraMaiuscula(dia.replace("-feira", ""));
   const linkPraia = (slug: string) => `/praia/${slug}?perfil=${perfil}`;
 
+  const clima = climaDaCidade(
+    dados.praias.map((p) => p.horas),
+    horaLocal(agora),
+  );
   const m = melhor ? agoraNaPraia(melhor.item, melhor.resultado.condicoes, agora) : null;
   const fotoMelhor = melhor?.item.fotos[0];
 
@@ -70,6 +74,34 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </p>
         <h1 className="mt-1 text-[32px] leading-[34px]">Pra onde hoje?</h1>
 
+        {clima && (
+          <section
+            aria-label="Clima agora em Ubatuba"
+            className="cartao mt-4 flex items-center gap-3 px-4 py-3"
+          >
+            <span aria-hidden className="text-[32px] leading-none">
+              {clima.emoji}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="flex items-baseline gap-2">
+                <span className="titulo text-[26px] leading-8">{fmtNum(clima.tempC, 0, "°")}</span>
+                <span className="truncate text-sm font-semibold">{clima.descricao}</span>
+              </p>
+              <p className="text-xs leading-[18px] text-muted dark:text-slate-400">
+                {[
+                  clima.maxC !== null &&
+                    clima.minC !== null &&
+                    `Máx ${fmtNum(clima.maxC, 0, "°")} · mín ${fmtNum(clima.minC, 0, "°")}`,
+                  clima.chuvaProb !== null && `chuva ${Math.round(clima.chuvaProb)}%`,
+                  descreverUV(clima.uv),
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            </div>
+          </section>
+        )}
+
         <div className="mt-4">
           <SeletorPerfil atual={perfil} />
         </div>
@@ -88,7 +120,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               />
               {fotoMelhor && (
                 <ImagemSegura
-                  src={miniatura(fotoMelhor.url, 800)}
+                  src={miniatura(fotoMelhor.url, 960)}
                   alt=""
                   className="absolute inset-0 h-full w-full object-cover"
                   extras={
@@ -176,7 +208,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                     />
                     {foto && (
                       <ImagemSegura
-                        src={miniatura(foto.url, 200)}
+                        src={miniatura(foto.url, 250)}
                         alt={`Foto da praia ${item.praia.nome} (${credito(foto)})`}
                         className="absolute inset-0 h-full w-full object-cover"
                         loading="lazy"

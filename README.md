@@ -92,7 +92,10 @@ Depois acesse http://localhost:3000/admin.
 
 ## Dados públicos (ingestão)
 
-O app **nunca** chama APIs externas a cada acesso: os dados ficam em cache no banco.
+O app **nunca** chama APIs externas a cada acesso: os dados ficam em cache no banco. Quando a
+previsão guardada passa de 2 horas, o próprio servidor a atualiza depois de responder; se ela
+nem cobre a hora atual (banco novo ou parado há dias), a página espera a busca (até 12 s). Isso
+pode ser desligado com `MAROLA_ATUALIZAR_SOZINHO=false`.
 
 ```bash
 npm run ingerir                      # mar/tempo + balneabilidade, uma vez
