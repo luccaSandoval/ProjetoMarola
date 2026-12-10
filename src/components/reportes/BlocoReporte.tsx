@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { distanciaMetros } from "@/lib/geo";
 import { mensagemErroReporte, type OpcaoReporte } from "@/lib/reportes";
-import { clienteNavegador } from "@/lib/supabase/navegador";
+import { clienteComSessao } from "@/lib/supabase/sessao";
 
 type Estado =
   | { fase: "inicio" }
@@ -33,17 +33,6 @@ interface Props {
   rotuloBotao?: string;
   /** Campo de preço (R$) para reportes de cobrança de estacionamento. */
   comPreco?: boolean;
-}
-
-/** Garante uma sessão (anônima) no Supabase e devolve o cliente. */
-async function clienteComSessao() {
-  const sb = clienteNavegador();
-  const { data } = await sb.auth.getSession();
-  if (!data.session) {
-    const { error } = await sb.auth.signInAnonymously();
-    if (error) throw error;
-  }
-  return sb;
 }
 
 export function BlocoReporte({
@@ -136,13 +125,19 @@ export function BlocoReporte({
     return <p className="rabisco bg-white p-3 text-sm dark:bg-slate-900">{estado.motivo}</p>;
   }
   if (estado.fase === "enviado") {
-    return <p className="rabisco bg-menta p-3 text-sm font-semibold text-tinta">{estado.texto}</p>;
+    return (
+      <p className="rounded-2xl bg-emerald-100 p-3 text-sm font-semibold text-emerald-900">
+        {estado.texto}
+      </p>
+    );
   }
 
   return (
     <div className="flex flex-col gap-3">
       {estado.fase === "erro" && (
-        <p className="rabisco bg-coral p-3 text-sm font-semibold text-tinta">{estado.texto}</p>
+        <p className="rounded-2xl bg-rose-100 p-3 text-sm font-semibold text-rose-800">
+          {estado.texto}
+        </p>
       )}
       {comPreco && (
         <label className="rotulo">
@@ -165,7 +160,7 @@ export function BlocoReporte({
                 key={o.valor}
                 onClick={() => enviar(o)}
                 disabled={estado.fase === "enviando"}
-                className="chip hover:bg-blush-claro disabled:opacity-50"
+                className="chip hover:bg-slate-50 disabled:opacity-50 dark:hover:bg-slate-800"
               >
                 <span aria-hidden>{o.emoji}</span> {o.rotulo}
               </button>

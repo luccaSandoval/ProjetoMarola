@@ -111,7 +111,7 @@ fonte estão em [`docs/fontes-de-dados.md`](docs/fontes-de-dados.md).
 
 ## Motor de recomendação
 
-A nota é calculada de 0 a 10 e **exibida em estrelas** (0 a 5, com meias estrelas: `src/lib/estrelas.ts`).
+A nota é calculada e exibida de 0 a 10 (`src/lib/apresentacao.ts` formata e define as faixas de cor).
 
 Regras transparentes em [`src/lib/motor`](src/lib/motor/index.ts). Os pesos ficam em
 [`src/config/motor.ts`](src/config/motor.ts) e podem ser sobrescritos pelo banco
@@ -222,13 +222,16 @@ No GitHub: _Settings → Rules → Rulesets → New branch ruleset_, alvo `main`
 
 | Rota            | O que é                                                                                                              |
 | --------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `/`             | Perfil (família/surf/sossego) → ranking das praias de hoje + mapa                                                    |
-| `/praia/[slug]` | Nota e motivos, alertas, lotação + reportes, onde estacionar, mar/tempo/maré/sol, água, destaque patrocinado         |
+| `/`             | Hoje: perfil (surf/família/sossego), cartão "Melhor pra você agora" e lista "Outras praias"                          |
+| `/praia/[slug]` | Nota grande, fotos, "Agora no mar", lotação por hora, avisos, motivos da nota, onde estacionar, destaque patrocinado |
+| `/mapa`         | Pinos com a nota de cada praia e painel com a praia selecionada                                                      |
+| `/reportar`     | Aviso de lotação, mar e estacionamento (só para quem está na praia)                                                  |
+| `/perfil`       | Aparência (claro/escuro), boletim do dia, como a nota funciona e privacidade                                         |
 | `/boletim`      | Boletim do dia em formato de cartão (print para Instagram) + texto pronto para WhatsApp                              |
 | `/admin`        | Praias, estacionamentos, anunciantes, calendário, pesos do motor, dados públicos e correção manual de balneabilidade |
 
-A nota aparece em **estrelas** (0 a 5, com meias), e o botão no topo da tela inicial alterna entre
-o **modo claro e o escuro**. A escolha fica salva no navegador; sem escolha, segue o sistema.
+A nota aparece de **0 a 10** num quadradinho colorido pela faixa. O visual segue o handoff de design
+descrito em [`docs/identidade-visual.md`](docs/identidade-visual.md).
 
 O app é uma **PWA instalável** (manifest + service worker em `public/sw.js`). O service worker
 só é registrado no build de produção, e páginas já visitadas abrem sem sinal.

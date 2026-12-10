@@ -1,10 +1,10 @@
-import { Carinha } from "@/components/ui/Carinha";
+import { LogoSol } from "@/components/ui/Carinha";
 
 export function Rodape() {
   return (
-    <footer className="mx-auto w-full max-w-xl px-5 pt-2 pb-32 text-xs text-slate-500">
-      <div className="flex items-start gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
-        <Carinha tamanho={28} />
+    <footer className="mx-auto w-full max-w-xl px-5 pt-2 pb-32 text-xs text-muted dark:text-slate-400">
+      <div className="flex items-start gap-3 border-t border-borda pt-4 dark:border-slate-800">
+        <LogoSol tamanho={30} />
         <div>
           <p>
             Dados: previsão do mar e do tempo por{" "}

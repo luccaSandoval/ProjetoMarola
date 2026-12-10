@@ -23,8 +23,8 @@
     "fotos:importar": "tsx --env-file=.env.local scripts/importar-fotos.ts"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^5.3.0",
-    "@fontsource/patrick-hand": "^5.3.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
     "@maplibre/maplibre-gl-leaflet": "^0.1.4",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",

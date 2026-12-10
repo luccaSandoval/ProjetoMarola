@@ -12,7 +12,7 @@ export interface OpcaoReporte {
 
 export const OPCOES_LOTACAO: OpcaoReporte[] = [
   { tipo: "lotacao_praia", valor: "vazia", rotulo: "Vazia", emoji: "🏝️" },
-  { tipo: "lotacao_praia", valor: "ok", rotulo: "Ok", emoji: "🙂" },
+  { tipo: "lotacao_praia", valor: "ok", rotulo: "Moderada", emoji: "🙂" },
   { tipo: "lotacao_praia", valor: "lotada", rotulo: "Lotada", emoji: "🥵" },
 ];
 

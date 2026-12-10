@@ -55,7 +55,7 @@ export function MeusAvisos({ praiaId }: { praiaId: string }) {
       {itens.map((r) => (
         <li
           key={r.id}
-          className="rabisco bg-blush-claro p-2 text-tinta dark:bg-slate-900 dark:text-slate-100"
+          className="rounded-xl bg-sand-dark p-2 text-ink dark:bg-slate-800 dark:text-slate-100"
         >
           Seu aviso “{descreverReporte(r.tipo, r.valor)}” ({tempoRelativo(r.criado_em)}) foi visto
           por <strong>{r.visualizacoes}</strong> {r.visualizacoes === 1 ? "pessoa" : "pessoas"}.

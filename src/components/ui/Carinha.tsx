@@ -1,20 +1,8 @@
 /**
- * Mascote do Marola (do logo do sol): rosto de traço feito à mão, olhinhos fechados e sorriso.
- * O humor acompanha a nota: feliz (≥ 7,5) · ok (≥ 5) · triste (< 5). "neutro" = branco.
- * O logo completo (com os raios) é <LogoSol>.
+ * Logo do Marola: o sol sorridente de traço feito à mão (<LogoSol>), e <Logo> com o wordmark.
+ * O rosto aceita humores (feliz, ok, triste, neutro), mas o logo usa sempre o neutro.
  */
 export type Humor = "feliz" | "ok" | "triste" | "neutro";
-
-export function humorDaNota(nota: number): Humor {
-  return nota >= 7.5 ? "feliz" : nota >= 5 ? "ok" : "triste";
-}
-
-const PREENCHIMENTO: Record<Humor, string> = {
-  feliz: "var(--color-menta)",
-  ok: "var(--color-sol)",
-  triste: "var(--color-coral)",
-  neutro: "#ffffff",
-};
 
 const T = "#141414";
 
@@ -67,38 +55,6 @@ function Rosto({ humor }: { humor: Humor }) {
   );
 }
 
-/** Rosto do mascote (sem raios), colorido pela nota — usado no selo de nota. */
-export function Carinha({
-  humor = "neutro",
-  tamanho = 44,
-  titulo,
-}: {
-  humor?: Humor;
-  tamanho?: number;
-  titulo?: string;
-}) {
-  return (
-    <svg
-      width={tamanho}
-      height={tamanho}
-      viewBox="530 545 880 850"
-      role={titulo ? "img" : undefined}
-      aria-label={titulo}
-      aria-hidden={titulo ? undefined : true}
-      className="shrink-0"
-    >
-      <path
-        d={CABECA}
-        fill={PREENCHIMENTO[humor]}
-        stroke={T}
-        strokeWidth="46"
-        strokeLinejoin="round"
-      />
-      <Rosto humor={humor} />
-    </svg>
-  );
-}
-
 /** Logo completo: o sol sorridente com raios. */
 export function LogoSol({ tamanho = 40, titulo }: { tamanho?: number; titulo?: string }) {
   return (
@@ -123,11 +79,12 @@ export function LogoSol({ tamanho = 40, titulo }: { tamanho?: number; titulo?: s
   );
 }
 
+/** Logo + wordmark "marola" (Bricolage Grotesque 800). */
 export function Logo({ tamanho = 34 }: { tamanho?: number }) {
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <LogoSol tamanho={Math.round(tamanho * 1.35)} titulo="Marola" />
-      <span className="font-mao text-2xl leading-none">marola</span>
+    <span className="inline-flex items-center gap-1.5 text-ink dark:text-slate-100">
+      <LogoSol tamanho={Math.round(tamanho * 1.2)} titulo="Marola" />
+      <span className="titulo text-2xl leading-none">marola</span>
     </span>
   );
 }

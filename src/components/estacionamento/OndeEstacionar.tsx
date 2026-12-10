@@ -54,7 +54,7 @@ export function OndeEstacionar({
     <section className="mt-8" id="estacionar">
       <h2 className="titulo-secao">Onde estacionar</h2>
       {dicaChegada && (
-        <p className="rabisco mt-2 bg-sol p-3 text-sm text-tinta">🕘 {dicaChegada}</p>
+        <p className="mt-2 rounded-2xl bg-amber-100 p-3 text-sm text-amber-900">🕘 {dicaChegada}</p>
       )}
       {destaque}
       {pontos.length === 0 ? (
