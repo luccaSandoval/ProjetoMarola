@@ -3,6 +3,7 @@ import {
   descreverUV,
   faixaNota,
   fmtNota,
+  tendenciaOndas,
   horaQueEnche,
   intensidadeVento,
   nivelLotacao,
@@ -67,5 +68,27 @@ describe("UV", () => {
     expect(descreverUV(9.2)).toBe("UV 9, muito alto");
     expect(descreverUV(2)).toBe("UV 2, baixo");
     expect(descreverUV(null)).toBeNull();
+  });
+});
+
+describe("tendenciaOndas", () => {
+  const serie = (vals: (number | null)[]) =>
+    vals.map((m, i) => ({
+      t: `2026-12-10T${String(9 + i).padStart(2, "0")}:00`,
+      swellM: m,
+      ondaM: null,
+    }));
+  it("subindo até a hora do pico", () => {
+    expect(tendenciaOndas(serie([1, 1.1, 1.4, 1.3]), "2026-12-10T09:00")).toBe("subindo até 11h");
+  });
+  it("caindo até a hora mais baixa", () => {
+    expect(tendenciaOndas(serie([1.5, 1.2, 1.0, 1.0]), "2026-12-10T09:00")).toBe("caindo até 11h");
+  });
+  it("estável com variação pequena", () => {
+    expect(tendenciaOndas(serie([1, 1.05, 1.1, 1]), "2026-12-10T09:00")).toBe("estável hoje");
+  });
+  it("sem dados suficientes", () => {
+    expect(tendenciaOndas(serie([1]), "2026-12-10T09:00")).toBeNull();
+    expect(tendenciaOndas(serie([1, 2]), "2026-12-10T20:00")).toBeNull();
   });
 });

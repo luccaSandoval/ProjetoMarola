@@ -6,6 +6,7 @@ import {
   horaQueEnche,
   intensidadeVento,
   nivelLotacao,
+  tendenciaOndas,
   tipoVento,
   type NivelLotacao,
   type TipoVento,
@@ -17,6 +18,8 @@ import type { DadosPraia } from "@/lib/painel";
 
 export interface Agora {
   ondaM: number | null;
+  /** "subindo até 13h", "caindo até 16h" ou "estável hoje". */
+  ondaTendencia: string | null;
   /** "SE 11s" */
   swell: string;
   swellM: number | null;
@@ -45,6 +48,7 @@ export function agoraNaPraia(d: DadosPraia, c: CondicoesDia, quando = new Date()
   const ventoKmh = h?.ventoKmh ?? c.ventoKmh;
   return {
     ondaM: c.ondaEfetivaM,
+    ondaTendencia: tendenciaOndas(d.horas, horaLocal(quando)),
     swell:
       c.swellDir === null && c.periodoS === null
         ? "—"
