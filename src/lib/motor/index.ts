@@ -9,7 +9,7 @@ import type { HoraPrevisao } from "@/lib/fontes/openMeteo";
 import { diferencaAngular, pontoCardeal } from "@/lib/geo";
 import type { Praia } from "@/lib/tipos";
 
-export const PERFIS_USUARIO = ["familia", "surf", "sossego"] as const;
+export const PERFIS_USUARIO = ["familia", "surf", "sossego", "snorkel"] as const;
 export type PerfilUsuario = (typeof PERFIS_USUARIO)[number];
 
 export type StatusAgua = "propria" | "impropria" | "sem_dados";
@@ -36,6 +36,8 @@ export interface EntradaMotor {
   dicaChegada?: string;
   /** Alertas confirmados por reportes de usuários. */
   alertasReportados?: AlertaReportado[];
+  /** Como banhistas descreveram a água agora (avisos confirmados), se descreveram. */
+  aguaReportada?: "limpa" | "turva";
 }
 
 export const ALERTAS_REPORTADOS = ["bandeira_vermelha", "agua_viva", "mar_agitado"] as const;
@@ -74,6 +76,8 @@ export interface CondicoesDia {
   ventoKmh: number | null;
   ventoDir: number | null;
   chuvaProbMax: number | null;
+  /** Chuva somada (mm) nas 24 h antes do início da janela, quando a série cobre esse período. */
+  chuvaAntesMm: number | null;
   semPrevisao: boolean;
 }
 
@@ -154,6 +158,17 @@ export function condicoesDoDia(
   const periodoS = media(horas.map((h) => h.swellPeriodoS ?? h.ondaPeriodoS));
   const fator = swellDir === null ? 0 : fatorExposicao(entrada.praia, swellDir, pesos);
 
+  // Chuva nas 24 h antes da janela (só se a série cobre essas 24 h, senão fica sem dado).
+  const inicioJanela = new Date(`${entrada.data}T${String(inicio).padStart(2, "0")}:00:00Z`);
+  const isoUtc = (d: Date) => d.toISOString().slice(0, 16);
+  const de = isoUtc(new Date(inicioJanela.getTime() - 24 * 3_600_000));
+  const ate = isoUtc(inicioJanela);
+  const antes = entrada.horas.filter((h) => h.t >= de && h.t < ate);
+  const chuvaAntesMm =
+    antes.length >= 20 && antes.some((h) => h.chuvaMm !== null)
+      ? antes.reduce((s, h) => s + (h.chuvaMm ?? 0), 0)
+      : null;
+
   return {
     swellM,
     swellDir,
@@ -163,6 +178,7 @@ export function condicoesDoDia(
     ventoKmh: media(horas.map((h) => h.ventoKmh)),
     ventoDir: mediaDirecao(horas.map((h) => h.ventoDir)),
     chuvaProbMax: maximo(horas.map((h) => h.chuvaProb)),
+    chuvaAntesMm: chuvaAntesMm === null ? null : arred1(chuvaAntesMm),
     semPrevisao: horas.length === 0 || swellM === null,
   };
 }
@@ -379,6 +395,51 @@ function regrasSurf(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: PesosM
   }
 }
 
+function regrasSnorkel(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: PesosMotor) {
+  const s = p.snorkel;
+  acc.nota = s.base;
+  // Visibilidade: mar liso e sem chuva recente deixam a água clara.
+  if (c.ondaEfetivaM !== null) {
+    const excesso = (c.ondaEfetivaM - s.ondaLisaM) / (s.ondaTurvaM - s.ondaLisaM);
+    const impacto = -s.penalidadeOndaMax * limitar(excesso, 0, 1);
+    const texto =
+      c.ondaEfetivaM <= s.ondaLisaM
+        ? `Mar liso (${fmtM(c.ondaEfetivaM)}), boa chance de água clara.`
+        : c.ondaEfetivaM >= s.ondaTurvaM
+          ? `Mar mexido (${fmtM(c.ondaEfetivaM)}): areia em suspensão, pouca visibilidade.`
+          : `Ondas de ${fmtM(c.ondaEfetivaM)}: visibilidade pode cair.`;
+    aplicar(acc, "mar", impacto, texto);
+  }
+  if (c.chuvaAntesMm !== null && c.chuvaAntesMm >= s.chuvaTurvaMm) {
+    aplicar(
+      acc,
+      "agua",
+      -s.penalidadeChuvaTurva,
+      `Choveu ${Math.round(c.chuvaAntesMm)} mm nas últimas 24 h: rios costumam turvar a água.`,
+    );
+  }
+  if (e.praia.abrigo === "abrigada") {
+    aplicar(acc, "mar", s.bonusAbrigada, "Enseada abrigada, água costuma ficar mais parada.");
+  }
+  if (
+    c.ventoKmh !== null &&
+    c.ventoKmh >= s.ventoIncomodaKmh &&
+    c.ventoKmh < p.geral.ventoForteKmh
+  ) {
+    aplicar(
+      acc,
+      "tempo",
+      -s.penalidadeVento,
+      `Vento de ${Math.round(c.ventoKmh)} km/h mexe a superfície.`,
+    );
+  }
+  if (e.aguaReportada === "limpa") {
+    aplicar(acc, "agua", s.bonusAguaLimpaReportada, "Banhistas avisaram: água limpa agora.");
+  } else if (e.aguaReportada === "turva") {
+    aplicar(acc, "agua", -s.penalidadeAguaTurvaReportada, "Banhistas avisaram: água turva agora.");
+  }
+}
+
 function regrasSossego(acc: Acumulador, e: EntradaMotor, c: CondicoesDia, p: PesosMotor) {
   const s = p.sossego;
   acc.nota = s.base;
@@ -420,6 +481,7 @@ export function avaliarPraia(e: EntradaMotor, pesos: PesosMotor = PESOS_PADRAO):
   if (e.perfil === "familia") regrasFamilia(acc, e, c, pesos);
   if (e.perfil === "surf") regrasSurf(acc, e, c, pesos);
   if (e.perfil === "sossego") regrasSossego(acc, e, c, pesos);
+  if (e.perfil === "snorkel") regrasSnorkel(acc, e, c, pesos);
   regrasGerais(acc, e, c, pesos);
   if (e.dicaChegada) aplicar(acc, "dica", 0, e.dicaChegada);
 

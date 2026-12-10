@@ -29,15 +29,15 @@ export const PESOS_PADRAO = {
 
   agua: {
     /** Penalidade por água imprópria, por perfil. */
-    impropria: { familia: 6, surf: 4, sossego: 5 },
+    impropria: { familia: 6, surf: 4, sossego: 5, snorkel: 6 },
     semDados: 0.5,
   },
 
   /** Alertas reportados por usuários (bandeira vermelha etc.), penalidade por perfil. */
   alertasReportados: {
-    bandeira_vermelha: { familia: 4, surf: 1, sossego: 3 },
-    agua_viva: { familia: 2, surf: 0.5, sossego: 1.5 },
-    mar_agitado: { familia: 2.5, surf: 0, sossego: 1.5 },
+    bandeira_vermelha: { familia: 4, surf: 1, sossego: 3, snorkel: 5 },
+    agua_viva: { familia: 2, surf: 0.5, sossego: 1.5, snorkel: 3 },
+    mar_agitado: { familia: 2.5, surf: 0, sossego: 1.5, snorkel: 3 },
   },
 
   familia: {
@@ -64,6 +64,24 @@ export const PESOS_PADRAO = {
     ventoFracoKmh: 8,
     penalidadeMaral: 2.5,
     maralMinKmh: 12,
+  },
+
+  snorkel: {
+    base: 9,
+    /** Até aqui o mar está liso o bastante; daqui pra cima a visibilidade cai até o máximo. */
+    ondaLisaM: 0.3,
+    ondaTurvaM: 1.0,
+    penalidadeOndaMax: 6,
+    /** Chuva acumulada nas 24 h anteriores à janela: rios descem e turvam a água. */
+    chuvaTurvaMm: 10,
+    penalidadeChuvaTurva: 2,
+    bonusAbrigada: 0.5,
+    /** Vento já atrapalha a flutuação antes do limite geral de "vento forte". */
+    ventoIncomodaKmh: 18,
+    penalidadeVento: 1,
+    /** Avisos de banhistas sobre a água. */
+    bonusAguaLimpaReportada: 1,
+    penalidadeAguaTurvaReportada: 2.5,
   },
 
   sossego: {

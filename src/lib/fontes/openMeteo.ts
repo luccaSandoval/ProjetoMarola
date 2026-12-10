@@ -69,6 +69,8 @@ function montarUrl(
     hourly: vars.join(","),
     timezone: "America/Sao_Paulo",
     forecast_days: "3",
+    // Inclui as 24 h anteriores: o perfil snorkel usa a chuva recente (água turva).
+    past_days: "1",
   });
   if (apiKey) p.set("apikey", apiKey);
   return `${base}?${p.toString()}${extra}`;

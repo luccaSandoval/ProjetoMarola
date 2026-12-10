@@ -5,10 +5,11 @@ export const ROTULO_PERFIL: Record<PerfilUsuario, { nome: string }> = {
   surf: { nome: "Surf" },
   familia: { nome: "Família" },
   sossego: { nome: "Sossego" },
+  snorkel: { nome: "Snorkel" },
 };
 
-/** Ordem dos chips no design: Surf, Família, Sossego. */
-export const ORDEM_PERFIS: PerfilUsuario[] = ["surf", "familia", "sossego"];
+/** Ordem dos chips no design: Surf, Família, Sossego, Snorkel. */
+export const ORDEM_PERFIS: PerfilUsuario[] = ["surf", "familia", "sossego", "snorkel"];
 
 /** Chips de perfil (seleção única). O perfil muda o cálculo da nota. */
 export function SeletorPerfil({ atual, base = "/" }: { atual: PerfilUsuario; base?: string }) {
@@ -29,5 +30,5 @@ export function SeletorPerfil({ atual, base = "/" }: { atual: PerfilUsuario; bas
 }
 
 export function lerPerfil(valor: unknown): PerfilUsuario {
-  return valor === "surf" || valor === "sossego" ? valor : "familia";
+  return valor === "surf" || valor === "sossego" || valor === "snorkel" ? valor : "familia";
 }

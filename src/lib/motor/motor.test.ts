@@ -186,6 +186,54 @@ describe("perfil sossego", () => {
   });
 });
 
+describe("perfil snorkel", () => {
+  const snorkel = (over: Partial<EntradaMotor> = {}) =>
+    avaliarPraia(
+      entrada({
+        perfil: "snorkel",
+        praia: { ...abrigadaParaSul, perfis: ["snorkel"] },
+        ...over,
+      }),
+    );
+
+  it("prefere a enseada abrigada (mar liso) à praia exposta", () => {
+    const abrigada = snorkel();
+    const exposta = snorkel({ praia: { ...expostaParaSul, perfis: ["snorkel"] } });
+    expect(abrigada.nota).toBeGreaterThan(exposta.nota);
+    expect(exposta.motivos.some((m) => m.texto.includes("visibilidade"))).toBe(true);
+  });
+
+  it("chuva nas 24 h anteriores turva a água", () => {
+    const ontem = Array.from({ length: 24 }, (_, h) => ({
+      ...horas()[0],
+      t: `2026-12-19T${String(h).padStart(2, "0")}:00`,
+      chuvaMm: 2,
+    }));
+    const seco = snorkel();
+    const chuvoso = snorkel({ horas: [...ontem, ...horas()] });
+    expect(chuvoso.condicoes.chuvaAntesMm).toBeGreaterThanOrEqual(10);
+    expect(chuvoso.nota).toBeLessThan(seco.nota);
+    expect(chuvoso.motivos.some((m) => m.texto.includes("turvar"))).toBe(true);
+  });
+
+  it("sem a série das 24 h anteriores, não inventa chuva", () => {
+    expect(snorkel().condicoes.chuvaAntesMm).toBeNull();
+  });
+
+  it("aviso de água turva derruba e de água limpa sobe", () => {
+    const base = snorkel().nota;
+    expect(snorkel({ aguaReportada: "turva" }).nota).toBeLessThan(base);
+    expect(snorkel({ aguaReportada: "limpa" }).nota).toBeGreaterThanOrEqual(base);
+  });
+
+  it("água-viva reportada pesa mais que no surf", () => {
+    const comAguaViva = (perfil: EntradaMotor["perfil"]) =>
+      avaliarPraia(entrada({ perfil, alertasReportados: ["agua_viva"] })).nota -
+      avaliarPraia(entrada({ perfil })).nota;
+    expect(comAguaViva("snorkel")).toBeLessThan(comAguaViva("surf"));
+  });
+});
+
 describe("geral", () => {
   it("nota sempre entre 0 e 10", () => {
     const r = avaliarPraia(

@@ -32,6 +32,7 @@ export function textoWhatsapp(b: DadosBoletim): string {
   if (b.periodos.length) linhas.push(`📅 ${b.periodos.join(", ")}`);
   linhas.push("");
   for (const perfil of Object.keys(b.melhores) as PerfilUsuario[]) {
+    if (b.melhores[perfil].length === 0) continue;
     const top = b.melhores[perfil].map((i) => `${i.nome} (${nota(i.nota)})`).join(", ");
     linhas.push(`${ROTULO_PERFIL_TEXTO[perfil]}: ${top}`);
   }

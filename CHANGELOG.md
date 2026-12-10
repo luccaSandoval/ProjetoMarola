@@ -7,6 +7,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Adicionado
 
+- Perfil **Snorkel**: regras próprias no motor (mar liso, chuva das últimas 24 h, vento, enseada abrigada, avisos de água limpa/turva) e marcação inicial de praias com costões (a validar). A previsão do Open-Meteo passa a incluir as 24 h anteriores.
 - Estrutura inicial do projeto (Next.js, TypeScript, Tailwind, ESLint, Prettier, Vitest, CI).
 - Cadastro das 15 praias iniciais (seed com dados "a validar") e painel admin para editá-las.
 - Importadores de dados públicos: mar/tempo (Open-Meteo), balneabilidade (CETESB), maré estimada, nascer/pôr do sol e seed de estacionamentos (OpenStreetMap), com cache no banco e agendador local.
