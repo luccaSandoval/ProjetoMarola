@@ -64,3 +64,33 @@ export function descreverUV(uv: number | null): string | null {
     n < 3 ? "baixo" : n < 6 ? "moderado" : n < 8 ? "alto" : n < 11 ? "muito alto" : "extremo";
   return `UV ${n}, ${nivel}`;
 }
+
+/** Variação mínima (relativa e em metros) para dizer que o mar sobe ou desce. */
+const TENDENCIA_REL = 0.15;
+const TENDENCIA_M = 0.15;
+
+/**
+ * Tendência das ondas daqui até o fim da tarde: "subindo até 13h", "caindo até 16h" ou
+ * "estável hoje". Usa a altura do swell (ou da onda total) hora a hora.
+ */
+export function tendenciaOndas(
+  horas: { t: string; swellM: number | null; ondaM: number | null }[],
+  agoraIso: string,
+  ateHora = 18,
+): string | null {
+  const dia = agoraIso.slice(0, 10);
+  const serie = horas
+    .filter((h) => h.t >= agoraIso && h.t.startsWith(dia) && Number(h.t.slice(11, 13)) <= ateHora)
+    .map((h) => ({ hora: Number(h.t.slice(11, 13)), m: h.swellM ?? h.ondaM }))
+    .filter((h): h is { hora: number; m: number } => h.m !== null);
+  if (serie.length < 2) return null;
+  const atual = serie[0].m;
+  const max = serie.reduce((a, b) => (b.m > a.m ? b : a));
+  const min = serie.reduce((a, b) => (b.m < a.m ? b : a));
+  const muda = (alvo: number) =>
+    Math.abs(alvo - atual) >= TENDENCIA_M && Math.abs(alvo - atual) >= atual * TENDENCIA_REL;
+  const sobe = muda(max.m) ? max.m - atual : 0;
+  const desce = muda(min.m) ? atual - min.m : 0;
+  if (sobe === 0 && desce === 0) return "estável hoje";
+  return sobe >= desce ? `subindo até ${max.hora}h` : `caindo até ${min.hora}h`;
+}

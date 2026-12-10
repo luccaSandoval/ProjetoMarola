@@ -205,7 +205,7 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
               icone="onda"
               rotulo="Ondas"
               valor={fmtNum(a.ondaM, 1, " m")}
-              detalhe="na arrebentação"
+              detalhe={a.ondaTendencia ?? "na arrebentação"}
             />
             <Medida
               icone="swell"

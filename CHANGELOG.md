@@ -7,6 +7,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Adicionado
 
+- Tendência das ondas na página da praia ("subindo até 13h", "caindo até 16h" ou "estável hoje") e mapa com mar azul-claro e terra cor de areia, como no design.
 - Distância e tempo de carro calculados no aparelho (a localização não sai dele), praias favoritas, busca e filtros "Vazias agora" e "Até 20 min" no mapa, e escolha do app de rota (Google Maps, Waze ou Apple Maps) no Perfil.
 - Reportar com estado do mar (liso, ondas boas, mar mexido, bandeira vermelha), lotação em 4 níveis e extras (água limpa/turva, água-viva, estacionamento cheio, ambulantes, muito vento). Avisos de água entram no perfil Snorkel.
 - Perfil **Snorkel**: regras próprias no motor (mar liso, chuva das últimas 24 h, vento, enseada abrigada, avisos de água limpa/turva) e marcação inicial de praias com costões (a validar). A previsão do Open-Meteo passa a incluir as 24 h anteriores.
