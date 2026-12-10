@@ -101,21 +101,26 @@ export default async function Boletim() {
               <p className="mt-1 text-xs text-slate-600">📅 {boletim.periodos.join(" · ")}</p>
             )}
             <div className="mt-4 grid gap-3">
-              {(Object.keys(melhores) as PerfilUsuario[]).map((perfil) => (
-                <section key={perfil} className="rounded-2xl border border-borda px-3 py-2">
-                  <h2 className="text-lg leading-tight">{ROTULO_PERFIL_TEXTO[perfil]}</h2>
-                  <ol className="mt-1 flex flex-col gap-1">
-                    {melhores[perfil].map((i, k) => (
-                      <li key={i.nome} className="flex items-center justify-between gap-2 text-sm">
-                        <span>
-                          {k + 1}. {i.nome}
-                        </span>
-                        <Nota nota={i.nota} tamanho="p" />
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-              ))}
+              {(Object.keys(melhores) as PerfilUsuario[])
+                .filter((perfil) => melhores[perfil].length > 0)
+                .map((perfil) => (
+                  <section key={perfil} className="rounded-2xl border border-borda px-3 py-2">
+                    <h2 className="text-lg leading-tight">{ROTULO_PERFIL_TEXTO[perfil]}</h2>
+                    <ol className="mt-1 flex flex-col gap-1">
+                      {melhores[perfil].map((i, k) => (
+                        <li
+                          key={i.nome}
+                          className="flex items-center justify-between gap-2 text-sm"
+                        >
+                          <span>
+                            {k + 1}. {i.nome}
+                          </span>
+                          <Nota nota={i.nota} tamanho="p" />
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                ))}
             </div>
             <footer className="mt-4 text-xs">
               {boletim.improprias.length ? (

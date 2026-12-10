@@ -7,6 +7,7 @@ const base: DadosBoletim = {
   tempo: "sol, 28 °C, vento fraco",
   melhores: {
     familia: [{ nome: "Lázaro", nota: 9.5 }],
+    snorkel: [],
     surf: [{ nome: "Itamambuca", nota: 8 }],
     sossego: [{ nome: "Almada", nota: 8.2 }],
   },

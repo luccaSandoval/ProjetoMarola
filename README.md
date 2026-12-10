@@ -123,6 +123,9 @@ Regras transparentes em [`src/lib/motor`](src/lib/motor/index.ts). Os pesos fica
   bônus por estrutura.
 - **Surf:** pontua o tamanho da onda efetiva (ideal 0,8–2 m), período, vento terral/maral.
 - **Sossego:** penaliza lotação estimada da praia e do estacionamento.
+- **Snorkel:** quer mar liso (penaliza onda efetiva acima de 0,3 m), sem chuva nas 24 h anteriores
+  (rios turvam a água) e sem vento acima de 18 km/h; bônus para enseada abrigada e para avisos de
+  "água limpa" (penalidade para "água turva").
 - **Todos:** água imprópria (penalidade forte + alerta), chuva, vento forte e praia fora do perfil.
 
 ## Lotação e reportes

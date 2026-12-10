@@ -6,7 +6,7 @@ export type Regiao = (typeof REGIOES)[number];
 export const NIVEIS_ABRIGO = ["abrigada", "semi", "exposta"] as const;
 export type NivelAbrigo = (typeof NIVEIS_ABRIGO)[number];
 
-export const PERFIS_PRAIA = ["familia", "surf", "sossego", "trilha"] as const;
+export const PERFIS_PRAIA = ["familia", "surf", "sossego", "trilha", "snorkel"] as const;
 export type PerfilPraia = (typeof PERFIS_PRAIA)[number];
 
 export const ITENS_ESTRUTURA = ["quiosques", "estacionamento", "banheiro"] as const;
@@ -59,6 +59,7 @@ export const ROTULOS = {
     surf: "Surf",
     sossego: "Sossego",
     trilha: "Trilha",
+    snorkel: "Snorkel",
   } satisfies Record<PerfilPraia, string>,
   estrutura: {
     quiosques: "Quiosques",
