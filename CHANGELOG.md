@@ -19,6 +19,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Alterado
 
+- Novo visual (v4) a partir do handoff de design: cores areia/ink/teal, Bricolage Grotesque e Inter, telas Hoje, Praia, Mapa, Reportar e Perfil, tab bar com quatro abas. O logo do sol e as fotos das praias continuam.
+- A nota volta a ser exibida como número (0 a 10) num quadradinho colorido pela faixa, no lugar das estrelas.
+- Lotação estimada hora a hora (gráfico na página da praia e "enche depois das Xh" no destaque); vento classificado como terral, maral ou lateral; temperatura do ar e índice UV na página da praia.
+
 - Identidade visual baseada no ícone: mascote "carinha" cujo humor mostra a nota, paleta papel/tinta/blush, fontes Patrick Hand e Nunito e bordas desenhadas à mão (ver `docs/identidade-visual.md`).
 - Novo ícone do app.
 
@@ -31,7 +35,6 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Nova logo: sol sorridente em traço à mão (ícone do app, favicon, topo do app); o selo de nota usa o rosto do sol.
 - Botão de modo claro/escuro no topo da tela inicial e do admin; a escolha fica salva no navegador (sem escolha, segue o sistema).
 - Ícone da aba do navegador com o sol sobre fundo claro (visível em abas claras e escuras).
-- Nota exibida em estrelas (0 a 5, com meias estrelas) em vez de número; o motor continua calculando de 0 a 10.
 
 ### Corrigido
 

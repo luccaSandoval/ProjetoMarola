@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/patrick-hand";
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/inter";
 import { RegistrarSW } from "@/components/pwa/RegistrarSW";
 import { SCRIPT_TEMA } from "@/lib/tema";
 import "./globals.css";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f6f3ec",
   width: "device-width",
   initialScale: 1,
 };

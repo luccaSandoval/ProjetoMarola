@@ -1,11 +1,10 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
+import { useEffect } from "react";
+import { AttributionControl, MapContainer, Marker, useMap, useMapEvents } from "react-leaflet";
 import { FundoMapa } from "./FundoMapa";
-import Link from "next/link";
-import { MapContainer, Marker, Popup, Tooltip } from "react-leaflet";
 import { iconePraia } from "./marcadores";
-import { notaParaEstrelas, rotuloEstrelas, textoEstrelas } from "@/lib/estrelas";
 
 export interface MarcadorPraia {
   slug: string;
@@ -13,35 +12,68 @@ export interface MarcadorPraia {
   lat: number;
   lng: number;
   nota: number;
+  cheia: boolean;
 }
 
+/** Nomes nos pinos só a partir do zoom 13 (antes disso eles se sobrepõem); o pino ativo sempre mostra. */
+const ZOOM_NOMES = 13;
+
+function Enquadrar({ praias }: { praias: MarcadorPraia[] }) {
+  const map = useMap();
+  useEffect(() => {
+    if (praias.length === 0) return;
+    // Folga embaixo para o painel da praia e no alto para os filtros.
+    map.whenReady(() => {
+      map.invalidateSize();
+      map.fitBounds(
+        praias.map((p) => [p.lat, p.lng] as [number, number]),
+        { paddingTopLeft: [24, 70], paddingBottomRight: [24, 290], maxZoom: 13 },
+      );
+    });
+    // Só no primeiro carregamento.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map]);
+  const aplicar = () => {
+    map.getContainer().classList.toggle("mostrar-nomes", map.getZoom() >= ZOOM_NOMES);
+  };
+  useMapEvents({ zoomend: aplicar, load: aplicar });
+  useEffect(aplicar);
+  return null;
+}
+
+/** Mapa do litoral com um pino por praia. Tocar num pino seleciona a praia. */
 export default function MapaPraias({
   praias,
-  perfil,
+  selecionada,
+  aoSelecionar,
 }: {
   praias: MarcadorPraia[];
-  perfil: string;
+  selecionada: string | null;
+  aoSelecionar: (slug: string) => void;
 }) {
   return (
     <MapContainer
-      center={[-23.44, -45.03]}
+      center={[-23.42, -45.07]}
       zoom={11}
-      scrollWheelZoom={false}
-      className="h-72 w-full"
-      attributionControl
+      zoomControl={false}
+      zoomSnap={0.25}
+      className="h-full w-full"
+      attributionControl={false}
     >
+      {/* Créditos no alto: o painel da praia cobre a parte de baixo do mapa. */}
+      <AttributionControl position="topright" prefix={false} />
       <FundoMapa />
+      <Enquadrar praias={praias} />
       {praias.map((p) => (
-        <Marker key={p.slug} position={[p.lat, p.lng]} icon={iconePraia(p.nota)}>
-          <Tooltip direction="top">{`${p.nome} · ${textoEstrelas(notaParaEstrelas(p.nota))}`}</Tooltip>
-          <Popup>
-            <strong>{p.nome}</strong>
-            <br />
-            {textoEstrelas(notaParaEstrelas(p.nota))} ({rotuloEstrelas(notaParaEstrelas(p.nota))})
-            <br />
-            <Link href={`/praia/${p.slug}?perfil=${perfil}`}>Ver detalhes →</Link>
-          </Popup>
-        </Marker>
+        <Marker
+          key={p.slug}
+          position={[p.lat, p.lng]}
+          icon={iconePraia(p, p.slug === selecionada)}
+          zIndexOffset={p.slug === selecionada ? 1000 : 0}
+          title={p.nome}
+          keyboard
+          eventHandlers={{ click: () => aoSelecionar(p.slug) }}
+        />
       ))}
     </MapContainer>
   );

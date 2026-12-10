@@ -1,68 +1,72 @@
-# Identidade visual (v3: "ilha tropical")
+# Identidade visual (v4: handoff de design)
 
-Inspirada em referências de apps tropicais: fundo creme de areia, verde-água do mar como cor de
-ação, hibisco coral como detalhe, avatares redondos tipo "stories", abas em pílula e uma faixa de
-onda. O mascote do ícone (rosto com bochechas rosadas) continua como o selo da nota.
+Baseada no handoff de design (telas Hoje, Detalhe da praia, Mapa e Reportar, em 390×844): fundo
+de areia clara, azul-petróleo ("ink") no texto e nos destaques, verde-mar ("teal") como marca,
+números grandes em Bricolage Grotesque e texto em Inter. Do visual anterior ficam o **logo do sol**
+e as **fotos reais** das praias (com a ilustração `Cena` por baixo, caso a foto não carregue).
 
-## Logo e mascote: o sol
+## Logo: o sol
 
-- Logo (`public/icone.svg` e PNGs; `<LogoSol>` no app): **sol sorridente** em traço preto feito à
-  mão, com olhinhos fechados, sorriso e 16 raios curtos irregulares.
-- Selo de nota (`<Carinha>`): só o rosto do sol (sem raios), preenchido pela cor da nota.
+- `public/icone.svg` e PNGs; `<LogoSol>` e `<Logo>` (sol + wordmark "marola" em Bricolage 800) em
+  `src/components/ui/Carinha.tsx`.
+- Ícone da aba: `public/icone-aba.svg` e `src/app/favicon.ico`, com fundo claro arredondado.
+- No tema escuro, os raios do sol seguem a cor do texto.
 
-- `src/components/ui/Carinha.tsx`, versão chapada (contorno azul-marinho fino).
-- **O humor mostra a nota**: feliz/menta (≥ 7,5), ok/sol (≥ 5), triste/coral (< 5).
-- Selo de nota (`Nota.tsx`): pílula branca com a carinha + número.
-- Logo: carinha branca + "marola" em letra manuscrita (Patrick Hand).
+## Cores (tokens em `src/app/globals.css`)
 
-## Ilustrações de praia (`Cena.tsx`)
+| Token       | Hex       | Uso                                               |
+| ----------- | --------- | ------------------------------------------------- |
+| `sand`      | `#F6F3EC` | Fundo das telas                                   |
+| `surface`   | `#FFFFFF` | Cartões, tab bar                                  |
+| `ink`       | `#0E2A38` | Texto, cartão de destaque, botões primários       |
+| `muted`     | `#5A6B73` | Texto secundário (contraste ≥ 4,5:1 sobre `sand`) |
+| `borda`     | `#E2DDD2` | Bordas de chips e botões secundários              |
+| `teal`      | `#0F766E` | Marca, links, nota alta                           |
+| `foam`      | `#7FD4C9` | Destaques sobre `ink` (nota, rótulos)             |
+| `teal-soft` | `#CFE9E4` | Nota média, barras do gráfico                     |
+| `sand-dark` | `#EDE6D8` | Nota baixa                                        |
+| `sea`       | `#BFE0E4` | Mar no mapa (fundo enquanto o mapa carrega)       |
 
-- Geradas em SVG a partir do slug da praia: cada praia tem sempre a mesma cena (montanhas,
-  coqueiro, barco, ilha, posição do sol).
-- O mar reage ao dia: mais ondas e espuma quando a onda estimada é maior. Água imprópria
-  coloca uma bandeira vermelha na areia.
-- Sem fotos: sem direitos de imagem e tudo leve.
+As escalas do Tailwind (`slate`, `cyan`, `emerald`, `amber`, `rose`) estão redefinidas para essa
+paleta, então telas antigas e o admin herdam as cores sem reescrever classes.
 
-## Ícones (`Icone.tsx`)
+Modo escuro (botão no topo; sem escolha, segue o sistema): fundo `#0B1F29`, superfície `#13303F`.
 
-Conjunto próprio, chapado, desenhado em 48×48: guarda-sol, prancha, coqueiro, onda, vento, gota,
-sol com carinha, maré, pessoas, carro, chuva, bandeira, termômetro e os ícones de navegação.
-`<Bloco>` coloca o ícone num quadradinho pastel arredondado (azul, sol, coral, menta, areia).
+### Nota (0–10, `<Nota>`)
 
-## Cores
+Número com uma casa ("9,2") num quadradinho: ≥ 8 fundo `teal` e texto branco; 6,5–8 `teal-soft`;
+< 6,5 `sand-dark`. No cartão de destaque, quadradinho `foam` com o rótulo "NOTA".
 
-| Nome                | Hex       | Uso                                           |
-| ------------------- | --------- | --------------------------------------------- |
-| Fundo (areia)       | `#FAF3E8` | Fundo das telas                               |
-| Superfície          | `#FFFDF9` | Cartões                                       |
-| Tinta               | `#12343B` | Texto e contornos (verde-petróleo escuro)     |
-| Oceano (verde-água) | `#1D8A8A` | Ação: botões, abas e perfil ativos, links     |
-| Hibisco             | `#F07F5F` | Detalhe decorativo (flor, destaques)          |
-| Areia               | `#F2E3CC` | Fundos de etiquetas                           |
-| Blush               | `#F6A5A0` | Bochechas do mascote                          |
-| Menta               | `#8FD3B6` | Bom: nota alta, água própria, vazia, tem vaga |
-| Sol                 | `#F6C453` | Atenção: nota média, movimento ok, pouca vaga |
-| Coral               | `#F4917A` | Ruim: nota baixa, água imprópria, lotado      |
+### Lotação (`<SeloLotacao>`)
 
-Modo escuro: verde-petróleo noturno (`#0E1F22` / `#15292C`). As escalas do Tailwind (`slate`,
-`cyan`, `emerald`, `amber`, `rose`) estão redefinidas em `src/app/globals.css`.
+Sempre com o nome por escrito: Vazia (`#DDF1EC` / `#0B5A52`), Moderada (`#FBEBC8` / `#7A4D00`),
+Cheia (`#F9D9D0` / `#9A2E17`).
 
 ## Tipografia
 
-- **Manrope** (títulos em peso 800, texto e interface).
-- **Patrick Hand** só no logo "marola".
-- Ambas via `@fontsource`, servidas pelo próprio app.
+- **Bricolage Grotesque** 700/800, letter-spacing −0,02em: títulos e números (H1 32 px, título
+  do cartão 28 px, seções 17–18 px).
+- **Inter** 400–700: texto (corpo 14–15 px, secundário 12–13 px, rótulo 11 px em caixa alta com
+  letter-spacing 0,08em).
+- Via `@fontsource-variable`, servidas pelo próprio app.
 
-## Formas e layout
+## Forma e espaçamento
 
-- Cartões `rounded-3xl` (24 px) com sombra suave e difusa; destaques do carrossel com 32 px.
-- Pílulas para botões, etiquetas e notas.
-- Barra de navegação inferior flutuante (Praias, Mapa, Boletim) e botão fixo "Como chegar" na
-  página da praia.
-- Home: saudação ("Bom dia! 🌺 O mar está chamando"), praias em círculos tipo stories (anel na
-  cor da nota), perfil em controle segmentado, carrossel de destaques, mapa, lista com fotos e a
-  faixa de onda "Siga a maré" levando ao boletim.
-- Página da praia: fotos no topo com setas ‹ › e bolinhas, cartão sobreposto com nome e nota e
-  conteúdo em **abas** (Resumo, Mar e tempo, Água, Lotação, Estacionar, Sobre), que se trocam
-  tocando no nome ou deslizando para o lado (`Abas.tsx`).
-- Barra inferior com ícone + rótulo (Praias, Mapa, Boletim).
+- Margem lateral de 20 px; gaps de 8, 10, 12, 16, 20 e 24 px.
+- Raios: cartões 16 px, cartão de destaque 24 px, chips e selos em pílula, botões 14–16 px.
+- Alvos de toque ≥ 44 px; tab bar de 84 px (Hoje, Mapa, Reportar, Perfil).
+- Ícones de traço 24×24 com stroke 2, estilo Lucide (`src/components/ui/Tracos.tsx`).
+
+## Telas
+
+- **Hoje** (`/`): chips de perfil, cartão escuro "Melhor pra você agora" (foto, nota, resumo,
+  onda, swell, vento, água e lotação com a hora em que enche) e a lista "Outras praias".
+- **Praia** (`/praia/[slug]`): cabeçalho escuro com a nota grande, fotos, nota por perfil, grid
+  "Agora no mar" (ondas, swell, vento terral/maral, água, ar e UV, maré), gráfico de lotação por
+  hora, avisos da galera, motivos da nota, onde estacionar e sobre a praia. Botões fixos "Ir
+  agora" e "Reportar".
+- **Mapa** (`/mapa`): pino em pílula por praia (nota; o nome aparece ao aproximar ou no pino
+  selecionado) e painel inferior com a praia selecionada.
+- **Reportar** (`/reportar`): lotação, alertas do mar e estacionamento, com confirmação "Valeu
+  pela marola!".
+- **Perfil** (`/perfil`): aparência, boletim do dia, como a nota funciona e privacidade.

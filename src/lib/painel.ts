@@ -42,6 +42,8 @@ export interface DadosPraia {
   previsaoEm: string | null;
   agua: { status: StatusAgua; dataAmostra: string | null };
   lotacaoPraia: number;
+  /** Estimativa de lotação da praia hora a hora (7h–18h); a hora de referência inclui os avisos. */
+  lotacaoPorHora: { hora: number; valor: number }[];
   fonteLotacao: "estimativa" | "reportes" | "misto";
   lotacaoEstacionamento: number;
   estacionamento: NivelVaga;
@@ -59,6 +61,9 @@ export interface DadosDoDia {
   pesos: PesosMotor;
   periodosAtivos: PeriodoCalendario[];
 }
+
+/** Horas do gráfico de lotação. */
+const HORAS_PRAIA = Array.from({ length: 12 }, (_, i) => 7 + i);
 
 type LinhaPrevisao = { praia_id: string; horas: HoraPrevisao[]; buscado_em: string };
 type LinhaAgua = { praia_id: string; status: StatusAgua; data_amostra: string | null };
@@ -126,6 +131,12 @@ export async function carregarDadosDoDia(agora = new Date()): Promise<DadosDoDia
         reps.filter((r) => r.tipo === "lotacao_praia"),
         agora,
       );
+      const lotacaoPorHora = HORAS_PRAIA.map((hora) => {
+        if (hora === horaReferencia) return { hora, valor: lot.valor };
+        const hh = horas.find((x) => x.t === `${data}T${String(hora).padStart(2, "0")}:00`);
+        const clima = hh ? { chuvaProb: hh.chuvaProb, tempC: hh.tempC } : ctx.clima;
+        return { hora, valor: estimarLotacao({ ...ctx, clima, hora }) };
+      });
       const estac = combinarComReportes(
         lotacaoEstacionamento(lot.valor),
         reps.filter((r) => r.tipo === "vaga_estacionamento"),
@@ -140,6 +151,7 @@ export async function carregarDadosDoDia(agora = new Date()): Promise<DadosDoDia
         previsaoEm: prev?.buscado_em ?? null,
         agua: { status: agua?.status ?? "sem_dados", dataAmostra: agua?.data_amostra ?? null },
         lotacaoPraia: lot.valor,
+        lotacaoPorHora,
         fonteLotacao: lot.fonte,
         lotacaoEstacionamento: estac.valor,
         estacionamento: nivelVaga(estac.valor),

@@ -1,4 +1,4 @@
-import { notaParaEstrelas, textoEstrelas } from "@/lib/estrelas";
+import { fmtNota } from "@/lib/apresentacao";
 import { ROTULO_PERFIL_TEXTO } from "@/lib/textos";
 import type { PerfilUsuario } from "@/lib/motor";
 
@@ -19,7 +19,7 @@ export interface DadosBoletim {
   url: string;
 }
 
-const nota = (n: number) => textoEstrelas(notaParaEstrelas(n));
+const nota = (n: number) => fmtNota(n);
 
 /** Texto pronto para colar no WhatsApp (usa *negrito* do WhatsApp). */
 export function textoWhatsapp(b: DadosBoletim): string {
