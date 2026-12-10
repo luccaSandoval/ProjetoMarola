@@ -7,15 +7,20 @@ import { Traco } from "@/components/ui/Tracos";
 import { distanciaMetros } from "@/lib/geo";
 import {
   mensagemErroReporte,
-  OPCOES_ALERTA,
+  OPCOES_EXTRAS,
   OPCOES_LOTACAO,
-  OPCOES_VAGA,
+  OPCOES_MAR,
   type OpcaoReporte,
 } from "@/lib/reportes";
 import { clienteComSessao } from "@/lib/supabase/sessao";
 
 const IGNORAR_DISTANCIA = process.env.NEXT_PUBLIC_REPORTE_IGNORAR_DISTANCIA === "true";
-const PONTOS: Record<string, string> = { vazia: "•", ok: "••", lotada: "•••" };
+const PONTOS: Record<string, string> = {
+  vazia: "•",
+  tranquila: "••",
+  cheia: "•••",
+  lotada: "••••",
+};
 
 type Fase =
   | { tipo: "editando" }
@@ -88,14 +93,18 @@ function Opcao({
 export function FormularioReporte(p: Props) {
   const router = useRouter();
   const [lotacao, setLotacao] = useState<string | null>(null);
-  const [alertas, setAlertas] = useState<string[]>([]);
-  const [vaga, setVaga] = useState<string | null>(null);
+  const [mar, setMar] = useState<string | null>(null);
+  const [extras, setExtras] = useState<string[]>([]);
+  const opcoesExtras = OPCOES_EXTRAS.filter(
+    (o) => p.temEstacionamento || o.tipo !== "vaga_estacionamento",
+  );
   const [fase, setFase] = useState<Fase>({ tipo: "editando" });
 
   const escolhidas: OpcaoReporte[] = [
     ...OPCOES_LOTACAO.filter((o) => o.valor === lotacao),
-    ...OPCOES_ALERTA.filter((o) => alertas.includes(o.valor)),
-    ...OPCOES_VAGA.filter((o) => o.valor === vaga),
+    ...OPCOES_MAR.filter((o) => o.valor === mar),
+    // "Mexido"/"Bandeira vermelha" no mar e "Água-viva" nos extras não se repetem.
+    ...opcoesExtras.filter((o) => extras.includes(o.valor) && o.valor !== mar),
   ];
 
   async function enviar() {
@@ -142,7 +151,7 @@ export function FormularioReporte(p: Props) {
       <h2 className="sobretitulo mt-6 font-sans text-[13px] tracking-[0.06em] text-muted dark:text-slate-400">
         Lotação
       </h2>
-      <div className="mt-2.5 grid grid-cols-3 gap-2">
+      <div className="mt-2.5 grid grid-cols-4 gap-2">
         {OPCOES_LOTACAO.map((o) => (
           <Opcao
             key={o.valor}
@@ -162,18 +171,34 @@ export function FormularioReporte(p: Props) {
       </div>
 
       <h2 className="sobretitulo mt-6 font-sans text-[13px] tracking-[0.06em] text-muted dark:text-slate-400">
-        Mar e alertas
+        Mar
+      </h2>
+      <div className="mt-2.5 grid grid-cols-2 gap-2">
+        {OPCOES_MAR.map((o) => (
+          <Opcao
+            key={o.valor}
+            ativo={mar === o.valor}
+            onClick={() => setMar(mar === o.valor ? null : o.valor)}
+            className="h-[52px] rounded-[14px] text-sm"
+          >
+            {o.rotulo}
+          </Opcao>
+        ))}
+      </div>
+
+      <h2 className="sobretitulo mt-6 font-sans text-[13px] tracking-[0.06em] text-muted dark:text-slate-400">
+        Mais alguma coisa?
       </h2>
       <div className="mt-2.5 flex flex-wrap gap-2">
-        {OPCOES_ALERTA.map((o) => {
-          const ativo = alertas.includes(o.valor);
+        {opcoesExtras.map((o) => {
+          const ativo = extras.includes(o.valor);
           return (
             <button
               key={o.valor}
               type="button"
               aria-pressed={ativo}
               onClick={() =>
-                setAlertas(ativo ? alertas.filter((x) => x !== o.valor) : [...alertas, o.valor])
+                setExtras(ativo ? extras.filter((x) => x !== o.valor) : [...extras, o.valor])
               }
               className={`h-[38px] rounded-full border-2 px-3.5 text-[13px] ${
                 ativo
@@ -181,32 +206,12 @@ export function FormularioReporte(p: Props) {
                   : "border-borda bg-white font-semibold text-ink dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
               }`}
             >
-              {ativo ? "✓ " : `${o.emoji} `}
+              {ativo && "✓ "}
               {o.rotulo}
             </button>
           );
         })}
       </div>
-
-      {p.temEstacionamento && (
-        <>
-          <h2 className="sobretitulo mt-6 font-sans text-[13px] tracking-[0.06em] text-muted dark:text-slate-400">
-            Estacionamento
-          </h2>
-          <div className="mt-2.5 grid grid-cols-3 gap-2">
-            {OPCOES_VAGA.map((o) => (
-              <Opcao
-                key={o.valor}
-                ativo={vaga === o.valor}
-                onClick={() => setVaga(vaga === o.valor ? null : o.valor)}
-                className="h-[52px] rounded-[14px] text-sm"
-              >
-                {o.rotulo}
-              </Opcao>
-            ))}
-          </div>
-        </>
-      )}
 
       {fase.tipo === "erro" && (
         <p
@@ -264,8 +269,8 @@ export function FormularioReporte(p: Props) {
               type="button"
               onClick={() => {
                 setLotacao(null);
-                setAlertas([]);
-                setVaga(null);
+                setMar(null);
+                setExtras([]);
                 setFase({ tipo: "editando" });
               }}
               className="mt-2 h-11 text-sm font-semibold text-teal dark:text-foam"

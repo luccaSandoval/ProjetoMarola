@@ -3,6 +3,7 @@ import { mesclarPesos, type PesosMotor } from "@/config/motor";
 import { dataLocal, horaDoDia } from "@/lib/datas";
 import type { HoraPrevisao } from "@/lib/fontes/openMeteo";
 import {
+  aguaReportada,
   alertasConfirmados,
   combinarComReportes,
   dicaChegada,
@@ -49,6 +50,8 @@ export interface DadosPraia {
   estacionamento: NivelVaga;
   dicaChegada?: string;
   alertasReportados: AlertaReportado[];
+  /** Como banhistas descreveram a água agora (avisos confirmados). */
+  aguaReportada?: "limpa" | "turva";
   reportes: ReportePublico[];
   fotos: FotoPraia[];
 }
@@ -157,6 +160,7 @@ export async function carregarDadosDoDia(agora = new Date()): Promise<DadosDoDia
         estacionamento: nivelVaga(estac.valor),
         dicaChegada: praia.estrutura.estacionamento ? (dicaChegada(ctx) ?? undefined) : undefined,
         alertasReportados: alertas,
+        aguaReportada: aguaReportada(reps, agora),
         reportes: reps,
         fotos: ((fotos.data ?? []) as FotoPraia[]).filter((f) => f.praia_id === praia.id),
       };
@@ -175,6 +179,7 @@ export function entradaMotor(d: DadosPraia, perfil: PerfilUsuario, data: string)
     estacionamento: d.estacionamento,
     dicaChegada: d.dicaChegada,
     alertasReportados: d.alertasReportados,
+    aguaReportada: d.aguaReportada,
   };
 }
 

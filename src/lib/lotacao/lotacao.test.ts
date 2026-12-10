@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  aguaReportada,
   alertasConfirmados,
   combinarComReportes,
   dicaChegada,
@@ -140,5 +141,30 @@ describe("reportes", () => {
       { tipo: "lotacao_praia", valor: "lotada", peso: 2, criado_em: ha(5) },
     ];
     expect(alertasConfirmados(rs, agora)).toEqual(["bandeira_vermelha"]);
+  });
+
+  it("lotação em 4 níveis: tranquila e cheia têm valores próprios", () => {
+    const tranquila = combinarComReportes(
+      0.9,
+      [{ valor: "tranquila", peso: 1, criado_em: ha(1) }],
+      agora,
+    );
+    const cheia = combinarComReportes(0.1, [{ valor: "cheia", peso: 1, criado_em: ha(1) }], agora);
+    expect(tranquila.valor).toBeLessThan(0.4);
+    expect(cheia.valor).toBeGreaterThan(0.6);
+  });
+
+  it("água limpa/turva: vale o lado mais pesado, com peso mínimo", () => {
+    const extra = (valor: string, peso: number, min = 5) => ({
+      tipo: "extra",
+      valor,
+      peso,
+      criado_em: ha(min),
+    });
+    expect(aguaReportada([extra("agua_limpa", 1)], agora)).toBe("limpa");
+    expect(aguaReportada([extra("agua_limpa", 0.5)], agora)).toBeUndefined();
+    expect(aguaReportada([extra("agua_limpa", 1), extra("agua_turva", 1.5)], agora)).toBe("turva");
+    expect(aguaReportada([extra("agua_limpa", 1), extra("agua_turva", 1)], agora)).toBeUndefined();
+    expect(aguaReportada([extra("agua_turva", 2, 130)], agora)).toBeUndefined();
   });
 });
