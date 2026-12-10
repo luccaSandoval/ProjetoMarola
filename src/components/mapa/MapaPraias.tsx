@@ -20,19 +20,20 @@ const ZOOM_NOMES = 13;
 
 function Enquadrar({ praias }: { praias: MarcadorPraia[] }) {
   const map = useMap();
+  // Reenquadra quando muda o conjunto de praias (busca e filtros), não a cada render.
+  const chave = praias.map((p) => p.slug).join(",");
   useEffect(() => {
     if (praias.length === 0) return;
-    // Folga embaixo para o painel da praia e no alto para os filtros.
+    // Folga embaixo para o painel da praia e no alto para a busca e os filtros.
     map.whenReady(() => {
       map.invalidateSize();
       map.fitBounds(
         praias.map((p) => [p.lat, p.lng] as [number, number]),
-        { paddingTopLeft: [24, 70], paddingBottomRight: [24, 290], maxZoom: 13 },
+        { paddingTopLeft: [24, 150], paddingBottomRight: [24, 290], maxZoom: 13 },
       );
     });
-    // Só no primeiro carregamento.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map]);
+  }, [map, chave]);
   const aplicar = () => {
     map.getContainer().classList.toggle("mostrar-nomes", map.getZoom() >= ZOOM_NOMES);
   };

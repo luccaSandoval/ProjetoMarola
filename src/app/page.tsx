@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { MarcaFavorita } from "@/components/aparelho/BotaoFavorito";
+import { BotaoLocal } from "@/components/aparelho/BotaoLocal";
+import { Distancia } from "@/components/aparelho/Distancia";
 import { ImagemSegura } from "@/components/fotos/ImagemSegura";
 import { BotaoTema } from "@/components/tema/BotaoTema";
 import { Logo } from "@/components/ui/Carinha";
@@ -8,7 +11,6 @@ import { Nota } from "@/components/ui/Nota";
 import { Rodape } from "@/components/ui/Rodape";
 import { COR_PONTO_LOTACAO, SeloLotacao } from "@/components/ui/Selos";
 import { lerPerfil, SeletorPerfil } from "@/components/ui/SeletorPerfil";
-import { Traco } from "@/components/ui/Tracos";
 import { ROTULO_LOTACAO } from "@/lib/apresentacao";
 import { fmtNum } from "@/lib/clima";
 import { primeiraMaiuscula } from "@/lib/datas";
@@ -58,10 +60,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         <header className="flex h-11 items-center justify-between gap-3">
           <Logo tamanho={26} />
           <span className="flex items-center gap-2">
-            <span className="inline-flex h-11 items-center gap-1.5 rounded-full border border-borda bg-white px-3.5 text-[13px] font-semibold dark:border-slate-700 dark:bg-slate-900">
-              <Traco nome="local" tamanho={16} />
-              Ubatuba
-            </span>
+            <BotaoLocal />
             <BotaoTema />
           </span>
         </header>
@@ -112,6 +111,12 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               </div>
               <p className="mt-1.5 text-sm leading-5 text-[#c9d6db]">
                 {melhor.resultado.resumo} {ROTULOS.regiao[melhor.item.praia.regiao]} de Ubatuba.
+                <Distancia
+                  lat={melhor.item.praia.lat}
+                  lng={melhor.item.praia.lng}
+                  antes=" "
+                  depois=" de carro."
+                />
               </p>
               <div className="mt-4 grid grid-cols-4 gap-2">
                 <Metrica rotulo="Onda (m)" valor={fmtNum(m.ondaM, 1)} />
@@ -181,9 +186,11 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[15px] leading-5 font-semibold">
                       {item.praia.nome}
+                      <MarcaFavorita slug={item.praia.slug} />
                     </span>
                     <span className="block truncate text-xs leading-[18px] text-muted dark:text-slate-400">
                       Onda {fmtNum(a.ondaM, 1, " m")} · Água {fmtNum(a.aguaC, 0, " °C")}
+                      <Distancia lat={item.praia.lat} lng={item.praia.lng} antes=" · " soKm />
                     </span>
                     <span className="mt-1 flex flex-wrap items-center gap-1.5">
                       <SeloLotacao nivel={a.lotacao} />

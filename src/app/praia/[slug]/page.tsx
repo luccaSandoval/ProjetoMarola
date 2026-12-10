@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Destaque } from "@/components/anuncios/Destaque";
+import { BotaoFavorito } from "@/components/aparelho/BotaoFavorito";
+import { BotaoIr } from "@/components/aparelho/BotaoIr";
+import { Distancia } from "@/components/aparelho/Distancia";
 import { OndeEstacionar } from "@/components/estacionamento/OndeEstacionar";
 import { Galeria } from "@/components/fotos/Galeria";
 import { MeusAvisos, RegistrarVisualizacoes } from "@/components/reportes/Visualizacoes";
@@ -17,7 +20,7 @@ import { anunciosDaPraia } from "@/lib/anunciantes/da-praia";
 import { descreverUV, fmtNota } from "@/lib/apresentacao";
 import { descreverTempo, fmtNum } from "@/lib/clima";
 import { horaDoDia, horaLocal } from "@/lib/datas";
-import { type Estacionamento, linksComoChegar } from "@/lib/estacionamento";
+import { type Estacionamento } from "@/lib/estacionamento";
 import { extremosMare, tendenciaMare } from "@/lib/fontes/mare";
 import { avaliarPraia } from "@/lib/motor";
 import { carregarDadosDoDia, entradaMotor, rankingDoDia } from "@/lib/painel";
@@ -117,7 +120,6 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
   const tendencia = tendenciaMare(d.horas, agoraIso);
   const proxima = mares[0];
   const max = Math.max(...d.lotacaoPorHora.map((h) => h.valor), 0.01);
-  const ir = linksComoChegar(praia.lat, praia.lng);
 
   return (
     <>
@@ -131,10 +133,14 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
               <Traco nome="voltar" tamanho={22} espessura={2.2} />
               Hoje
             </Link>
-            <BotaoTema className="!bg-white/10 !text-sand !shadow-none" />
+            <span className="flex items-center gap-2">
+              <BotaoFavorito slug={praia.slug} nome={praia.nome} />
+              <BotaoTema className="!h-11 !w-11 !bg-white/10 !text-sand !shadow-none" />
+            </span>
           </div>
           <p className="mt-3 text-[13px] leading-[18px] text-[#9fb3bb]">
             {ROTULOS.regiao[praia.regiao]} de Ubatuba · {ROTULOS.abrigo[praia.abrigo].toLowerCase()}
+            <Distancia lat={praia.lat} lng={praia.lng} antes=" · " />
           </p>
           <h1 className="mt-0.5 text-[34px] leading-10">{praia.nome}</h1>
           <div className="mt-3 flex items-center justify-between gap-3">
@@ -385,15 +391,7 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
         style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
       >
         <div className="mx-auto flex max-w-xl gap-2.5">
-          <a
-            href={ir.googleMaps}
-            target="_blank"
-            rel="noreferrer"
-            className="botao min-h-[52px] flex-1"
-          >
-            <Traco nome="ir" tamanho={18} />
-            Ir agora
-          </a>
+          <BotaoIr lat={praia.lat} lng={praia.lng} className="botao min-h-[52px] flex-1" />
           <Link
             href={`/reportar?praia=${praia.slug}&perfil=${perfil}`}
             className="botao-sec min-h-[52px]"

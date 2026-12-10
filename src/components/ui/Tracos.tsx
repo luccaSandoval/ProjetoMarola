@@ -15,9 +15,22 @@ export type NomeTraco =
   | "agua"
   | "mare"
   | "carro"
-  | "info";
+  | "info"
+  | "coracao"
+  | "busca"
+  | "fechar";
 
 const DESENHOS: Record<NomeTraco, ReactNode> = {
+  coracao: (
+    <path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z" />
+  ),
+  busca: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </>
+  ),
+  fechar: <path d="M18 6 6 18M6 6l12 12" />,
   sol: (
     <>
       <circle cx="12" cy="12" r="4" />
@@ -94,17 +107,19 @@ export function Traco({
   nome,
   tamanho = 24,
   espessura = 2,
+  preenchido = false,
 }: {
   nome: NomeTraco;
   tamanho?: number;
   espessura?: number;
+  preenchido?: boolean;
 }) {
   return (
     <svg
       width={tamanho}
       height={tamanho}
       viewBox="0 0 24 24"
-      fill="none"
+      fill={preenchido ? "currentColor" : "none"}
       stroke="currentColor"
       strokeWidth={espessura}
       strokeLinecap="round"

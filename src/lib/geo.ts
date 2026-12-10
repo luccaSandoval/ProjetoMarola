@@ -28,3 +28,24 @@ export function pontoCardeal(graus: number): PontoCardeal {
   const i = Math.round((((graus % 360) + 360) % 360) / 45) % 8;
   return PONTOS[i];
 }
+
+/**
+ * Estimativa de carro a partir da distância em linha reta. Em Ubatuba a estrada (Rio–Santos)
+ * contorna morros e enseadas, então a distância real fica ~40% maior; média de ~40 km/h.
+ * É uma conta local, sem serviço de rotas: serve para comparar praias, não como GPS.
+ */
+export const FATOR_ESTRADA = 1.4;
+export const VELOCIDADE_MEDIA_KMH = 40;
+
+export function estimarCarro(
+  origem: { lat: number; lng: number },
+  destino: { lat: number; lng: number },
+): { km: number; minutos: number } {
+  const km = (distanciaMetros(origem, destino) / 1000) * FATOR_ESTRADA;
+  return { km, minutos: Math.max(1, Math.round((km / VELOCIDADE_MEDIA_KMH) * 60)) };
+}
+
+/** "14 km · 18 min" (no mínimo "1 km"). */
+export function fmtCarro({ km, minutos }: { km: number; minutos: number }): string {
+  return `${Math.max(1, Math.round(km))} km · ${minutos} min`;
+}
