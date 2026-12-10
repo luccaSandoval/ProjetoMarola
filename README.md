@@ -146,6 +146,14 @@ Regras transparentes em [`src/lib/motor`](src/lib/motor/index.ts). Os pesos fica
 - Em desenvolvimento, `NEXT_PUBLIC_REPORTE_IGNORAR_DISTANCIA=true` libera reportar de longe, e
   `npm run dev:previsao-exemplo` grava uma previsão de exemplo se a API estiver fora.
 
+### Preferências no aparelho
+
+Distância e tempo de carro, praias favoritas e o app de rota ficam **só no navegador**
+(localStorage, ver `src/lib/preferencias.ts` e `src/lib/aparelho.ts`). A localização é pedida só
+quando a pessoa toca em "Ver distâncias" ou "Até 20 min", é arredondada para ~1 km, vale 6 horas
+e **nunca é enviada ao servidor**. O tempo de carro é uma estimativa local (linha reta × 1,4 a
+40 km/h), sem serviço de rotas.
+
 ## Variáveis de ambiente
 
 Todas estão documentadas em [`.env.example`](.env.example). O arquivo `.env.local` **nunca** vai
@@ -227,15 +235,15 @@ No GitHub: _Settings → Rules → Rulesets → New branch ruleset_, alvo `main`
 
 ## Telas
 
-| Rota            | O que é                                                                                                              |
-| --------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `/`             | Hoje: perfil (surf/família/sossego), cartão "Melhor pra você agora" e lista "Outras praias"                          |
-| `/praia/[slug]` | Nota grande, fotos, "Agora no mar", lotação por hora, avisos, motivos da nota, onde estacionar, destaque patrocinado |
-| `/mapa`         | Pinos com a nota de cada praia e painel com a praia selecionada                                                      |
-| `/reportar`     | Aviso de lotação, mar e estacionamento (só para quem está na praia)                                                  |
-| `/perfil`       | Aparência (claro/escuro), boletim do dia, como a nota funciona e privacidade                                         |
-| `/boletim`      | Boletim do dia em formato de cartão (print para Instagram) + texto pronto para WhatsApp                              |
-| `/admin`        | Praias, estacionamentos, anunciantes, calendário, pesos do motor, dados públicos e correção manual de balneabilidade |
+| Rota            | O que é                                                                                                                  |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `/`             | Hoje: perfil, cartão "Melhor pra você agora", lista "Outras praias" e distância/tempo de carro (opcional)                |
+| `/praia/[slug]` | Favoritar, nota, fotos, "Agora no mar", lotação por hora, avisos, motivos da nota, onde estacionar, destaque patrocinado |
+| `/mapa`         | Busca, filtros "Vazias agora" e "Até 20 min", pinos com a nota e painel com a praia selecionada                          |
+| `/reportar`     | Aviso de lotação, mar e estacionamento (só para quem está na praia)                                                      |
+| `/perfil`       | Favoritas, localização, app de rota (Google Maps/Waze/Apple Maps), aparência, boletim e privacidade                      |
+| `/boletim`      | Boletim do dia em formato de cartão (print para Instagram) + texto pronto para WhatsApp                                  |
+| `/admin`        | Praias, estacionamentos, anunciantes, calendário, pesos do motor, dados públicos e correção manual de balneabilidade     |
 
 A nota aparece de **0 a 10** num quadradinho colorido pela faixa. O visual segue o handoff de design
 descrito em [`docs/identidade-visual.md`](docs/identidade-visual.md).
