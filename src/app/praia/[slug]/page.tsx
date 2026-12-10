@@ -221,7 +221,11 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
               icone="agua"
               rotulo="Água"
               valor={fmtNum(a.aguaC, 0, " °C")}
-              detalhe={AGUA[d.agua.status]}
+              detalhe={
+                d.aguaReportada
+                  ? `${d.aguaReportada} (avisos) · ${AGUA[d.agua.status]}`
+                  : AGUA[d.agua.status]
+              }
               alerta={d.agua.status === "impropria"}
             />
             <Medida

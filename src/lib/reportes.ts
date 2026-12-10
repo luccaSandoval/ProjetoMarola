@@ -1,7 +1,7 @@
 /** Textos e opções dos reportes de 1 toque (compartilhado entre servidor e cliente). */
 
 export type TipoReporte =
-  "lotacao_praia" | "vaga_estacionamento" | "preco_estacionamento" | "alerta";
+  "lotacao_praia" | "vaga_estacionamento" | "preco_estacionamento" | "alerta" | "mar" | "extra";
 
 export interface OpcaoReporte {
   tipo: TipoReporte;
@@ -10,16 +10,42 @@ export interface OpcaoReporte {
   emoji: string;
 }
 
+/** Lotação em 4 níveis (Reportar v2). "ok" fica só para descrever avisos antigos. */
 export const OPCOES_LOTACAO: OpcaoReporte[] = [
   { tipo: "lotacao_praia", valor: "vazia", rotulo: "Vazia", emoji: "🏝️" },
-  { tipo: "lotacao_praia", valor: "ok", rotulo: "Moderada", emoji: "🙂" },
+  { tipo: "lotacao_praia", valor: "tranquila", rotulo: "Tranquila", emoji: "🙂" },
+  { tipo: "lotacao_praia", valor: "cheia", rotulo: "Cheia", emoji: "👥" },
   { tipo: "lotacao_praia", valor: "lotada", rotulo: "Lotada", emoji: "🥵" },
+];
+
+const LOTACAO_ANTIGA: OpcaoReporte[] = [
+  { tipo: "lotacao_praia", valor: "ok", rotulo: "Moderada", emoji: "🙂" },
 ];
 
 export const OPCOES_ALERTA: OpcaoReporte[] = [
   { tipo: "alerta", valor: "bandeira_vermelha", rotulo: "Bandeira vermelha", emoji: "🚩" },
   { tipo: "alerta", valor: "agua_viva", rotulo: "Água-viva", emoji: "🪼" },
-  { tipo: "alerta", valor: "mar_agitado", rotulo: "Mar agitado", emoji: "🌊" },
+  { tipo: "alerta", valor: "mar_agitado", rotulo: "Mar mexido", emoji: "🌊" },
+];
+
+const alerta = (valor: string) => OPCOES_ALERTA.find((o) => o.valor === valor)!;
+
+/** Estado do mar (seleção única). Mexido e bandeira vermelha são alertas que pesam na nota. */
+export const OPCOES_MAR: OpcaoReporte[] = [
+  { tipo: "mar", valor: "flat", rotulo: "Liso / flat", emoji: "🪞" },
+  { tipo: "mar", valor: "ondas_boas", rotulo: "Ondas boas", emoji: "🏄" },
+  alerta("mar_agitado"),
+  alerta("bandeira_vermelha"),
+];
+
+/** "Mais alguma coisa?" (múltipla escolha). */
+export const OPCOES_EXTRAS: OpcaoReporte[] = [
+  { tipo: "extra", valor: "agua_limpa", rotulo: "Água limpa", emoji: "💎" },
+  { tipo: "extra", valor: "agua_turva", rotulo: "Água turva", emoji: "🟤" },
+  alerta("agua_viva"),
+  { tipo: "vaga_estacionamento", valor: "lotado", rotulo: "Estacionamento cheio", emoji: "🚗" },
+  { tipo: "extra", valor: "ambulantes", rotulo: "Ambulantes", emoji: "🌽" },
+  { tipo: "extra", valor: "muito_vento", rotulo: "Muito vento", emoji: "💨" },
 ];
 
 export const OPCOES_VAGA: OpcaoReporte[] = [
@@ -28,7 +54,14 @@ export const OPCOES_VAGA: OpcaoReporte[] = [
   { tipo: "vaga_estacionamento", valor: "lotado", rotulo: "Lotado", emoji: "🔴" },
 ];
 
-const TODAS = [...OPCOES_LOTACAO, ...OPCOES_ALERTA, ...OPCOES_VAGA];
+const TODAS = [
+  ...OPCOES_LOTACAO,
+  ...LOTACAO_ANTIGA,
+  ...OPCOES_ALERTA,
+  ...OPCOES_MAR,
+  ...OPCOES_EXTRAS.filter((o) => o.tipo !== "vaga_estacionamento"),
+  ...OPCOES_VAGA,
+];
 
 export function descreverReporte(tipo: string, valor: string, preco?: number | null): string {
   if (tipo === "preco_estacionamento") {

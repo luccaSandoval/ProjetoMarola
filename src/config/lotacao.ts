@@ -42,7 +42,9 @@ export const CONFIG_LOTACAO = {
     /** Valor numérico de cada resposta. */
     valores: {
       vazia: 0.15,
+      tranquila: 0.3,
       ok: 0.5,
+      cheia: 0.7,
       lotada: 0.9,
       tem_vaga: 0.2,
       pouca_vaga: 0.65,

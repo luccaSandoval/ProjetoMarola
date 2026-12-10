@@ -155,3 +155,28 @@ export function alertasConfirmados(
   }
   return [...pesos.entries()].filter(([, p]) => p >= cfg.reportes.pesoMinimoAlerta).map(([v]) => v);
 }
+
+/**
+ * Como banhistas descreveram a água (avisos "água limpa" / "água turva" ainda válidos).
+ * Vale o lado com mais peso, desde que passe do peso mínimo de alerta; empate não conta.
+ */
+export function aguaReportada(
+  reportes: (ReporteAtivo & { tipo: string })[],
+  agora: Date = new Date(),
+  cfg = CONFIG_LOTACAO,
+): "limpa" | "turva" | undefined {
+  const validadeMs = cfg.reportes.validadeMin * 60_000;
+  let limpa = 0;
+  let turva = 0;
+  for (const r of reportes) {
+    if (r.tipo !== "extra") continue;
+    const idade = agora.getTime() - new Date(r.criado_em).getTime();
+    if (idade < 0 || idade > validadeMs) continue;
+    if (r.valor === "agua_limpa") limpa += r.peso;
+    if (r.valor === "agua_turva") turva += r.peso;
+  }
+  const min = cfg.reportes.pesoMinimoAlerta;
+  if (limpa > turva && limpa >= min) return "limpa";
+  if (turva > limpa && turva >= min) return "turva";
+  return undefined;
+}
