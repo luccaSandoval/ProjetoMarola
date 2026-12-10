@@ -16,6 +16,12 @@ describe("fotos", () => {
     );
   });
 
+  it("arredonda para larguras padrão do Commons", () => {
+    expect(miniatura(`${BASE}/b/b1/Praia_Y.jpg`, 200)).toContain("/250px-Praia_Y.jpg");
+    expect(miniatura(`${BASE}/b/b1/Praia_Y.jpg`, 800)).toContain("/960px-Praia_Y.jpg");
+    expect(miniatura(`${BASE}/b/b1/Praia_Y.jpg`, 5000)).toContain("/1920px-Praia_Y.jpg");
+  });
+
   it("não mexe em outras URLs", () => {
     expect(miniatura("https://exemplo.com/foto.jpg", 500)).toBe("https://exemplo.com/foto.jpg");
   });
