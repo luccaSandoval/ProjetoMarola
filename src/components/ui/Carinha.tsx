@@ -86,7 +86,7 @@ export function LogoSol({ tamanho = 40, titulo }: { tamanho?: number; titulo?: s
 export function Logo({ tamanho = 34 }: { tamanho?: number }) {
   return (
     <span className="inline-flex items-center gap-1.5 text-ink dark:text-slate-100">
-      <LogoSol tamanho={Math.round(tamanho * 1.2)} titulo="Marola" />
+      <LogoSol tamanho={Math.round(tamanho * 1.77)} titulo="Marola" />
       <span className="titulo text-2xl leading-none">marola</span>
     </span>
   );
