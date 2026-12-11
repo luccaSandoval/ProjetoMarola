@@ -242,7 +242,7 @@ No GitHub: _Settings → Rules → Rulesets → New branch ruleset_, alvo `main`
 | --------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `/`             | Hoje: perfil, cartão "Melhor pra você agora", lista "Outras praias" e distância/tempo de carro (opcional)                |
 | `/praia/[slug]` | Favoritar, nota, fotos, "Agora no mar", lotação por hora, avisos, motivos da nota, onde estacionar, destaque patrocinado |
-| `/mapa`         | Busca, filtros "Vazias agora" e "Até 20 min", pinos com a nota e painel com a praia selecionada                          |
+| `/mapa`         | Busca, filtros "Vazias agora" e "Até 20 min", pinos com a nota e estacionamentos (vagas + aviso de 1 toque)              |
 | `/reportar`     | Aviso de lotação, mar e estacionamento (só para quem está na praia)                                                      |
 | `/perfil`       | Favoritas, localização, app de rota (Google Maps/Waze/Apple Maps), aparência, boletim e privacidade                      |
 | `/boletim`      | Boletim do dia em formato de cartão (print para Instagram) + texto pronto para WhatsApp                                  |

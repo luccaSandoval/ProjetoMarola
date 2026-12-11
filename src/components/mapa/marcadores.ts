@@ -42,12 +42,12 @@ const GUARDA_SOL = `
 
 const COR_VAGA = { tem_vaga: "#7fd4c9", pouca_vaga: "#f2b544", lotado: "#e58a73" } as const;
 
-/** Marcador de estacionamento: alfinete com "P", na cor da situação das vagas. */
-export function iconeEstacionamento(nivel: keyof typeof COR_VAGA, numero: number) {
+/** Marcador de estacionamento: alfinete com "P" (ou "P1", "P2"…), na cor da situação das vagas. */
+export function iconeEstacionamento(nivel: keyof typeof COR_VAGA, numero?: number, ativo = false) {
   const p = `<text x="22" y="25.5" text-anchor="middle" font-family="Inter, sans-serif"
-    font-weight="800" font-size="15" fill="#12343b">P${numero}</text>`;
+    font-weight="800" font-size="15" fill="#12343b">P${numero ?? ""}</text>`;
   return L.divIcon({
-    className: "marcador-marola",
+    className: `marcador-marola${ativo ? " marcador-ativo" : ""}`,
     html: ALFINETE(COR_VAGA[nivel], "", p),
     iconSize: [34, 42],
     iconAnchor: [17, 40],

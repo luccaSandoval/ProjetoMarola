@@ -7,6 +7,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Adicionado
 
+- Estacionamentos no mapa: pinos "P" coloridos pela situação das vagas (estimativa ou avisos recentes) e aviso de 1 toque (Tem vaga, Pouca vaga, Lotado) para quem está no local. O Codespace importa os estacionamentos do OpenStreetMap no primeiro início.
 - Clima de agora em Ubatuba na Home (temperatura, tempo, máxima e mínima, chance de chuva e UV).
 - Atualização automática da previsão quando ela fica velha, sem precisar deixar o agendador rodando.
 - Tendência das ondas na página da praia ("subindo até 13h", "caindo até 16h" ou "estável hoje") e mapa com mar azul-claro e terra cor de areia, como no design.
