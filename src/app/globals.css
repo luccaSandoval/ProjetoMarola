@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+/* Modo escuro pelo atributo data-tema no <html> (botão de tema; sem escolha, segue o sistema). */
+@custom-variant dark (&:where([data-tema="escuro"], [data-tema="escuro"] *));
+
+/*
+ * Identidade visual do Marola, v4 (handoff de design): areia clara, azul-petróleo ("ink") para
+ * texto e destaques, verde-mar ("teal") como marca, "foam" sobre fundos escuros.
+ * Títulos e números em Bricolage Grotesque; texto em Inter. Logo: o sol sorridente.
+ * Detalhes em docs/identidade-visual.md.
+ *
+ * Redefinimos as escalas do Tailwind (slate, cyan, emerald, amber, rose) para a paleta da marca,
+ * assim todas as telas (inclusive o admin) herdam a identidade sem reescrever classes.
+ */
+@theme {
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-titulo:
+    "Bricolage Grotesque Variable", "Bricolage Grotesque", "Inter Variable", system-ui, sans-serif;
+
+  /* Marca (tokens do handoff) */
+  --color-sand: #f6f3ec;
+  --color-sand-dark: #ede6d8;
+  --color-ink: #0e2a38;
+  --color-muted: #5a6b73;
+  --color-borda: #e2ddd2;
+  --color-teal: #0f766e;
+  --color-teal-escuro: #0b5a52;
+  --color-teal-soft: #cfe9e4;
+  --color-foam: #7fd4c9;
+  --color-sea: #bfe0e4;
+
+  /* Nomes antigos, apontando para a paleta nova (usados em telas antigas e no admin). */
+  --color-papel: #ffffff;
+  --color-tinta: #0e2a38;
+  --color-oceano: #0f766e;
+  --color-oceano-claro: #ddf1ec;
+  --color-ceu: #ede6d8;
+  --color-areia: #ede6d8;
+  --color-menta: #ddf1ec;
+  --color-sol: #fbebc8;
+  --color-coral: #f9d9d0;
+
+  /* Neutros (areia → azul-petróleo) */
+  --color-slate-50: #fbf9f4;
+  --color-slate-100: #f6f3ec;
+  --color-slate-200: #ede6d8;
+  --color-slate-300: #e2ddd2;
+  --color-slate-400: #8a979d;
+  --color-slate-500: #5a6b73;
+  --color-slate-600: #46565e;
+  --color-slate-700: #2c4350;
+  --color-slate-800: #1d3a48;
+  --color-slate-900: #13303f;
+  --color-slate-950: #0b1f29;
+
+  /* "cyan" = teal (ação, links) */
+  --color-cyan-50: #eef8f6;
+  --color-cyan-100: #ddf1ec;
+  --color-cyan-200: #cfe9e4;
+  --color-cyan-300: #7fd4c9;
+  --color-cyan-400: #4fb3a8;
+  --color-cyan-500: #1f8f85;
+  --color-cyan-600: #0f766e;
+  --color-cyan-700: #0f766e;
+  --color-cyan-800: #0b5a52;
+  --color-cyan-900: #0e2a38;
+  --color-cyan-950: #0b1f29;
+
+  /* "emerald" = tranquila (bom) */
+  --color-emerald-50: #eef8f5;
+  --color-emerald-100: #ddf1ec;
+  --color-emerald-600: #0f766e;
+  --color-emerald-900: #0b5a52;
+
+  /* "amber" = moderada (atenção) */
+  --color-amber-50: #fdf6e6;
+  --color-amber-100: #fbebc8;
+  --color-amber-500: #f2b544;
+  --color-amber-700: #c98a12;
+  --color-amber-900: #7a4d00;
+  --color-amber-950: #2e2205;
+
+  /* "rose" = cheia / alerta */
+  --color-rose-100: #f9d9d0;
+  --color-rose-200: #f3c1b3;
+  --color-rose-600: #c2462a;
+  --color-rose-800: #9a2e17;
+  --color-rose-900: #5e1a0d;
+}
+
+:root {
+  --fundo: #f6f3ec;
+  --superficie: #ffffff;
+  --texto: #0e2a38;
+  --linha: #e2ddd2;
+  --sombra-suave: 0 4px 16px rgba(14, 42, 56, 0.1);
+  color-scheme: light;
+}
+
+:root[data-tema="escuro"] {
+  --fundo: #0b1f29;
+  --superficie: #13303f;
+  --texto: #eef2f1;
+  --linha: #24404d;
+  --sombra-suave: 0 6px 20px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+.titulo {
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Superfície com borda fina. */
+@utility rabisco {
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+}
+
+@utility sombra-suave {
+  box-shadow: var(--sombra-suave);
+}
+
+/* Barra de rolagem escondida nos carrosséis horizontais. */
+@utility sem-barra {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .cartao {
+    @apply rounded-2xl bg-white dark:bg-slate-900;
+  }
+  .cartao-link {
+    @apply block rounded-2xl bg-white transition dark:bg-slate-900;
+  }
+  .cartao-link:hover {
+    @apply bg-slate-50 dark:bg-slate-800;
+  }
+  /* Chip/pílula com borda (perfis, filtros). Selecionado: fundo ink. */
+  .chip {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-borda bg-white px-3.5 text-[13px] font-semibold text-ink dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100;
+  }
+  .chip[aria-current="page"],
+  .chip[aria-pressed="true"] {
+    @apply border-ink bg-ink text-white dark:border-foam dark:bg-foam dark:text-ink;
+  }
+  .campo {
+    @apply rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100;
+  }
+  .campo:focus {
+    @apply border-oceano outline-none;
+  }
+  /* Botão primário: ink, cantos de 16px, alvo de toque ≥ 48px. */
+  .botao {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-ink px-5 text-center text-[15px] font-bold text-white hover:bg-slate-800 disabled:opacity-60 dark:bg-foam dark:text-ink dark:hover:bg-cyan-200;
+  }
+  .botao-sec {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[#d6d0c3] bg-white px-5 text-center text-[15px] font-semibold text-ink hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100;
+  }
+  .rotulo {
+    @apply flex flex-col gap-1 text-sm;
+  }
+  .grupo {
+    @apply grid gap-4 rounded-2xl bg-white p-5 sm:grid-cols-2 dark:bg-slate-900;
+  }
+  .grupo > legend {
+    @apply float-left mb-1 w-full text-base font-extrabold;
+  }
+  .tabela {
+    @apply w-full text-left text-sm;
+  }
+  .tabela th {
+    @apply border-b border-slate-300 py-2 pr-4 font-bold text-slate-500 dark:border-slate-700;
+  }
+  .tabela td {
+    @apply border-b border-slate-100 py-2 pr-4 dark:border-slate-800;
+  }
+  .selo-ok {
+    @apply rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-900;
+  }
+  .selo-alerta {
+    @apply rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900;
+  }
+  .titulo-secao {
+    @apply text-lg leading-tight font-bold;
+    font-family: var(--font-titulo);
+  }
+  /* Rótulo pequeno em caixa alta (ex.: "MELHOR PRA VOCÊ AGORA"). */
+  .sobretitulo {
+    @apply text-[11px] leading-4 font-bold tracking-[0.08em] uppercase;
+  }
+}
+
+/* Marcadores do mapa (SVG ou pílulas em HTML): sem o fundo/borda padrão do Leaflet. */
+.marcador-marola {
+  background: none;
+  border: 0;
+}
+.marcador-marola svg {
+  display: block;
+  transition: transform 0.15s ease;
+  transform-origin: 50% 100%;
+}
+.marcador-marola:hover svg {
+  transform: scale(1.12);
+}
+
+/* Pino de praia em pílula: bolinha com a nota + nome. */
+.pino-praia {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-15px, -50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 3px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0e2a38;
+  font: 600 12px/1 var(--font-sans);
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(14, 42, 56, 0.18);
+  cursor: pointer;
+}
+.pino-praia .pino-nota {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  font: 800 11px/1 var(--font-titulo);
+}
+.pino-praia .pino-nome,
+.pino-praia .pino-cheia {
+  display: none;
+}
+.mostrar-nomes .pino-praia .pino-nome,
+.mostrar-nomes .pino-praia .pino-cheia,
+.pino-praia.ativo .pino-nome,
+.pino-praia.ativo .pino-cheia {
+  display: inline;
+}
+.pino-praia:not(.ativo):not(.mostrar-nomes *) {
+  padding: 3px;
+}
+.pino-praia .pino-cheia {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #f9d9d0;
+  color: #9a2e17;
+  font-size: 10px;
+  font-weight: 700;
+}
+.pino-praia.ativo {
+  padding: 5px 14px 5px 5px;
+  background: #0e2a38;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(14, 42, 56, 0.35);
+  z-index: 1;
+}
+.pino-praia.ativo .pino-nota {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+  background: #7fd4c9 !important;
+  color: #0e2a38 !important;
+}
