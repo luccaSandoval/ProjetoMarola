@@ -7,6 +7,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Adicionado
 
+- Pôr do sol na Home: horário do pôr do sol, como deve estar o céu e as praias de onde o sol se põe no mar (pela direção de cada praia), com a hora de sair calculada no aparelho.
 - Previsão de amanhã e do fim de semana na Home: escolha do dia (Hoje, Amanhã, Sáb, Dom) com o ranking, o clima previsto e a lotação estimada daquele dia. A previsão do Open-Meteo passa a cobrir 7 dias.
 - Estacionamentos no mapa: pinos "P" coloridos pela situação das vagas (estimativa ou avisos recentes) e aviso de 1 toque (Tem vaga, Pouca vaga, Lotado) para quem está no local. O Codespace importa os estacionamentos do OpenStreetMap no primeiro início.
 - Clima de agora em Ubatuba na Home (temperatura, tempo, máxima e mínima, chance de chuva e UV).

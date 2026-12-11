@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MarcaFavorita } from "@/components/aparelho/BotaoFavorito";
 import { BotaoLocal } from "@/components/aparelho/BotaoLocal";
+import { HoraDeSair } from "@/components/aparelho/HoraDeSair";
 import { Distancia } from "@/components/aparelho/Distancia";
 import { ImagemSegura } from "@/components/fotos/ImagemSegura";
 import { BotaoTema } from "@/components/tema/BotaoTema";
@@ -17,6 +18,7 @@ import { horaLocal, primeiraMaiuscula } from "@/lib/datas";
 import { credito, miniatura } from "@/lib/fotos";
 import { carregarDadosDoDia, dadosParaDia, diasComPrevisao, rankingDoDia } from "@/lib/painel";
 import { diasParaEscolher, quandoPorExtenso } from "@/lib/dias";
+import { ceuNoPorDoSol, fmtHora, porDoSol, praiasPorDoSol, ROTULO_VISTA } from "@/lib/por-do-sol";
 import { ROTULOS } from "@/lib/tipos";
 import { agoraNaPraia, ROTULO_VENTO } from "@/lib/visao";
 
@@ -69,6 +71,18 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   );
   const m = melhor ? agoraNaPraia(melhor.item, melhor.resultado.condicoes, quando) : null;
   const fotoMelhor = melhor?.item.fotos[0];
+
+  // Pôr do sol do dia escolhido (some depois que o sol já se pôs hoje).
+  const sol = porDoSol(diaSel, -23.43, -45.07);
+  const vistas = praiasPorDoSol(
+    dados.praias.map((d) => d.praia),
+    sol.azimute,
+  ).slice(0, 3);
+  const praiaPorSlug = new Map(dados.praias.map((d) => [d.praia.slug, d]));
+  const ceu = vistas[0]
+    ? ceuNoPorDoSol(praiaPorSlug.get(vistas[0].slug)?.horas ?? [], sol.quando)
+    : null;
+  const mostrarPorDoSol = vistas.length > 0 && (futuro || sol.quando.getTime() > agora.getTime());
 
   return (
     <>
@@ -208,6 +222,49 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               )}
             </div>
           </Link>
+        )}
+
+        {mostrarPorDoSol && (
+          <section aria-labelledby="titulo-por-do-sol" className="cartao mt-4 p-4">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 id="titulo-por-do-sol" className="titulo-secao text-[17px]">
+                🌅 Pôr do sol às {fmtHora(sol.quando)}
+              </h2>
+              {ceu && (
+                <span className="text-right text-xs text-muted dark:text-slate-400">{ceu}</span>
+              )}
+            </div>
+            <ul className="mt-2 flex flex-col divide-y divide-borda dark:divide-slate-800">
+              {vistas.map((v) => {
+                const d = praiaPorSlug.get(v.slug)!;
+                return (
+                  <li key={v.slug}>
+                    <Link
+                      href={linkPraia(v.slug)}
+                      className="flex items-center justify-between gap-3 py-2.5"
+                    >
+                      <span className="min-w-0">
+                        <span className="block truncate text-[15px] font-semibold">{v.nome}</span>
+                        <span className="block text-xs text-muted dark:text-slate-400">
+                          {ROTULO_VISTA[v.vista]}
+                        </span>
+                      </span>
+                      <HoraDeSair
+                        lat={d.praia.lat}
+                        lng={d.praia.lng}
+                        porIso={sol.quando.toISOString()}
+                        agoraIso={agora.toISOString()}
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-1 text-[11px] leading-4 text-muted dark:text-slate-400">
+              Pela direção de cada praia; morros e ilhas na frente podem esconder o sol. Chegue uns
+              15 minutos antes.
+            </p>
+          </section>
         )}
 
         <div className="mt-6 flex items-center justify-between">
