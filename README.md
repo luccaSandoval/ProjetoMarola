@@ -240,7 +240,7 @@ No GitHub: _Settings → Rules → Rulesets → New branch ruleset_, alvo `main`
 
 | Rota            | O que é                                                                                                                  |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `/`             | Hoje: perfil, cartão "Melhor pra você agora", lista "Outras praias" e distância/tempo de carro (opcional)                |
+| `/`             | Hoje: perfil, dia (hoje, amanhã e fim de semana), clima, "Melhor pra você" e "Outras praias", distância de carro         |
 | `/praia/[slug]` | Favoritar, nota, fotos, "Agora no mar", lotação por hora, avisos, motivos da nota, onde estacionar, destaque patrocinado |
 | `/mapa`         | Busca, filtros "Vazias agora" e "Até 20 min", pinos com a nota e estacionamentos (vagas + aviso de 1 toque)              |
 | `/reportar`     | Aviso de lotação, mar e estacionamento (só para quem está na praia)                                                      |

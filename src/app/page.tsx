@@ -15,7 +15,8 @@ import { descreverUV, ROTULO_LOTACAO } from "@/lib/apresentacao";
 import { climaDaCidade, fmtNum } from "@/lib/clima";
 import { horaLocal, primeiraMaiuscula } from "@/lib/datas";
 import { credito, miniatura } from "@/lib/fotos";
-import { carregarDadosDoDia, rankingDoDia } from "@/lib/painel";
+import { carregarDadosDoDia, dadosParaDia, diasComPrevisao, rankingDoDia } from "@/lib/painel";
+import { diasParaEscolher, quandoPorExtenso } from "@/lib/dias";
 import { ROTULOS } from "@/lib/tipos";
 import { agoraNaPraia, ROTULO_VENTO } from "@/lib/visao";
 
@@ -31,12 +32,22 @@ function Metrica({ rotulo, valor }: { rotulo: string; valor: string }) {
 }
 
 export default async function Home({ searchParams }: PageProps<"/">) {
-  const perfil = lerPerfil((await searchParams).perfil);
-  const dados = await carregarDadosDoDia();
+  const params = await searchParams;
+  const perfil = lerPerfil(params.perfil);
+  const dadosHoje = await carregarDadosDoDia();
+  const opcoesDia = diasParaEscolher(dadosHoje.data, diasComPrevisao(dadosHoje));
+  // Dia escolhido (só entre os oferecidos); sem escolha, hoje.
+  const diaSel = opcoesDia.find((o) => o.data === params.dia)?.data ?? dadosHoje.data;
+  const futuro = diaSel !== dadosHoje.data;
+  const dados = dadosParaDia(dadosHoje, diaSel);
+  const quandoTexto = quandoPorExtenso(dadosHoje.data, diaSel);
   const ranking = rankingDoDia(dados, perfil);
   const [melhor, ...outras] = ranking;
   const agora = new Date();
-  const dia = agora.toLocaleDateString("pt-BR", {
+  // Em outro dia, as condições "de agora" são as das 11h daquele dia.
+  const quando = futuro ? new Date(`${diaSel}T11:00:00-03:00`) : agora;
+  const extraDia = futuro ? `&dia=${diaSel}` : "";
+  const dia = quando.toLocaleDateString("pt-BR", {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -53,9 +64,10 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
   const clima = climaDaCidade(
     dados.praias.map((p) => p.horas),
-    horaLocal(agora),
+    futuro ? `${diaSel}T13:00` : horaLocal(agora),
+    { chuvaDoDia: futuro },
   );
-  const m = melhor ? agoraNaPraia(melhor.item, melhor.resultado.condicoes, agora) : null;
+  const m = melhor ? agoraNaPraia(melhor.item, melhor.resultado.condicoes, quando) : null;
   const fotoMelhor = melhor?.item.fotos[0];
 
   return (
@@ -70,13 +82,30 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </header>
 
         <p className="mt-5 text-[13px] leading-[18px] text-muted dark:text-slate-400">
-          {data} · {hora}
+          {futuro ? `${data} · previsão` : `${data} · ${hora}`}
         </p>
-        <h1 className="mt-1 text-[32px] leading-[34px]">Pra onde hoje?</h1>
+        <h1 className="mt-1 text-[32px] leading-[34px]">Pra onde {quandoTexto}?</h1>
+
+        {opcoesDia.length > 1 && (
+          <nav aria-label="Dia" className="sem-barra mt-3 flex gap-2 overflow-x-auto">
+            {opcoesDia.map((o) => (
+              <Link
+                key={o.data}
+                href={`/?perfil=${perfil}${o.data === dadosHoje.data ? "" : `&dia=${o.data}`}`}
+                aria-current={o.data === diaSel ? "page" : undefined}
+                className="chip shrink-0"
+              >
+                {o.rotulo}
+              </Link>
+            ))}
+          </nav>
+        )}
 
         {clima && (
           <section
-            aria-label="Clima agora em Ubatuba"
+            aria-label={
+              futuro ? `Previsão do tempo ${quandoTexto} em Ubatuba` : "Clima agora em Ubatuba"
+            }
             className="cartao mt-4 flex items-center gap-3 px-4 py-3"
           >
             <span aria-hidden className="text-[32px] leading-none">
@@ -103,7 +132,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         )}
 
         <div className="mt-4">
-          <SeletorPerfil atual={perfil} />
+          <SeletorPerfil atual={perfil} extra={extraDia} />
         </div>
 
         {melhor && m && (
@@ -134,7 +163,9 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             <div className="p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <span className="sobretitulo block text-foam">Melhor pra você agora</span>
+                  <span className="sobretitulo block text-foam">
+                    {futuro ? `Melhor pra você ${quandoTexto}` : "Melhor pra você agora"}
+                  </span>
                   <span className="titulo block truncate text-[28px] leading-[34px]">
                     {melhor.item.praia.nome}
                   </span>
@@ -164,8 +195,11 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                   aria-hidden
                   className={`h-2 w-2 rounded-full ${COR_PONTO_LOTACAO[m.lotacao]}`}
                 />
-                Lotação {ROTULO_LOTACAO[m.lotacao].toLowerCase()}
-                {m.encheAs !== null && m.lotacao !== "cheia" && ` · enche depois das ${m.encheAs}h`}
+                {futuro ? "Lotação prevista" : "Lotação"} {ROTULO_LOTACAO[m.lotacao].toLowerCase()}
+                {!futuro &&
+                  m.encheAs !== null &&
+                  m.lotacao !== "cheia" &&
+                  ` · enche depois das ${m.encheAs}h`}
               </div>
               {melhor.item.agua.status === "impropria" && (
                 <p className="mt-2 text-[13px] font-semibold text-[#f9d9d0]">
@@ -188,7 +222,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
         <ol className="mt-2.5 flex flex-col gap-2">
           {outras.map(({ item, resultado }) => {
-            const a = agoraNaPraia(item, resultado.condicoes, agora);
+            const a = agoraNaPraia(item, resultado.condicoes, quando);
             const foto = item.fotos[0];
             return (
               <li key={item.praia.id}>
