@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   icons: {
     // Ícone da aba: sol sobre fundo claro (aparece em abas claras e escuras).
     // O favicon.ico de src/app entra sozinho (o Next acrescenta um hash para furar o cache).
-    icon: [{ url: "/icone-aba.svg?v=3", type: "image/svg+xml" }],
+    icon: [{ url: "/icone-aba.svg?v=4", type: "image/svg+xml" }],
     apple: "/apple-touch-icon.png",
   },
   formatDetection: { telephone: false },
