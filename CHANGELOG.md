@@ -25,6 +25,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Alterado
 
+- Novo mascote e logo: sol amarelo de óculos escuros, também no ícone do app e da aba.
 - Novo visual (v4) a partir do handoff de design: cores areia/ink/teal, Bricolage Grotesque e Inter, telas Hoje, Praia, Mapa, Reportar e Perfil, tab bar com quatro abas. O logo do sol e as fotos das praias continuam.
 - A nota volta a ser exibida como número (0 a 10) num quadradinho colorido pela faixa, no lugar das estrelas.
 - Lotação estimada hora a hora (gráfico na página da praia e "enche depois das Xh" no destaque); vento classificado como terral, maral ou lateral; temperatura do ar e índice UV na página da praia.

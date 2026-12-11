@@ -2,12 +2,15 @@
 
 Baseada no handoff de design (telas Hoje, Detalhe da praia, Mapa e Reportar, em 390×844): fundo
 de areia clara, azul-petróleo ("ink") no texto e nos destaques, verde-mar ("teal") como marca,
-números grandes em Bricolage Grotesque e texto em Inter. Do visual anterior ficam o **logo do sol**
-e as **fotos reais** das praias (com a ilustração `Cena` por baixo, caso a foto não carregue).
+números grandes em Bricolage Grotesque e texto em Inter. O logo é o **mascote do sol de óculos**,
+e ficam as **fotos reais** das praias (com a ilustração `Cena` por baixo, caso a foto não carregue).
 
-## Logo: o sol
+## Logo: o mascote
 
-- `public/icone.svg` e PNGs; `<LogoSol>` e `<Logo>` (sol + wordmark "marola" em Bricolage 800) em
+- Sol amarelo (`#FFD23F`) de traço à mão, com óculos escuros, bochechas rosadas (`#FF8C7A`) e
+  sorriso. Original em `public/icone.svg`.
+- PNGs do app (`icone-192`, `icone-512`, `icone-maskable-512`, `apple-touch-icon`) gerados a partir
+  dele; `<LogoSol>` e `<Logo>` (mascote + wordmark "marola" em Bricolage 800) em
   `src/components/ui/Carinha.tsx`.
 - Ícone da aba: `public/icone-aba.svg` e `src/app/favicon.ico`, com fundo claro arredondado.
 - No tema escuro, os raios do sol seguem a cor do texto.
