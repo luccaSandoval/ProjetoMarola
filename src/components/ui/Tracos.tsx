@@ -18,7 +18,9 @@ export type NomeTraco =
   | "info"
   | "coracao"
   | "busca"
-  | "fechar";
+  | "fechar"
+  | "relogio"
+  | "comparar";
 
 const DESENHOS: Record<NomeTraco, ReactNode> = {
   coracao: (
@@ -31,6 +33,13 @@ const DESENHOS: Record<NomeTraco, ReactNode> = {
     </>
   ),
   fechar: <path d="M18 6 6 18M6 6l12 12" />,
+  relogio: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  comparar: <path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4" />,
   sol: (
     <>
       <circle cx="12" cy="12" r="4" />
