@@ -22,8 +22,15 @@ import { descreverTempo, fmtNum } from "@/lib/clima";
 import { horaDoDia, horaLocal } from "@/lib/datas";
 import { type Estacionamento } from "@/lib/estacionamento";
 import { extremosMare, tendenciaMare } from "@/lib/fontes/mare";
+import { fmtJanela, melhorHorario } from "@/lib/melhor-horario";
 import { avaliarPraia } from "@/lib/motor";
-import { carregarDadosDoDia, entradaMotor, rankingDoDia } from "@/lib/painel";
+import {
+  carregarDadosDoDia,
+  dadosParaDia,
+  entradaMotor,
+  rankingDoDia,
+  somarDias,
+} from "@/lib/painel";
 import { descreverReporte, tempoRelativo } from "@/lib/reportes";
 import { ROTULOS } from "@/lib/tipos";
 import { agoraNaPraia } from "@/lib/visao";
@@ -121,6 +128,17 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
   const proxima = mares[0];
   const max = Math.max(...d.lotacaoPorHora.map((h) => h.valor), 0.01);
 
+  // Melhor janela de 2 h do que sobra de hoje; depois das 16h, a de amanhã.
+  const baseHorario = { praia, perfil, pesos: dados.pesos };
+  let horario = melhorHorario({ ...baseHorario, ...d, data: dados.data, desde: horaAgora });
+  let horarioQuando = "hoje";
+  if (!horario) {
+    const amanha = somarDias(dados.data, 1);
+    const dAmanha = dadosParaDia(dados, amanha).praias.find((p) => p.praia.id === praia.id);
+    horario = dAmanha ? melhorHorario({ ...baseHorario, ...dAmanha, data: amanha }) : null;
+    horarioQuando = "amanhã";
+  }
+
   return (
     <>
       <main className="mx-auto w-full max-w-xl flex-1 pb-32">
@@ -188,6 +206,14 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
               </Link>
             ))}
           </nav>
+
+          <Link
+            href={`/comparar?perfil=${perfil}&a=${praia.slug}`}
+            className="mt-3 flex items-center gap-1.5 text-[13px] font-semibold text-teal dark:text-foam"
+          >
+            <Traco nome="comparar" tamanho={16} />
+            Comparar com outra praia
+          </Link>
 
           {resultado.alertas.map((al) => (
             <p
@@ -265,6 +291,23 @@ export default async function PaginaPraia({ params, searchParams }: PageProps<"/
               })}{" "}
               · Open-Meteo
             </p>
+          )}
+
+          {horario && (
+            <section
+              aria-labelledby="titulo-horario"
+              className="mt-3.5 flex items-start gap-3 rounded-2xl bg-teal-soft p-3.5 dark:bg-slate-800"
+            >
+              <Traco nome="relogio" tamanho={22} />
+              <div>
+                <h2 id="titulo-horario" className="titulo-secao text-base">
+                  Melhor horário {horarioQuando}: {fmtJanela(horario)}
+                </h2>
+                <p className="mt-0.5 text-[13px] leading-[18px] text-slate-700 dark:text-slate-300">
+                  {horario.motivos.join(", ").replace(/^./, (c) => c.toUpperCase())}.
+                </p>
+              </div>
+            </section>
           )}
 
           <section className="cartao mt-3.5 p-3.5">

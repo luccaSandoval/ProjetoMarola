@@ -269,12 +269,20 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
         <div className="mt-6 flex items-center justify-between">
           <h2 className="titulo-secao">Outras praias</h2>
-          <Link
-            href={`/mapa?perfil=${perfil}`}
-            className="text-[13px] font-semibold text-teal dark:text-foam"
-          >
-            Ver no mapa
-          </Link>
+          <span className="flex gap-4">
+            <Link
+              href={`/comparar?perfil=${perfil}`}
+              className="text-[13px] font-semibold text-teal dark:text-foam"
+            >
+              Comparar
+            </Link>
+            <Link
+              href={`/mapa?perfil=${perfil}`}
+              className="text-[13px] font-semibold text-teal dark:text-foam"
+            >
+              Ver no mapa
+            </Link>
+          </span>
         </div>
 
         <ol className="mt-2.5 flex flex-col gap-2">
