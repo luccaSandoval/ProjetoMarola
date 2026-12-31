@@ -4,19 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { ImagemSegura } from "@/components/fotos/ImagemSegura";
 import { credito, type FotoPraia } from "@/lib/fotos";
 
-/** Crédito obrigatório (licenças Creative Commons): autor, licença e link para a origem. */
-export function Credito({ foto, className = "" }: { foto: FotoPraia; className?: string }) {
-  const texto = credito(foto);
-  const classe = `rounded-full bg-black/45 px-2 py-0.5 text-[10px] leading-tight text-white backdrop-blur-sm ${className}`;
-  return foto.fonte_url ? (
-    <a href={foto.fonte_url} target="_blank" rel="noreferrer" className={classe}>
-      📷 {texto}
-    </a>
-  ) : (
-    <span className={classe}>📷 {texto}</span>
-  );
-}
-
 function Seta({
   lado,
   onClick,
@@ -40,7 +27,7 @@ function Seta({
   );
 }
 
-/** Carrossel de fotos: deslizar, setas ‹ › e bolinhas; cada foto com seu crédito. */
+/** Carrossel de fotos: deslizar, setas ‹ › e bolinhas. Os créditos ficam em /creditos. */
 export function Galeria({ fotos, nome }: { fotos: FotoPraia[]; nome: string }) {
   const trilho = useRef<HTMLUListElement>(null);
   const [atual, setAtual] = useState(0);
@@ -67,14 +54,11 @@ export function Galeria({ fotos, nome }: { fotos: FotoPraia[]; nome: string }) {
           <li key={f.url} className="relative h-full w-full shrink-0 snap-center">
             <ImagemSegura
               src={f.url}
-              alt={f.descricao || `Foto ${i + 1} da praia ${nome}`}
+              alt={`${f.descricao || `Foto ${i + 1} da praia ${nome}`} (${credito(f)})`}
               className="h-full w-full object-cover"
               loading={i === 0 ? "eager" : "lazy"}
               extras={
-                <>
-                  <span className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/45 to-transparent" />
-                  <Credito foto={f} className="absolute top-16 left-3 max-w-[75%] truncate" />
-                </>
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/45 to-transparent" />
               }
             />
           </li>

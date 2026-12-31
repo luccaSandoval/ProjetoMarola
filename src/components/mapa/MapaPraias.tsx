@@ -4,7 +4,7 @@ import "leaflet/dist/leaflet.css";
 import { useEffect } from "react";
 import { AttributionControl, MapContainer, Marker, useMap, useMapEvents } from "react-leaflet";
 import { FundoMapa } from "./FundoMapa";
-import { iconePraia } from "./marcadores";
+import { iconeEstacionamento, iconePraia } from "./marcadores";
 
 export interface MarcadorPraia {
   slug: string;
@@ -43,14 +43,28 @@ function Enquadrar({ praias }: { praias: MarcadorPraia[] }) {
 }
 
 /** Mapa do litoral com um pino por praia. Tocar num pino seleciona a praia. */
+export interface MarcadorEstacionamento {
+  id: string;
+  nome: string;
+  lat: number;
+  lng: number;
+  nivel: "tem_vaga" | "pouca_vaga" | "lotado";
+}
+
 export default function MapaPraias({
   praias,
   selecionada,
   aoSelecionar,
+  estacionamentos = [],
+  estacionamentoSelecionado = null,
+  aoSelecionarEstacionamento,
 }: {
   praias: MarcadorPraia[];
   selecionada: string | null;
   aoSelecionar: (slug: string) => void;
+  estacionamentos?: MarcadorEstacionamento[];
+  estacionamentoSelecionado?: string | null;
+  aoSelecionarEstacionamento?: (id: string) => void;
 }) {
   return (
     <MapContainer
@@ -74,6 +88,17 @@ export default function MapaPraias({
           title={p.nome}
           keyboard
           eventHandlers={{ click: () => aoSelecionar(p.slug) }}
+        />
+      ))}
+      {estacionamentos.map((e) => (
+        <Marker
+          key={e.id}
+          position={[e.lat, e.lng]}
+          icon={iconeEstacionamento(e.nivel, undefined, e.id === estacionamentoSelecionado)}
+          zIndexOffset={e.id === estacionamentoSelecionado ? 1100 : -100}
+          title={`Estacionamento: ${e.nome}`}
+          keyboard
+          eventHandlers={{ click: () => aoSelecionarEstacionamento?.(e.id) }}
         />
       ))}
     </MapContainer>

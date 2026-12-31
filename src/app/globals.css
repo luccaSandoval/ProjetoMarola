@@ -216,6 +216,9 @@ h2,
 .marcador-marola:hover svg {
   transform: scale(1.12);
 }
+.marcador-marola.marcador-ativo svg {
+  transform: scale(1.25);
+}
 
 /* Pino de praia em pílula: bolinha com a nota + nome. */
 .pino-praia {

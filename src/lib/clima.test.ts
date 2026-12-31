@@ -28,6 +28,16 @@ describe("climaDaCidade", () => {
       uv: 5,
     });
   });
+  it("chance de chuva do dia todo", () => {
+    const c = climaDaCidade(
+      [[h("10", 26, 1, 10), h("13", 28, 3, 30), h("17", 27, 61, 90)]],
+      "2026-12-10T13:00",
+      {
+        chuvaDoDia: true,
+      },
+    );
+    expect(c?.chuvaProb).toBe(90);
+  });
   it("sem dado da hora atual", () => {
     expect(climaDaCidade([[h("09", 22, 1)]], "2026-12-10T10:00")).toBeNull();
   });

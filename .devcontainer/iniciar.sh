@@ -55,6 +55,15 @@ fi
 npx supabase migration up >/dev/null 2>&1 || true
 npm run --silent fotos:importar || true
 
+# Estacionamentos do OpenStreetMap: importa uma vez (o Overpass às vezes fica fora do ar;
+# nesse caso tenta de novo no próximo início).
+if [ ! -f supabase/.temp/estacionamentos-importados ]; then
+  echo "▶ Importando estacionamentos do OpenStreetMap…"
+  if npm run --silent ingerir -- estacionamentos; then
+    touch supabase/.temp/estacionamentos-importados
+  fi
+fi
+
 if ! curl -s -o /dev/null http://localhost:3000; then
   echo "▶ Iniciando o app…"
   nohup npm run dev >/tmp/marola-dev.log 2>&1 &

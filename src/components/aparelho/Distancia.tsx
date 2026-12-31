@@ -13,6 +13,7 @@ export function Distancia({
   antes = "",
   depois = "",
   soKm = false,
+  semLocal = null,
   className,
 }: {
   lat: number;
@@ -21,10 +22,12 @@ export function Distancia({
   depois?: string;
   /** Só "14 km" (para listas). */
   soKm?: boolean;
+  /** O que mostrar sem localização (padrão: nada). */
+  semLocal?: string | null;
   className?: string;
 }) {
   const local = useLocal();
-  if (!local) return null;
+  if (!local) return semLocal;
   const carro = estimarCarro(local, { lat, lng });
   return (
     <span className={className}>

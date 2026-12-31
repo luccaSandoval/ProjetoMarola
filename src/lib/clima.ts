@@ -25,7 +25,7 @@ export interface ClimaAgora {
   emoji: string;
   maxC: number | null;
   minC: number | null;
-  /** Maior chance de chuva nas próximas 3 horas (%). */
+  /** Maior chance de chuva nas próximas 3 horas, ou no dia todo (%). */
   chuvaProb: number | null;
   uv: number | null;
 }
@@ -61,6 +61,8 @@ export function climaDaCidade(
     uv: number | null;
   }[][],
   agoraIso: string,
+  /** Chance de chuva do dia inteiro (7h–18h) em vez das próximas 3 horas. */
+  { chuvaDoDia = false } = {},
 ): ClimaAgora | null {
   const dia = agoraIso.slice(0, 10);
   const hora = Number(agoraIso.slice(11, 13));
@@ -77,7 +79,11 @@ export function climaDaCidade(
   const temps = doDia.map((h) => h.tempC as number);
   const proximas = series
     .flat()
-    .filter((h) => h.t >= agoraIso && h.t.startsWith(dia) && Number(h.t.slice(11, 13)) < hora + 3)
+    .filter((h) => {
+      if (!h.t.startsWith(dia)) return false;
+      const hh = Number(h.t.slice(11, 13));
+      return chuvaDoDia ? hh >= 7 && hh <= 18 : h.t >= agoraIso && hh < hora + 3;
+    })
     .map((h) => h.chuvaProb)
     .filter((x): x is number => x !== null);
 

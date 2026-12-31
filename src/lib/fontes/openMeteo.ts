@@ -68,7 +68,8 @@ function montarUrl(
     longitude: pontos.map((x) => x.lng.toFixed(4)).join(","),
     hourly: vars.join(","),
     timezone: "America/Sao_Paulo",
-    forecast_days: "3",
+    // Hoje + 6 dias (cobre o próximo fim de semana; ver DIAS_PREVISAO em lib/painel).
+    forecast_days: "7",
     // Inclui as 24 h anteriores: o perfil snorkel usa a chuva recente (água turva).
     past_days: "1",
   });
