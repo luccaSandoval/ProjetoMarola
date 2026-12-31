@@ -7,8 +7,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Adicionado
 
+- Página "Créditos das fotos" (`/creditos`), com link no rodapé: autor, licença e original de cada foto. Os créditos saíram de cima das fotos (Home, página da praia e comparação).
 - Melhor horário de cada praia: a janela de 2 horas com menos gente, menos chuva e vento e o mar mais adequado ao perfil, com o porquê (depois das 16h mostra a de amanhã).
-- Comparar praias (`/comparar`): duas praias lado a lado, com o melhor de cada linha destacado. Atalhos na página da praia e em "Outras praias".
+- Comparar praias (`/comparar`): duas praias lado a lado, com foto, nota e o melhor de cada linha destacado. Atalhos na página da praia e em "Outras praias".
 - Pôr do sol na Home: horário do pôr do sol, como deve estar o céu e as praias de onde o sol se põe no mar (pela direção de cada praia), com a hora de sair calculada no aparelho.
 - Previsão de amanhã e do fim de semana na Home: escolha do dia (Hoje, Amanhã, Sáb, Dom) com o ranking, o clima previsto e a lotação estimada daquele dia. A previsão do Open-Meteo passa a cobrir 7 dias.
 - Estacionamentos no mapa: pinos "P" coloridos pela situação das vagas (estimativa ou avisos recentes) e aviso de 1 toque (Tem vaga, Pouca vaga, Lotado) para quem está no local. O Codespace importa os estacionamentos do OpenStreetMap no primeiro início.
