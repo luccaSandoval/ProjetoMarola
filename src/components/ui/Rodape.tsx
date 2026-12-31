@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LogoSol } from "@/components/ui/Carinha";
 
 export function Rodape() {
@@ -33,7 +34,11 @@ export function Rodape() {
               rel="noreferrer"
             >
               contribuidores do OpenStreetMap
-            </a>
+            </a>{" "}
+            · fotos:{" "}
+            <Link className="underline" href="/creditos">
+              créditos das fotos
+            </Link>
             .
           </p>
           <p className="mt-1">

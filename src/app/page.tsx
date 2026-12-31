@@ -164,13 +164,8 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               {fotoMelhor && (
                 <ImagemSegura
                   src={miniatura(fotoMelhor.url, 960)}
-                  alt=""
+                  alt={`Foto da praia ${melhor.item.praia.nome} (${credito(fotoMelhor)})`}
                   className="absolute inset-0 h-full w-full object-cover"
-                  extras={
-                    <span className="absolute right-3 bottom-2 max-w-[60%] truncate rounded-full bg-black/45 px-2 py-0.5 text-[9px] text-white">
-                      📷 {credito(fotoMelhor)}
-                    </span>
-                  }
                 />
               )}
             </div>

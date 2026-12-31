@@ -3,6 +3,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Distancia } from "@/components/aparelho/Distancia";
 import { EscolherPraia } from "@/components/comparar/EscolherPraia";
+import { ImagemSegura } from "@/components/fotos/ImagemSegura";
+import { agitacaoDaOnda, Cena } from "@/components/ui/Cena";
 import { Nota } from "@/components/ui/Nota";
 import { NavInferior } from "@/components/ui/NavInferior";
 import { Rodape } from "@/components/ui/Rodape";
@@ -13,6 +15,7 @@ import { nivelLotacao, tipoVento } from "@/lib/apresentacao";
 import { fmtNum } from "@/lib/clima";
 import { lerComparacao, vencedor, type Lado } from "@/lib/comparar";
 import { horaDoDia } from "@/lib/datas";
+import { credito, miniatura } from "@/lib/fotos";
 import { ROTULO_VAGA } from "@/lib/estacionamento";
 import { fmtJanela, melhorHorario } from "@/lib/melhor-horario";
 import { avaliarPraia } from "@/lib/motor";
@@ -137,23 +140,46 @@ export default async function PaginaComparar({ searchParams }: PageProps<"/compa
         {A && B ? (
           <section aria-label="Comparação" className="cartao mt-4 p-2">
             <div className="grid grid-cols-2 gap-2 p-1">
-              {[A, B].map((x) => (
-                <Link
-                  key={x.d.praia.slug}
-                  href={`/praia/${x.d.praia.slug}?perfil=${perfil}`}
-                  className="flex min-w-0 items-center justify-between gap-2 rounded-xl p-2 hover:bg-sand-dark dark:hover:bg-slate-800"
-                >
-                  <span className="min-w-0">
-                    <span className="titulo block truncate text-[17px] leading-6">
-                      {x.d.praia.nome}
+              {[A, B].map((x) => {
+                const foto = x.d.fotos[0];
+                return (
+                  <Link
+                    key={x.d.praia.slug}
+                    href={`/praia/${x.d.praia.slug}?perfil=${perfil}`}
+                    className="min-w-0 rounded-xl p-1 hover:bg-sand-dark dark:hover:bg-slate-800"
+                  >
+                    <span
+                      className="relative block h-28 overflow-hidden rounded-xl"
+                      title={foto ? credito(foto) : undefined}
+                    >
+                      <Cena
+                        semente={x.d.praia.slug}
+                        agitacao={agitacaoDaOnda(x.c.ondaEfetivaM)}
+                        aviso={x.d.agua.status === "impropria"}
+                        className="absolute inset-0 h-full w-full"
+                      />
+                      {foto && (
+                        <ImagemSegura
+                          src={miniatura(foto.url, 500)}
+                          alt={`Foto da praia ${x.d.praia.nome} (${credito(foto)})`}
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      )}
+                      <span className="absolute top-2 right-2">
+                        <Nota nota={x.resultado.nota} tamanho="p" />
+                      </span>
                     </span>
-                    <span className="block text-xs text-muted dark:text-slate-400">
-                      {ROTULOS.regiao[x.d.praia.regiao]}
+                    <span className="block min-w-0 px-1 pt-2 pb-1">
+                      <span className="titulo block truncate text-[17px] leading-6">
+                        {x.d.praia.nome}
+                      </span>
+                      <span className="block text-xs text-muted dark:text-slate-400">
+                        {ROTULOS.regiao[x.d.praia.regiao]}
+                      </span>
                     </span>
-                  </span>
-                  <Nota nota={x.resultado.nota} tamanho="p" />
-                </Link>
-              ))}
+                  </Link>
+                );
+              })}
             </div>
             <dl>
               <Linha

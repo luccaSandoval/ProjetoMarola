@@ -246,6 +246,7 @@ No GitHub: _Settings → Rules → Rulesets → New branch ruleset_, alvo `main`
 | `/mapa`         | Busca, filtros "Vazias agora" e "Até 20 min", pinos com a nota e estacionamentos (vagas + aviso de 1 toque)                              |
 | `/reportar`     | Aviso de lotação, mar e estacionamento (só para quem está na praia)                                                                      |
 | `/perfil`       | Favoritas, localização, app de rota (Google Maps/Waze/Apple Maps), aparência, boletim e privacidade                                      |
+| `/creditos`     | Créditos das fotos (autor, licença e link para o original), com link no rodapé                                                           |
 | `/boletim`      | Boletim do dia em formato de cartão (print para Instagram) + texto pronto para WhatsApp                                                  |
 | `/admin`        | Praias, estacionamentos, anunciantes, calendário, pesos do motor, dados públicos e correção manual de balneabilidade                     |
 
